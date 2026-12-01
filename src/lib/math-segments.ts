@@ -159,6 +159,28 @@ export function splitMathSegments(input: string): MathSegment[] {
   return merged;
 }
 
+/**
+ * A fill-in-the-blank can sit inside a formula ("$\frac{1}{2} \times ___ \times h$").
+ * KaTeX reads "___" as a triple subscript, fails, and the viewer then prints the raw
+ * LaTeX source. Escape runs of 2+ underscores so they draw as a blank line. Single
+ * underscores (x_1) and already-escaped ones (\_) are left alone.
+ */
+export function escapeBlankRuns(expression: string): string {
+  return String(expression ?? '').replace(/(?<!\\)_{2,}/g, (run) => '\\_'.repeat(run.length));
+}
+
+/**
+ * Fix the AI-writing habits that KaTeX rejects or silently mangles, before drawing:
+ *  - blanks ("___")                      -> escaped, see escapeBlankRuns
+ *  - a bare "%" (KaTeX reads it as a comment and drops the rest of the formula) -> "\%"
+ *  - align / align* (display-only)       -> aligned (also works inline)
+ */
+export function prepareForKatex(expression: string): string {
+  return escapeBlankRuns(expression)
+    .replace(/(?<!\\)%/g, '\\%')
+    .replace(/\\(begin|end)\{align\*?\}/g, '\\$1{aligned}');
+}
+
 /** Readable plain text for places that cannot render KaTeX (PDF text fallback). */
 export function mathToReadableText(input: string): string {
   return splitMathSegments(input)
@@ -173,6 +195,7 @@ const SYMBOLS: Record<string, string> = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', lambda: 'λ', mu: 'μ', sigma: 'σ', Sigma: 'Σ',
   omega: 'ω', Omega: 'Ω', phi: 'φ', rho: 'ρ', epsilon: 'ε', rightarrow: '→', to: '→', leftarrow: '←', Rightarrow: '⇒', leftrightarrow: '↔',
   sum: 'Σ', int: '∫', lim: 'lim', quad: ' ', qquad: ' ',
+  dots: '…', ldots: '…', cdots: '⋯', cong: '≅', implies: '⇒', iff: '⇔',
 };
 
 function superscript(value: string): string {
@@ -198,8 +221,12 @@ export function latexToReadable(expression: string): string {
   return text
     .replace(/\^([0-9n])/g, (_, e) => superscript(e))
     .replace(/\\left|\\right/g, '')
+    .replace(/\\(?:begin|end)\s*\{[^{}]*\}/g, ' ')
+    .replace(/\\\\/g, ' ')
     .replace(/\\([A-Za-z]+)/g, (m, name) => SYMBOLS[name] ?? name)
-    .replace(/\\[,;!:]/g, ' ')
+    .replace(/\\[,;!: ]/g, ' ')
+    .replace(/\\([%_$&#])/g, '$1')
+    .replace(/&/g, ' ')
     .replace(/[{}]/g, '')
     .replace(/\s{2,}/g, ' ');
 }

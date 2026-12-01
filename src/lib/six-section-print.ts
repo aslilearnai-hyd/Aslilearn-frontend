@@ -6,8 +6,8 @@
  * This renders the very same mapped sections the screen shows, with every
  * hidden part opened up: answers, flashcard backs, collapsed sections.
  */
-import katex from 'katex';
 import { latexToReadable, splitMathSegments } from './math-segments.ts';
+import { renderKatexSafe } from './katex-safe.ts';
 import type { ContentBlock, McqQuestion, SixSectionViewerProps } from '@/components/ai-v2/six-section-viewer';
 
 type PrintOptions = {
@@ -25,11 +25,7 @@ function mathHtml(text: string, normalize: (t: string) => string, plainMath = fa
     .map((part) => {
       if (!part.math) return escapeHtml(part.value).replace(/\n/g, '<br/>');
       if (plainMath) return escapeHtml(latexToReadable(part.value));
-      try {
-        return katex.renderToString(part.value, { displayMode: false, throwOnError: false });
-      } catch {
-        return escapeHtml(part.value);
-      }
+      return renderKatexSafe(part.value, escapeHtml);
     })
     .join('');
 }
