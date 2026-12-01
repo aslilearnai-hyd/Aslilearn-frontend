@@ -339,7 +339,7 @@ export default function BookKnowledgeBase() {
   const [textPreview, setTextPreview] = useState("");
   const [chunksPreview, setChunksPreview] = useState<BookChunkPreview[]>([]);
   const [chunksTotal, setChunksTotal] = useState(0);
-  const [chunkQuality, setChunkQuality] = useState<(ChunkQualityCounts & { holdBackOn?: boolean }) | null>(null);
+  const [chunkQuality, setChunkQuality] = useState<(ChunkQualityCounts & { holdBackOn?: boolean; mathHeavy?: boolean }) | null>(null);
 
   const [importableContent, setImportableContent] = useState<ImportableContentRow[]>([]);
   const [importLoading, setImportLoading] = useState(false);
@@ -1488,7 +1488,8 @@ export default function BookKnowledgeBase() {
                         {counts.detectedServedCount
                           ? `${counts.detectedServedCount} more ${counts.detectedServedCount === 1 ? "has" : "have"} a possible problem but ${counts.detectedServedCount === 1 ? "is" : "are"} still used by AI. `
                           : ""}
-                        Reindex this book to re-read the affected pages.
+                        {/* Reindex re-reads pages from the page image for maths-heavy books only. */}
+                        {chunkQuality?.mathHeavy === false ? "" : "Reindex this book to re-read the affected pages."}
                       </span>
                     </div>
                   );
