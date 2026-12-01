@@ -414,14 +414,8 @@ export default function BookBasedGenerator({ onOpenBookKnowledge, onOpenAiToolDa
 
   const bookGroups = useMemo(() => {
     const track = normalizeIitCategory(productCategory);
-    // When an IIT track is selected, still include legacy books with no category
-    // so older indexed textbooks remain visible.
-    const scoped = track
-      ? books.filter((b) => {
-          const cat = normalizeIitCategory(b.productCategory);
-          return !cat || cat === track;
-        })
-      : books;
+    // An IIT track shows only that track's books (Alpha/Beta books now carry their track).
+    const scoped = track ? books.filter((b) => normalizeIitCategory(b.productCategory) === track) : books;
     return bookGroupMode === "class" ? groupBooksByClass(scoped) : groupBooksBySubject(scoped);
   }, [books, bookGroupMode, productCategory]);
 
