@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { InlineMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { formatClassroomScienceText } from '@/lib/exam-text-normalize';
-import { escapeBlankRuns, splitMathSegments } from '@/lib/math-segments';
+import { latexToReadable, prepareForKatex, splitMathSegments } from '@/lib/math-segments';
 
 type Props = { text: string; className?: string };
 
@@ -37,7 +37,7 @@ export default function ExamMathText({ text, className }: Props) {
     <span className={className} data-no-title-case>
       {parts.map((part, index) => {
         if (!part.math) return <Fragment key={index}>{part.value}</Fragment>;
-        return <InlineMath key={index} math={keepWordsSpacedInMath(escapeBlankRuns(part.value))} renderError={() => <>{part.value}</>} />;
+        return <InlineMath key={index} math={keepWordsSpacedInMath(prepareForKatex(part.value))} renderError={() => <>{latexToReadable(part.value)}</>} />;
       })}
     </span>
   );

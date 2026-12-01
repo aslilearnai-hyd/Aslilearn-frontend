@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import katex from 'katex';
-import { splitMathSegments, mathToReadableText, escapeBlankRuns } from './math-segments.ts';
+import { splitMathSegments, mathToReadableText, escapeBlankRuns, latexToReadable, prepareForKatex } from './math-segments.ts';
+import { renderKatexSafe } from './katex-safe.ts';
 
 const maths = (text: string) => splitMathSegments(text).filter((p) => p.math).map((p) => p.value);
 const plain = (text: string) => splitMathSegments(text).filter((p) => !p.math).map((p) => p.value).join('');
@@ -66,4 +67,62 @@ test('the blank question from a real worksheet splits into maths that renders', 
   assert.equal(parts.length, 3);
   assert.ok(parts.some((v) => katexFails(v)), 'precondition: the raw formula fails');
   assert.ok(parts.every((v) => !katexFails(escapeBlankRuns(v))));
+});
+
+// ---- Safety net: whatever the AI writes, the page never prints raw LaTeX ----
+
+test('a % inside maths no longer cuts off the rest of the formula', () => {
+  const pct = String.raw`25% \text{ of } 200`;
+  const drawn = (expr: string) => katex.renderToString(expr, { throwOnError: false }).replace(/<annotation[\s\S]*?<\/annotation>/g, '');
+  assert.ok(!drawn(pct).includes('200'), 'precondition: raw % hides the text after it');
+  assert.ok(drawn(prepareForKatex(pct)).includes('200'));
+  assert.ok(!/katex-error/.test(drawn(prepareForKatex(pct))));
+});
+
+test('align* works in inline maths by becoming aligned', () => {
+  const eq = String.raw`\begin{align*} a &= b \\ c &= d \end{align*}`;
+  assert.equal(katexFails(eq), true, 'precondition: align* fails in inline maths');
+  assert.equal(katexFails(prepareForKatex(eq)), false);
+});
+
+test('prepareForKatex leaves already-escaped percent and normal maths alone', () => {
+  assert.equal(prepareForKatex(String.raw`50\% of x`), String.raw`50\% of x`);
+  assert.equal(prepareForKatex(String.raw`\frac{1}{2} + x_1`), String.raw`\frac{1}{2} + x_1`);
+});
+
+test('readable fallback never shows LaTeX commands or braces', () => {
+  const exact: Array<[string, string]> = [
+    [String.raw`\frac{1}{2} \times ___ \times height`, '1/2 × ___ × height'],
+    [String.raw`a_1, a_2, \dots, a_n`, 'a_1, a_2, …, a_n'],
+    [String.raw`\Delta ABC \cong \Delta ADC`, 'Δ ABC ≅ Δ ADC'],
+    [String.raw`x = 1 \implies y = 2`, 'x = 1 ⇒ y = 2'],
+    [String.raw`\sin x + \log y`, 'sin x + log y'],
+  ];
+  for (const [input, expected] of exact) assert.equal(latexToReadable(input), expected, input);
+  // Commands we do not know keep their name (as before) and never leave a backslash or brace behind.
+  for (const input of [String.raw`\frac{1}{2`, String.raw`\begin{align*} a &= b \\ c &= d \end{align*}`, String.raw`\unknowncmd{x}{y}`, String.raw`\ce{H2O}`, String.raw`\SI{5}{m/s}`, String.raw`\cancelto{0}{x}`]) {
+    const out = latexToReadable(input);
+    assert.ok(!/[\\{}]/.test(out) && !/begin|align/.test(out), `${input} -> ${out}`);
+    assert.ok(out.trim().length > 0, `${input} -> empty`);
+  }
+});
+
+test('renderKatexSafe: every known failing shape draws maths or readable text, never a KaTeX error', () => {
+  const shapes = [
+    String.raw`\frac{1}{2} \times ___ \times height`,
+    String.raw`\frac{\pi d^2}{___}`,
+    String.raw`25% \text{ of } 200`,
+    String.raw`\begin{align*} a &= b \\ c &= d \end{align*}`,
+    String.raw`\cancelto{0}{x}`,
+    String.raw`\SI{5}{m/s}`,
+    String.raw`\frac{1}{2`,
+    String.raw`\ce{H2O}`,
+  ];
+  for (const s of shapes) {
+    const html = renderKatexSafe(s, (v) => v);
+    assert.ok(!/katex-error/.test(html), s);
+    const visible = html.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
+    assert.ok(!/\\(?:frac|times|text|cancelto|SI|ce|begin|end)\b/.test(visible), `${s} -> raw LaTeX in output`);
+  }
+  assert.ok(renderKatexSafe(String.raw`x^2 + y_1`, (v) => v).includes('katex'));
 });
