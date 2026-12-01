@@ -2395,7 +2395,7 @@ const TeacherDashboard = () => {
                 <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-200/25 blur-3xl" />
                 <div className="relative z-10 min-w-0">
                   <h2 className="mb-2 font-display text-2xl font-extrabold leading-tight !text-white sm:text-3xl lg:text-4xl">
-                    Welcome, {getTeacherDisplayName(teacherUser || getStoredUser())}!
+                    Welcome, {getTeacherDisplayName(teacherUser || getStoredUser())}!...
                   </h2>
                   <p className="max-w-xl text-sm font-medium leading-snug text-white/85 sm:text-base sm:leading-relaxed">
                     Your classes, students, and teaching tools are ready — pick up where you left off.
