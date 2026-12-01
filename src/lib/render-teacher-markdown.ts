@@ -5,7 +5,7 @@ import DOMPurify from 'dompurify';
 import { stripMarkdownSyntax } from '@/lib/strip-markdown-syntax';
 import { sanitizeAiHtml } from '@/lib/sanitize-ai-html';
 import { formatClassroomScienceText } from '@/lib/exam-text-normalize';
-import { splitMathSegments } from '@/lib/math-segments';
+import { escapeBlankRuns, splitMathSegments } from '@/lib/math-segments';
 
 /** Inline Markdown for table cells and line renderer (math only — no bold/italic markers). */
 export function formatInlineMarkdown(t: string): string {
@@ -20,7 +20,7 @@ export function formatInlineMarkdown(t: string): string {
     .map((part) => {
       if (!part.math) return escapeHtml(part.value);
       try {
-        return katex.renderToString(part.value.replace(/\\\\/g, '\\'), { displayMode: false, throwOnError: false });
+        return katex.renderToString(escapeBlankRuns(part.value.replace(/\\\\/g, '\\')), { displayMode: false, throwOnError: false });
       } catch {
         return escapeHtml(part.value);
       }

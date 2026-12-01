@@ -7,7 +7,7 @@
  * hidden part opened up: answers, flashcard backs, collapsed sections.
  */
 import katex from 'katex';
-import { latexToReadable, splitMathSegments } from './math-segments.ts';
+import { escapeBlankRuns, latexToReadable, splitMathSegments } from './math-segments.ts';
 import type { ContentBlock, McqQuestion, SixSectionViewerProps } from '@/components/ai-v2/six-section-viewer';
 
 type PrintOptions = {
@@ -26,7 +26,7 @@ function mathHtml(text: string, normalize: (t: string) => string, plainMath = fa
       if (!part.math) return escapeHtml(part.value).replace(/\n/g, '<br/>');
       if (plainMath) return escapeHtml(latexToReadable(part.value));
       try {
-        return katex.renderToString(part.value, { displayMode: false, throwOnError: false });
+        return katex.renderToString(escapeBlankRuns(part.value), { displayMode: false, throwOnError: false });
       } catch {
         return escapeHtml(part.value);
       }

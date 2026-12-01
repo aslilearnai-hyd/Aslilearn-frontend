@@ -159,6 +159,16 @@ export function splitMathSegments(input: string): MathSegment[] {
   return merged;
 }
 
+/**
+ * A fill-in-the-blank can sit inside a formula ("$\frac{1}{2} \times ___ \times h$").
+ * KaTeX reads "___" as a triple subscript, fails, and the viewer then prints the raw
+ * LaTeX source. Escape runs of 2+ underscores so they draw as a blank line. Single
+ * underscores (x_1) and already-escaped ones (\_) are left alone.
+ */
+export function escapeBlankRuns(expression: string): string {
+  return String(expression ?? '').replace(/(?<!\\)_{2,}/g, (run) => '\\_'.repeat(run.length));
+}
+
 /** Readable plain text for places that cannot render KaTeX (PDF text fallback). */
 export function mathToReadableText(input: string): string {
   return splitMathSegments(input)
