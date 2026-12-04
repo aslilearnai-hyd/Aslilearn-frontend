@@ -214,7 +214,23 @@ type BookChunkPreview = {
   formulaDamaged?: boolean;
   needsSourceReview?: boolean;
   qualityIssues?: string[];
+  /** held_back = AI never sees it; flagged_served = problem found but still used. Absent on older backends. */
+  qualityState?: "held_back" | "flagged_served" | "clean";
+  textLost?: boolean;
 };
+
+type ChunkQualityCounts = { heldBackCount: number; detectedServedCount: number; textLostCount: number };
+
+/** Whole-book counts from the server; falls back to the loaded chunks on an older backend. */
+function chunkQualityCounts(chunks: BookChunkPreview[], fromServer: ChunkQualityCounts | null): ChunkQualityCounts {
+  if (fromServer) return fromServer;
+  const held = chunks.filter((c) => c.formulaDamaged).length;
+  return {
+    heldBackCount: held,
+    detectedServedCount: chunks.filter((c) => c.needsSourceReview && !c.formulaDamaged).length,
+    textLostCount: 0,
+  };
+}
 
 function chunkSectionLabel(chunkLabel?: string) {
   return (chunkLabel || "").replace(/ · part \d+ of \d+$/, "");
@@ -262,12 +278,15 @@ function BookChunkCard({ chunk, section }: { chunk: BookChunkPreview; section: s
         {pages ? (
           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">{pages}</span>
         ) : null}
-        {chunk.needsSourceReview ? (
+        {chunk.qualityState === "held_back" || (!chunk.qualityState && chunk.formulaDamaged) ? (
+          <Badge className="border-red-300 bg-red-100 text-[10px] text-red-900 hover:bg-red-100">
+            Held back from AI
+          </Badge>
+        ) : chunk.needsSourceReview ? (
           <Badge className="border-amber-300 bg-amber-100 text-[10px] text-amber-900 hover:bg-amber-100">
-            Source text needs review
+            {chunk.textLost ? "Text lost in PDF · still used by AI" : "Possible damage · still used by AI"}
           </Badge>
         ) : null}
-        {chunk.formulaDamaged ? <Badge variant="outline">held back</Badge> : null}
       </div>
       {text ? (
         <div
@@ -320,6 +339,7 @@ export default function BookKnowledgeBase() {
   const [textPreview, setTextPreview] = useState("");
   const [chunksPreview, setChunksPreview] = useState<BookChunkPreview[]>([]);
   const [chunksTotal, setChunksTotal] = useState(0);
+  const [chunkQuality, setChunkQuality] = useState<(ChunkQualityCounts & { holdBackOn?: boolean; mathHeavy?: boolean }) | null>(null);
 
   const [importableContent, setImportableContent] = useState<ImportableContentRow[]>([]);
   const [importLoading, setImportLoading] = useState(false);
@@ -735,6 +755,7 @@ export default function BookKnowledgeBase() {
     setTextPreview("");
     setChunksPreview([]);
     setChunksTotal(0);
+    setChunkQuality(null);
     try {
       const [chapterRes, textRes, chunkRes] = await Promise.all([
         fetch(`${API_BASE_URL}/api/book-knowledge/books/${book._id}/chapters`, { headers: { ...authHeaders() } }),
@@ -754,6 +775,8 @@ export default function BookKnowledgeBase() {
         const loadedChunks = Array.isArray(chunkJson.data) ? chunkJson.data : [];
         setChunksPreview(loadedChunks);
         setChunksTotal(Number(chunkJson.total) || loadedChunks.length);
+        const q = chunkJson.quality;
+        setChunkQuality(q && typeof q.heldBackCount === "number" ? q : null);
       }
     } catch {
       /* non-fatal */
@@ -1452,14 +1475,25 @@ export default function BookKnowledgeBase() {
                     ? chunksTotal
                     : `${chunksPreview.length} of ${chunksTotal}`})
                 </p>
-                {chunksPreview.some((c) => c.needsSourceReview) ? (
-                  <div className="mb-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>
-                      Suspect OCR or diagram-label text is held back from AI use. Reindex this book to re-read the affected pages.
-                    </span>
-                  </div>
-                ) : null}
+                {(() => {
+                  const counts = chunkQualityCounts(chunksPreview, chunkQuality);
+                  if (!counts.heldBackCount && !counts.detectedServedCount) return null;
+                  return (
+                    <div className="mb-3 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        {counts.heldBackCount
+                          ? `${counts.heldBackCount} chunk${counts.heldBackCount === 1 ? " is" : "s are"} held back from AI use (damaged formulas). `
+                          : "No chunks are held back from AI use. "}
+                        {counts.detectedServedCount
+                          ? `${counts.detectedServedCount} more ${counts.detectedServedCount === 1 ? "has" : "have"} a possible problem but ${counts.detectedServedCount === 1 ? "is" : "are"} still used by AI. `
+                          : ""}
+                        {/* Reindex re-reads pages from the page image for maths-heavy books only. */}
+                        {chunkQuality?.mathHeavy === false ? "" : "Reindex this book to re-read the affected pages."}
+                      </span>
+                    </div>
+                  );
+                })()}
                 <div className="space-y-3">
                   {chunksPreview.map((c, i) => {
                     // "Ch 1 › 1.2 Square Numbers · part 2 of 3": a heading line where the section changes.
