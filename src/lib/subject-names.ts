@@ -141,7 +141,8 @@ export function isActiveCatalogSubject(subject: {
 /**
  * Some boards' subject rows use short upper-case codes ("BIO", "MATHS", "PHY/CHE",
  * "SL HINDI"); show full names without renaming stored rows. Mirrors the backend
- * utils/subjectDisplayLabel.js.
+ * utils/subjectDisplayLabel.js, and title-cases every word so a stored
+ * "SECOND LANGUAGE HINDI" reads "Second Language Hindi".
  */
 const SUBJECT_CODE_LABELS: Record<string, string> = {
   bio: 'Biology',
@@ -167,22 +168,22 @@ const SUBJECT_CODE_LABELS: Record<string, string> = {
 
 const KEEP_UPPER_SUBJECT_WORDS = new Set(['SL', 'TL', 'FL', 'EVS', 'IIT', 'NEET', 'JEE', 'GK', 'IT', 'AI', 'II', 'III']);
 
+/** First letter of each word capital, the rest lowercase. Abbreviations stay upper. */
+function titleCaseStoredSubjectName(plain: string): string {
+  return plain
+    .split(/(\s+|\/)/)
+    .map((part) => {
+      if (!/^[A-Za-z]+$/.test(part)) return part;
+      if (KEEP_UPPER_SUBJECT_WORDS.has(part.toUpperCase())) return part.toUpperCase();
+      return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+    })
+    .join('');
+}
+
 function prettySubjectCode(plain: string): string {
   const key = plain.toLowerCase().replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ');
   if (SUBJECT_CODE_LABELS[key]) return SUBJECT_CODE_LABELS[key];
-  if (/[A-Z]/.test(plain) && plain === plain.toUpperCase()) {
-    return plain
-      .split(/(\s+|\/)/)
-      .map((part) =>
-        /^[A-Za-z]+$/.test(part)
-          ? KEEP_UPPER_SUBJECT_WORDS.has(part.toUpperCase())
-            ? part.toUpperCase()
-            : part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
-          : part,
-      )
-      .join('');
-  }
-  return plain;
+  return titleCaseStoredSubjectName(plain);
 }
 
 /** Strip soft-delete suffix and class suffix for display (e.g. Chemistry_10 → Chemistry). */

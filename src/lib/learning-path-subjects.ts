@@ -3,6 +3,7 @@ import {
   displaySubjectName,
   extractPlainSubjectName,
   normalizeSubjectDisplayKey,
+  subjectDisplayLabel,
 } from '@/lib/subject-names';
 
 export function isIitLearningPathSubject(subject: {
@@ -20,35 +21,9 @@ export function isIitLearningPathSubject(subject: {
   return /\b(iit|neet|jee)\b/i.test(name);
 }
 
+/** Same label the backend uses for a stored subject name, with each word capitalized. */
 export function learningPathDisplayName(name: string): string {
-  const plain = extractPlainSubjectName(name || '').trim();
-  if (!plain) return String(name || '').trim() || 'Subject';
-  const lower = plain
-    .toLowerCase()
-    .replace(/\b(iit|neet|jee)\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const aliases: Record<string, string> = {
-    bio: 'Biology',
-    biology: 'Biology',
-    chem: 'Chemistry',
-    chemistry: 'Chemistry',
-    phy: 'Physics',
-    physics: 'Physics',
-    math: 'Mathematics',
-    maths: 'Mathematics',
-    mathematics: 'Mathematics',
-    eng: 'English',
-    english: 'English',
-    sci: 'Science',
-    science: 'Science',
-    sst: 'Social Science',
-    social: 'Social Science',
-    'social science': 'Social Science',
-    'social studies': 'Social Science',
-  };
-  if (aliases[lower]) return aliases[lower];
-  return plain.charAt(0).toUpperCase() + plain.slice(1);
+  return subjectDisplayLabel(name) || String(name || '').trim() || 'Subject';
 }
 
 function preferSubject<T extends { name?: string; contentCount?: number; teacherCount?: number; totalContent?: number }>(

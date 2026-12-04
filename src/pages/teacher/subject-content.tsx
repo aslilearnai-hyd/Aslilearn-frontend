@@ -1,4 +1,4 @@
-import { canonicalTeacherSubjectLabel } from '@/lib/subject-names';
+import { subjectDisplayLabel } from '@/lib/subject-names';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRoute, useLocation, useSearch } from 'wouter';
 import { Button } from '@/components/ui/button';
@@ -249,8 +249,8 @@ export default function TeacherSubjectContent() {
                   <BookOpen className="w-7 h-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-bold mb-1 uppercase tracking-wide">
-                    {subject?.name ? canonicalTeacherSubjectLabel(subject.name) : 'Subject'}
+                  <h1 className="text-2xl sm:text-3xl font-bold mb-1">
+                    {subject?.name ? subjectDisplayLabel(subject.name) || subject.name : 'Subject'}
                   </h1>
                   {subject?.description && (
                     <p className="text-blue-100 text-sm sm:text-base">{subject.description}</p>
