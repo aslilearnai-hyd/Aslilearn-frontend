@@ -925,7 +925,7 @@ const ClassDashboard = () => {
 
           <TabsContent value="classes" className="mt-0 space-y-3 sm:space-y-4 lg:space-y-6">
             {/* Action Bar */}
-            <div className="w-full bg-white/80 backdrop-blur-xl rounded-3xl p-3 sm:p-4 shadow-xl border border-white/20">
+            <div className="w-full bg-white rounded-3xl p-3 sm:p-4 shadow-xl border border-slate-200">
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 sm:flex-1 min-w-0">
                   <div className="relative w-full sm:w-64 sm:shrink-0">
@@ -934,12 +934,12 @@ const ClassDashboard = () => {
                       placeholder="Search classes..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 sm:pl-11 w-full rounded-xl bg-white/70 border-gray-200 text-gray-900 backdrop-blur-sm"
+                      className="pl-10 sm:pl-11 w-full rounded-xl bg-white border-gray-200 text-gray-900 "
                     />
                   </div>
                   
                   <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                    <SelectTrigger className="w-full sm:w-48 max-w-full rounded-xl bg-white/70 border-gray-200 text-gray-900 backdrop-blur-sm">
+                    <SelectTrigger className="w-full sm:w-48 max-w-full rounded-xl bg-white border-gray-200 text-gray-900 ">
                       <SelectValue placeholder="Filter by subject" />
                     </SelectTrigger>
                     <SelectContent className="max-w-[min(100vw-2rem,22rem)]">
@@ -1040,15 +1040,15 @@ const ClassDashboard = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`group relative flex h-full min-w-0 flex-col overflow-hidden bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border ${
+                className={`group relative flex h-full min-w-0 flex-col overflow-hidden bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border ${
                   isExpanded ? 'border-sky-400 border-2' : 'border-white/20'
                 }`}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-sky-400/10 to-blue-500/10 backdrop-blur-sm"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-sky-400/10 to-blue-500/10 "></div>
                 <div className="relative z-10 flex flex-1 flex-col p-3 sm:p-4 lg:p-6 min-w-0">
                   <div className="flex items-start justify-between gap-2 mb-4 min-w-0">
                     <div className="flex items-center space-x-3 min-w-0 flex-1">
-                      <div className="p-3 bg-white/40 rounded-xl backdrop-blur-sm shrink-0">
+                      <div className="p-3 bg-white rounded-xl shrink-0">
                         <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-sky-600" />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -1329,7 +1329,7 @@ const ClassDashboard = () => {
           </TabsContent>
 
           <TabsContent value="promote-class" className="mt-0 space-y-3 sm:space-y-4 lg:space-y-6">
-            <Card className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20">
+            <Card className="bg-white rounded-3xl shadow-xl border border-slate-200">
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-500 bg-clip-text text-transparent">
                   Promote Classes
@@ -1559,7 +1559,7 @@ const ClassDashboard = () => {
             if (!open) resetAddClassForm();
           }}
         >
-          <DialogContent className="bg-white/90 backdrop-blur-xl border-sky-200">
+                   <DialogContent className="bg-white border-sky-200">
             <DialogHeader>
               <DialogTitle className="text-sky-900">Add New Class</DialogTitle>
               <DialogDescription>
@@ -1576,7 +1576,7 @@ const ClassDashboard = () => {
                     id="classNumber"
                     value={newClass.classNumber}
                     onChange={(e) => setNewClass({ ...newClass, classNumber: e.target.value })}
-                    className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm"
+                                                                                              className="rounded-xl bg-white border-sky-200 text-sky-900 "
                     required
                     placeholder="e.g., 10, 11, 12"
                   />
@@ -1598,7 +1598,7 @@ const ClassDashboard = () => {
                       }
                     }}
                   >
-                    <SelectTrigger className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm">
+                    <SelectTrigger className="rounded-xl bg-white border-sky-200 text-sky-900 ">
                       <SelectValue placeholder="Select section" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1622,7 +1622,7 @@ const ClassDashboard = () => {
                           e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 3)
                         )
                       }
-                      className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm mt-2"
+                                           className="rounded-xl bg-white border-sky-200 text-sky-900 mt-2"
                       placeholder="Enter section letter (e.g. D)"
                       maxLength={3}
                       autoFocus
@@ -1637,7 +1637,7 @@ const ClassDashboard = () => {
                   id="description"
                   value={newClass.description}
                   onChange={(e) => setNewClass({ ...newClass, description: e.target.value })}
-                  className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm"
+ className="rounded-xl bg-white border-sky-200 text-sky-900 "
                   rows={3}
                   placeholder="Optional description for this class"
                 />
@@ -1670,7 +1670,7 @@ const ClassDashboard = () => {
             if (!open) resetEditClassForm();
           }}
         >
-          <DialogContent className="bg-white/90 backdrop-blur-xl border-sky-200">
+            <DialogContent className="bg-white border-sky-200">
             <DialogHeader>
               <DialogTitle className="text-sky-900">Edit Class</DialogTitle>
               <DialogDescription>
@@ -1687,7 +1687,7 @@ const ClassDashboard = () => {
                     id="editClassNumber"
                     value={editClass.classNumber}
                     onChange={(e) => setEditClass({ ...editClass, classNumber: e.target.value })}
-                    className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm"
+ className="rounded-xl bg-white border-sky-200 text-sky-900 "
                     required
                     placeholder="e.g., 10, 11, 12"
                   />
@@ -1711,7 +1711,7 @@ const ClassDashboard = () => {
                   >
                     <SelectTrigger
                       id="editSection"
-                      className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm"
+ className="rounded-xl bg-white border-sky-200 text-sky-900 "
                     >
                       <SelectValue placeholder="Select section" />
                     </SelectTrigger>
@@ -1736,7 +1736,7 @@ const ClassDashboard = () => {
                           e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 3)
                         )
                       }
-                      className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm mt-2"
+ className="rounded-xl bg-white border-sky-200 text-sky-900 mt-2"
                       placeholder="Enter section letter (e.g. D)"
                       maxLength={3}
                       autoFocus
@@ -1753,7 +1753,7 @@ const ClassDashboard = () => {
                   id="editDescription"
                   value={editClass.description}
                   onChange={(e) => setEditClass({ ...editClass, description: e.target.value })}
-                  className="rounded-xl bg-white/70 border-sky-200 text-sky-900 backdrop-blur-sm"
+ className="rounded-xl bg-white border-sky-200 text-sky-900 "
                   rows={3}
                   placeholder="Optional description for this class"
                 />

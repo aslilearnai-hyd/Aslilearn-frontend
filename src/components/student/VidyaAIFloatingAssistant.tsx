@@ -133,7 +133,7 @@ export default function VidyaAIFloatingAssistant({
       {/* Revealed on hover/focus only — a permanently visible bubble covered
           cards on every page it appears. */}
       <div className="pointer-events-none absolute bottom-full right-0 mb-2 w-max max-w-[14rem] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-        <div className="relative rounded-lg border border-sky-200 bg-white/95 p-2.5 shadow-md backdrop-blur-sm">
+        <div className="relative rounded-lg border border-sky-200 bg-white p-2.5 shadow-md ">
           <p className="text-xs font-medium leading-snug text-gray-800 sm:text-sm">
             {messages[currentMessage]}
           </p>

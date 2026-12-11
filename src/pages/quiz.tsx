@@ -353,7 +353,7 @@ export default function QuizPage() {
                 { label: 'Wrong', value: results.incorrect },
                 { label: 'Skipped', value: results.unattempted },
               ].map((stat) => (
-                <div key={stat.label} className="rounded-2xl bg-white/15 px-3 py-3 backdrop-blur-sm">
+                <div key={stat.label} className="rounded-2xl bg-white/15 px-3 py-3 ">
                   <div className="text-xl font-bold tabular-nums">{stat.value}</div>
                   <div className="text-xs text-white/80">{stat.label}</div>
                 </div>

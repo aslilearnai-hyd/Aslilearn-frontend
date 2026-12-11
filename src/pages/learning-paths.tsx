@@ -620,10 +620,7 @@ export default function LearningPaths() {
         {/* Blue hero — books on the right, glow kept subtle */}
         <div className="mb-8">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2f5bff] via-[#3558e8] to-[#2a3fd4] p-5 text-white shadow-[0_18px_40px_-24px_rgba(37,99,235,0.45)] sm:p-7 lg:p-8">
-            <div
-              className="pointer-events-none absolute -right-8 top-1/2 h-48 w-48 -translate-y-1/2 rounded-full bg-white/[0.08] blur-3xl"
-              aria-hidden="true"
-            />
+            
             <BookOpen
               className="pointer-events-none absolute right-[38%] top-6 h-6 w-6 text-white/20"
               strokeWidth={1.4}
@@ -638,7 +635,7 @@ export default function LearningPaths() {
               type="button"
               variant="outline"
               size="sm"
-              className="absolute right-4 top-4 z-10 border-white/25 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25 hover:text-white sm:right-6 sm:top-6"
+              className="absolute right-4 top-4 z-10 border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white sm:right-6 sm:top-6"
               onClick={refreshLibrary}
               disabled={isLoadingSubjects || isLoadingContentCounts}
             >

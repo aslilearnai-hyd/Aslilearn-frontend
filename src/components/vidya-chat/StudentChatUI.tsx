@@ -63,7 +63,7 @@ export function StudentChatUI({ model, className }: StudentChatUIProps) {
     <div
       className={`${className ?? ""} flex h-full max-h-full min-h-0 flex-col overflow-hidden bg-[radial-gradient(ellipse_at_top,_#eef2ff_0%,_#f8fafc_45%,_#f0f9ff_100%)]`}
     >
-      <div className="shrink-0 border-b border-indigo-100/80 bg-white/90 px-3 py-2.5 backdrop-blur">
+      <div className="shrink-0 border-b border-indigo-100/80 bg-white px-3 py-2.5 ">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-indigo-100 bg-white shadow-sm">
             <img src="/Vidya-ai.jpg" alt="" className="h-full w-full object-cover" />
@@ -266,7 +266,7 @@ export function StudentChatUI({ model, className }: StudentChatUIProps) {
         )}
       </div>
 
-      <div className="shrink-0 border-t border-indigo-100/80 bg-white/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur">
+      <div className="shrink-0 border-t border-indigo-100/80 bg-white px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 ">
         {hasMessages && (
           <details open={!model.displayMessages.some(m => m.role === "user")} className="mb-2 text-xs text-slate-600">
             <summary className="cursor-pointer py-1">Suggested questions</summary>

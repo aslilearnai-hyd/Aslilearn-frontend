@@ -210,7 +210,7 @@ export default function AdminSubjectContent() {
         </div>
 
         {/* Calendar View */}
-        <Card className="bg-white/80 backdrop-blur-xl shadow-xl border border-white/20">
+        <Card className="bg-white shadow-xl border border-slate-200">
           <CardHeader>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-xl sm:text-2xl font-bold break-words">Content Calendar</CardTitle>

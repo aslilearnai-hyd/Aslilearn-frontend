@@ -27,7 +27,6 @@ import { LineChart, Line, PieChart as RechartsPieChart, Pie, Cell, ResponsiveCon
 import { useToast } from "@/hooks/use-toast";
 import { API_BASE_URL } from "@/lib/api-config";
 import { cn } from "@/lib/utils";
-import { InteractiveBackground, FloatingParticles } from "@/components/background/InteractiveBackground";
 import { useSuperAdminDrawerNav } from "@/hooks/use-mobile";
 import {
   clearSuperAdminDashboardQueryFromUrl,
@@ -731,25 +730,25 @@ export default function SuperAdminDashboard() {
           <div className="space-y-3 sm:space-y-4 lg:space-y-6">
             {/* Overall Metrics */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+                                                                                         <Card className="bg-white border-slate-200 shadow-xl">
                 <CardContent className="p-4">
                   <p className="text-xs sm:text-sm text-orange-600 font-medium">Total Students</p>
                   <p className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">{stats.totalStudents || realtimeAnalytics.overallMetrics?.totalStudents || 0}</p>
                 </CardContent>
               </Card>
-              <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+                <Card className="bg-white border-slate-200 shadow-xl">
                 <CardContent className="p-4">
                   <p className="text-xs sm:text-sm text-teal-600 font-medium">Total Exams</p>
                   <p className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-teal-400 to-orange-400 bg-clip-text text-transparent">{realtimeAnalytics.overallMetrics?.totalExams || 0}</p>
                 </CardContent>
               </Card>
-              <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+                <Card className="bg-white border-slate-200 shadow-xl">
                 <CardContent className="p-4">
                   <p className="text-xs sm:text-sm text-orange-600 font-medium">Exam Results</p>
                   <p className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent">{realtimeAnalytics.overallMetrics?.totalExamResults || 0}</p>
                 </CardContent>
               </Card>
-              <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+                <Card className="bg-white border-slate-200 shadow-xl">
                 <CardContent className="p-4">
                   <p className="text-xs sm:text-sm text-violet-700 font-medium">Overall Average</p>
                   <p className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-teal-400 to-orange-400 bg-clip-text text-transparent">{realtimeAnalytics.overallMetrics?.overallAverage || 0}%</p>
@@ -778,7 +777,7 @@ export default function SuperAdminDashboard() {
                           <h4 className="font-semibold text-white mb-3">{exam.examTitle}</h4>
                           <div className="space-y-2">
                             {exam.topScorers.slice(0, 5).map((scorer: any, idx: number) => (
-                              <div key={`${scorer.studentId || scorer.studentEmail || scorer.studentName || 'scorer'}-${idx}`} className="flex items-center justify-between p-2 bg-white/90 backdrop-blur-sm rounded border border-white/50 shadow-sm">
+                              <div key={`${scorer.studentId || scorer.studentEmail || scorer.studentName || 'scorer'}-${idx}`} className="flex items-center justify-between p-2 bg-white rounded border border-white/50 shadow-sm">
                                 <div>
                                   <p className="font-medium text-gray-900">{scorer.studentName}</p>
                                   {scorer.schoolName ? <p className="text-xs font-medium text-gray-700">{scorer.schoolName}</p> : null}
@@ -845,7 +844,7 @@ export default function SuperAdminDashboard() {
                 <CardContent className="relative z-10">
                   <div className="space-y-4">
                     {realtimeAnalytics.adminAnalytics.slice(0, 5).map((admin: any, idx: number) => (
-                      <div key={`${admin.adminId || admin.adminEmail || admin.adminName || 'admin'}-${idx}`} className="p-4 bg-white/90 backdrop-blur-sm rounded-lg border border-white/50 shadow-md">
+                      <div key={`${admin.adminId || admin.adminEmail || admin.adminName || 'admin'}-${idx}`} className="p-4 bg-white rounded-lg border border-white/50 shadow-md">
                         <div className="flex items-center justify-between mb-3">
                           <div>
                             <h3 className="font-semibold text-base sm:text-lg text-gray-900">{admin.schoolName || admin.adminName}</h3>
@@ -883,7 +882,7 @@ export default function SuperAdminDashboard() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:p-4 lg:p-6">
             {realtimeAnalytics.insights.slice(0, 2).map((insight: any, index: number) => (
-              <Card key={`${insight.id || insight.title || insight.description || 'insight'}-${index}`} className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+              <Card key={`${insight.id || insight.title || insight.description || 'insight'}-${index}`} className="bg-white border-slate-200 shadow-xl">
                 <CardContent className="p-3 sm:p-4 lg:p-6">
                   <div className="flex items-center space-x-3">
                     <div className="p-2 bg-gradient-to-br from-blue-300 to-blue-400 rounded-lg">
@@ -953,7 +952,7 @@ export default function SuperAdminDashboard() {
 
         {/* Board Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 sm:p-4 lg:p-6">
-          <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+            <Card className="bg-white border-slate-200 shadow-xl">
             <CardContent className="p-3 sm:p-4 lg:p-6">
               <p className="text-xs sm:text-sm text-orange-600 font-medium">Students</p>
               <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-orange-400 to-orange-300 bg-clip-text text-transparent">
@@ -961,7 +960,7 @@ export default function SuperAdminDashboard() {
               </p>
             </CardContent>
           </Card>
-          <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+            <Card className="bg-white border-slate-200 shadow-xl">
             <CardContent className="p-3 sm:p-4 lg:p-6">
               <p className="text-xs sm:text-sm text-teal-600 font-medium">Teachers</p>
               <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-teal-400 to-orange-400 bg-clip-text text-transparent">
@@ -969,7 +968,7 @@ export default function SuperAdminDashboard() {
               </p>
             </CardContent>
           </Card>
-          <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+            <Card className="bg-white border-slate-200 shadow-xl">
             <CardContent className="p-3 sm:p-4 lg:p-6">
               <p className="text-xs sm:text-sm text-orange-600 font-medium">Exams</p>
               <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent">
@@ -977,7 +976,7 @@ export default function SuperAdminDashboard() {
               </p>
             </CardContent>
           </Card>
-          <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+            <Card className="bg-white border-slate-200 shadow-xl">
             <CardContent className="p-3 sm:p-4 lg:p-6">
               <p className="text-xs sm:text-sm text-violet-700 font-medium">Avg Score</p>
               <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-teal-400 to-orange-400 bg-clip-text text-transparent">

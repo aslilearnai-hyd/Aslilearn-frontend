@@ -229,7 +229,7 @@ export function TeacherSettingsPanel() {
     <div className="space-y-5">
       {/* Header card */}
       <div className="relative overflow-hidden rounded-3xl border border-indigo-blue-100/80 bg-gradient-to-br from-sky-100 via-indigo-blue-50 to-violet-100 p-5 sm:p-6">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-white/50 blur-3xl" aria-hidden="true" />
+        
         <div className="relative z-[1] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-indigo-blue-600 text-xl font-bold text-white shadow-md">

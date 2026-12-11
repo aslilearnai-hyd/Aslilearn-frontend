@@ -55,7 +55,7 @@ export function QuizPlayHero({
           ) : null}
         </div>
         <div className="relative mx-auto hidden w-full max-w-[220px] lg:block">
-          <div className="pointer-events-none absolute inset-4 rounded-full bg-white/20 blur-2xl" />
+          
           <img
             src="/Scholar.png"
             alt=""

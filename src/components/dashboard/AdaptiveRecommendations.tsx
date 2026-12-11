@@ -346,7 +346,7 @@ export default function AdaptiveRecommendations(_props: AdaptiveRecommendationsP
       <Card className="bg-gradient-to-br from-purple-50 via-blue-50 to-teal-50 border-2 border-purple-200 shadow-xl">
         <CardHeader>{headerBlock}</CardHeader>
         <CardContent className="space-y-4">
-          <div className="bg-white/80 backdrop-blur-sm rounded-lg p-3 sm:p-4 lg:p-6 border border-purple-100 text-center">
+          <div className="bg-white rounded-lg p-3 sm:p-4 lg:p-6 border border-purple-100 text-center">
             <p className="text-gray-600 mb-2">
               {reasonMessage || 'No adaptive recommendations yet.'}
             </p>
@@ -399,7 +399,7 @@ export default function AdaptiveRecommendations(_props: AdaptiveRecommendationsP
             return (
               <div
                 key={rec.subjectId}
-                className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-purple-100 shadow-sm"
+                className="bg-white rounded-xl p-4 border border-purple-100 shadow-sm"
               >
                 <div className="flex items-center gap-3 min-w-0 mb-4">
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-semibold bg-gradient-to-r from-purple-500 to-blue-500 shrink-0">

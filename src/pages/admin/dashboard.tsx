@@ -571,10 +571,10 @@ const AdminDashboard = () => {
                 onClick={() => selectTab('students')}
                 className="relative overflow-hidden bg-gradient-to-br from-sky-300 to-sky-400 text-white border-0 shadow-lg rounded-responsive p-responsive hover:shadow-xl transition-all duration-300 cursor-pointer hover:scale-105"
               >
-                <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+                               <div className="absolute inset-0 bg-white/10 "></div>
                 <div className="relative z-10">
                   <div className="flex items-center space-x-3 mb-6">
-                    <div className="p-3 bg-white/20 rounded-xl backdrop-blur-sm">
+                                       <div className="p-3 bg-white/20 rounded-xl ">
                       <Users className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                     </div>
                     <h3 className="text-responsive-lg font-bold text-white">Your Students</h3>
@@ -603,10 +603,10 @@ const AdminDashboard = () => {
                 onClick={() => selectTab('teachers')}
                 className="relative overflow-hidden bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl cursor-pointer hover:scale-105 transition-all duration-300"
               >
-                <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
+                <div className="absolute inset-0 bg-white/10 "></div>
                 <div className="relative z-10">
                   <div className="flex items-center space-x-3 mb-6">
-                    <div className="p-3 bg-white/20 rounded-xl backdrop-blur-sm">
+                    <div className="p-3 bg-white/20 rounded-xl ">
                       <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-white" />
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-white">Your Teachers</h3>

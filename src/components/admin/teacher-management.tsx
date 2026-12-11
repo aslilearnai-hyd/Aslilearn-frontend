@@ -1310,7 +1310,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
                   Upload CSV
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-md bg-white/95 border-orange-200 backdrop-blur-xl">
+              <DialogContent className="max-w-md bg-white border-orange-200 ">
                 <DialogHeader>
                   <DialogTitle className="text-lg sm:text-xl font-bold bg-gradient-to-r from-indigo-blue-600 to-violet-600 bg-clip-text text-transparent">
                     Upload Teachers CSV
@@ -1425,7 +1425,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
                   Add Teacher
                 </Button>
               </DialogTrigger>
-            <DialogContent className="max-w-2xl max-h-[90vh] bg-white/95 border-orange-200 backdrop-blur-xl flex flex-col">
+            <DialogContent className="max-w-2xl max-h-[90vh] bg-white border-orange-200 flex flex-col">
               <DialogHeader className="flex-shrink-0">
                 <DialogTitle className="text-lg sm:text-xl font-bold bg-gradient-to-r from-indigo-blue-600 to-violet-600 bg-clip-text text-transparent">Add New Teacher</DialogTitle>
                 <DialogDescription className="text-gray-600 text-xs sm:text-sm">
@@ -1669,7 +1669,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`group relative overflow-hidden bg-white/80 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col ${
+                className={`group relative overflow-hidden bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col ${
                   isSelected ? 'border-2 border-orange-500 ring-2 ring-orange-200' : 'border border-white/20'
                 }`}
               >
@@ -1942,7 +1942,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
 
         {/* Subject Assignment Dialog */}
         <Dialog open={isAssignDialogOpen} onOpenChange={setIsAssignDialogOpen}>
-          <DialogContent className="max-w-2xl bg-white/95 border-orange-200 backdrop-blur-xl">
+          <DialogContent className="max-w-2xl bg-white border-orange-200 ">
             <DialogHeader>
               <DialogTitle className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-blue-600 to-violet-600 bg-clip-text text-transparent">
                 Assign Subjects to {assigningTeacher?.fullName}

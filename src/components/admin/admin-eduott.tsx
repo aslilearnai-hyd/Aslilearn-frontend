@@ -433,7 +433,7 @@ export default function AdminEduOTT() {
     <div className="space-y-3 sm:space-y-4 lg:space-y-6">
       {/* Header — IIT Exclusive branding */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 p-4 sm:p-6 shadow-xl text-white">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-amber-400/15 blur-3xl" />
+        
         <div className="relative z-[1] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/15 ring-1 ring-amber-400/30">
@@ -454,7 +454,7 @@ export default function AdminEduOTT() {
         </div>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20">
+      <div className="bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-200">
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <EduOTTTabsList>

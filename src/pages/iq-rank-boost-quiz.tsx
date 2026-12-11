@@ -410,20 +410,7 @@ export default function IQRankBoostQuiz() {
           >
             {/* Purple hero */}
             <div className="relative overflow-hidden bg-gradient-to-br from-[#5b4be8] via-[#6d4ae8] to-[#8b5cf6] px-5 pb-6 pt-6 sm:px-7 sm:pt-7">
-              {!reduceMotion ? (
-                <>
-                  <motion.div
-                    className="pointer-events-none absolute -right-6 top-2 h-36 w-36 rounded-full bg-white/10 blur-2xl"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                  <motion.div
-                    className="pointer-events-none absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-fuchsia-300/15 blur-2xl"
-                    animate={{ y: [0, 12, 0] }}
-                    transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                </>
-              ) : null}
+              
 
               <motion.div
                 initial={reduceMotion ? false : { scale: 0.85, opacity: 0 }}
@@ -568,13 +555,7 @@ export default function IQRankBoostQuiz() {
             className="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_24px_60px_-30px_rgba(79,70,229,0.55)]"
           >
             <div className="relative overflow-hidden bg-gradient-to-br from-[#5b4be8] via-[#6d4ae8] to-[#8b5cf6] px-5 pb-6 pt-6 text-white sm:px-7 sm:pt-7">
-              {!reduceMotion ? (
-                <motion.div
-                  className="pointer-events-none absolute -right-6 top-2 h-36 w-36 rounded-full bg-white/10 blur-2xl"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                />
-              ) : null}
+              
 
               <div className="relative mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -718,20 +699,7 @@ export default function IQRankBoostQuiz() {
   return (
     <StudentShell>
       <div className="quiz-play-stage relative mx-auto max-w-4xl px-4 py-5 pb-24">
-        {!reduceMotion ? (
-          <>
-            <motion.div
-              className="pointer-events-none absolute -left-8 top-24 h-40 w-40 rounded-full bg-indigo-300/25 blur-3xl"
-              animate={{ x: [0, 18, 0], y: [0, -12, 0] }}
-              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <motion.div
-              className="pointer-events-none absolute -right-6 top-48 h-36 w-36 rounded-full bg-violet-300/25 blur-3xl"
-              animate={{ x: [0, -14, 0], y: [0, 10, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </>
-        ) : null}
+        
 
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
@@ -800,7 +768,7 @@ export default function IQRankBoostQuiz() {
             transition={{ type: 'spring', stiffness: 280, damping: 28 }}
             className="relative overflow-hidden rounded-[1.75rem] border border-indigo-100 bg-white shadow-[0_20px_50px_-28px_rgba(79,70,229,0.5)]"
           >
-            <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-indigo-100/40 blur-2xl" />
+            
 
             <div className="relative p-5 sm:p-7">
               <div className="mb-4 flex items-center justify-between gap-2">

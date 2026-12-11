@@ -411,7 +411,7 @@ export default function SubjectContent() {
             <Link href="/learning-paths">
               <Button 
                 variant="outline" 
-                className="mr-4 bg-white/90 backdrop-blur-sm border-blue-200 text-blue-700 shadow-sm hover:bg-blue-50 hover:text-blue-800 hover:shadow-md transition-all"
+                className="mr-4 bg-white border-blue-200 text-blue-700 shadow-sm hover:bg-blue-50 hover:text-blue-800 hover:shadow-md transition-all"
               >
                 <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                 Back to Learning Path

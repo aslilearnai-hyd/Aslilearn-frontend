@@ -504,17 +504,7 @@ export default function IQRankBoostSubjects() {
                       >
                         <div className="grid gap-0 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
                           <div className="relative min-h-[210px] overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 p-5 sm:p-6">
-                            <motion.div
-                              className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl"
-                              animate={
-                                reduceMotion
-                                  ? undefined
-                                  : isHovered
-                                    ? { scale: 1.25, opacity: 0.9 }
-                                    : { scale: 1, opacity: 0.7 }
-                              }
-                              transition={{ duration: 0.45 }}
-                            />
+                            
                             <div className="relative flex h-full flex-col justify-between gap-6">
                               <div className="flex items-start justify-between gap-3">
                                 <span

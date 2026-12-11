@@ -394,7 +394,7 @@ export function ShortNotesViewer({ content, rawContent }: ShortNotesViewerProps)
       </div>
 
       {pages.length > 1 ? (
-        <section className="rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] backdrop-blur-sm">
+        <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] ">
           <p className="mb-2 text-micro font-bold uppercase tracking-[0.18em] text-slate-500">
             Concept navigator
           </p>

@@ -986,7 +986,7 @@ export default function ContentManagement() {
             <Card key={content._id} className="hover:shadow-xl transition-all duration-300 border-0 overflow-hidden" style={{
               background: 'linear-gradient(135deg, #7dd3fc 0%, #7dd3fc 20%, #2dd4bf 60%, #14b8a6 100%)'
             }}>
-              <CardHeader className="bg-white/10 backdrop-blur-sm">
+              <CardHeader className="bg-white/10 ">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <CardTitle className="text-base sm:text-lg mb-2 text-gray-900 font-semibold">{content.title}</CardTitle>

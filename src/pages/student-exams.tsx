@@ -1175,8 +1175,8 @@ export default function StudentExams() {
         
         {/* Hero */}
         <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-amber-100 via-orange-50 to-rose-100 p-6 sm:p-8 lg:p-10">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-orange-200/40 blur-3xl" />
+          
+          
           <div className="relative z-[1] max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-orange-700">
               <Trophy className="h-4 w-4" aria-hidden="true" />
@@ -1203,7 +1203,7 @@ export default function StudentExams() {
                 { value: availableActiveExams.length, label: availableActiveExams.length === 1 ? 'Available exam' : 'Available exams', Icon: Target },
                 { value: attemptedResultRows.length, label: 'Attempted', Icon: CheckCircle },
               ].map(({ value, label, Icon }) => (
-                <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/85 px-4 py-3 shadow-sm backdrop-blur">
+                <div key={label} className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white px-4 py-3 shadow-sm ">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
                     <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
                   </span>

@@ -224,13 +224,10 @@ export function SuperAdminSidebar({ currentView, onViewChange, user, onLogout }:
   const sidebarContent = (
     <div className="app-shell-sidebar-crazy relative flex h-full min-h-0 flex-col overflow-hidden border-r border-white/60 text-slate-800 shadow-[6px_0_32px_-10px_rgba(99,102,241,0.18)]">
       {/* Soft light atmosphere (same language as student/teacher) */}
-      <div className="app-shell-sidebar-atmosphere pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="sidebar-aurora absolute inset-0" />
-        <div className="sidebar-aurora sidebar-aurora--alt absolute inset-0" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.15)_45%,rgba(255,255,255,0.35)_100%)]" />
-        <div className="absolute -right-10 top-12 h-44 w-44 rounded-full bg-gradient-to-br from-sky-400/35 to-cyan-300/20 blur-3xl" />
-        <div className="absolute -left-12 bottom-16 h-48 w-48 rounded-full bg-gradient-to-tr from-orange-400/30 to-rose-300/15 blur-3xl" />
-      </div>
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.14),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(251,146,60,0.12),transparent_52%)]"
+        aria-hidden="true"
+      />
 
       <div className="relative z-10 flex h-full min-h-0 flex-col">
         <div className="shrink-0 px-3 pt-3 pb-1 lg:px-3 lg:pt-3">
@@ -241,14 +238,13 @@ export function SuperAdminSidebar({ currentView, onViewChange, user, onLogout }:
               setMobileOpen(false);
             }}
             className={cn(
-              "sidebar-brand-card flex w-full items-center gap-3 rounded-2xl border border-white/90 bg-white/80 px-3 py-3 text-left shadow-lg shadow-sky-200/40 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-sky-200 hover:bg-white hover:shadow-xl hover:shadow-orange-200/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/50",
+              "sidebar-brand-card flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 text-left shadow-sm transition-colors hover:border-sky-200 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/50",
               !useDrawerNav && "justify-center lg:justify-start",
             )}
             aria-label="Go to Super Admin home"
             title="Home"
           >
             <div className="relative shrink-0">
-              <span className="sidebar-logo-orbit absolute inset-[-6px] rounded-2xl" aria-hidden="true" />
               <img
                 src="/logo-transparent.png"
                 alt="AsliLearn"
@@ -287,7 +283,7 @@ export function SuperAdminSidebar({ currentView, onViewChange, user, onLogout }:
           ))}
         </nav>
 
-        <div className="shrink-0 mt-auto space-y-2 border-t border-white/70 bg-white/75 px-3 py-3 backdrop-blur-xl">
+        <div className="shrink-0 mt-auto space-y-2 border-t border-slate-200 bg-white px-3 py-3">
           <div
             className={cn(
               "flex items-center gap-3 rounded-xl border border-white/90 bg-white/90 px-2.5 py-2 shadow-sm",
@@ -334,7 +330,7 @@ export function SuperAdminSidebar({ currentView, onViewChange, user, onLogout }:
   if (useDrawerNav) {
     return (
       <>
-        <div className="fixed left-0 right-0 top-0 z-30 border-b border-sky-100/80 bg-white/90 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl">
+        <div className="fixed left-0 right-0 top-0 z-30 border-b border-sky-100/80 bg-white pt-[env(safe-area-inset-top,0px)]">
           <div className="h-14 px-4 flex items-center justify-between min-h-[3.5rem] gap-2">
             <button
               type="button"
@@ -380,7 +376,7 @@ export function SuperAdminSidebar({ currentView, onViewChange, user, onLogout }:
           </div>
         </div>
 
-        <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-sky-100/80 bg-white/95 flex justify-around py-2 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-xl">
+        <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around border-t border-sky-100/80 bg-white py-2 pb-[env(safe-area-inset-bottom,0px)]">
           {mobileNavItems.map((item, index) => {
             const Icon = item.icon;
             const isActive =
