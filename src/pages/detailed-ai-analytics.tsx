@@ -736,7 +736,7 @@ export default function DetailedAIAnalyticsDashboard({
                   </div>
                 ) : (
                   filteredAnalytics?.adminAnalytics.map((admin) => (
-                    <div key={admin.adminId} className="p-4 bg-white/90 backdrop-blur-sm rounded-lg border border-white/50 shadow-md">
+                    <div key={admin.adminId} className="p-4 bg-white rounded-lg border border-white/50 shadow-md">
                       <div className="flex items-center justify-between mb-3">
                         <div>
                           <h3 className="font-semibold text-base sm:text-lg text-gray-900">{admin.adminName}</h3>

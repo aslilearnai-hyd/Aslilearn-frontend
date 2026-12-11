@@ -1,18 +1,13 @@
 import {
-  BookOpen,
   ChevronDown,
-  GraduationCap,
   LogOut,
   Menu,
-  PenTool,
   School,
   Search,
   Sparkles,
-  Star,
-  Zap,
 } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 import { ContactSupportLink } from "@/components/ContactSupportLink";
@@ -42,25 +37,6 @@ type AppShellProps = {
   onSearch?: (q: string) => void;
   children: ReactNode;
 };
-
-const BackpackMini = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M6 8h12M6 8c0-2.21 1.79-4 4-4h4c2.21 0 4 1.79 4 4v10c0 2.21-1.79 4-4 4h-4c-2.21 0-4-1.79-4-4V8z"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M10 8V6c0-1.1.9-2 2-2s2 .9 2 2v2M8 12h8"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
 
 const NAV_ACCENTS = [
   {
@@ -113,90 +89,12 @@ const NAV_ACCENTS = [
   },
 ] as const;
 
-const SPARKLE_SEEDS = Array.from({ length: 18 }, (_, i) => ({
-  id: i,
-  left: `${8 + ((i * 17) % 84)}%`,
-  top: `${6 + ((i * 23) % 88)}%`,
-  size: 3 + (i % 4),
-  delay: (i * 0.35) % 4,
-  duration: 2.2 + (i % 5) * 0.4,
-}));
-
-/* ──────────────────────────────── wild sidebar décor ─────────────────── */
-
 function SidebarAtmosphere() {
-  const floaters = [
-    { Icon: BookOpen, className: "left-2 top-20 text-sky-500/50", delay: 0, size: 26, path: [0, -14, 6, 0] as number[] },
-    { Icon: PenTool, className: "right-3 top-36 text-orange-500/45", delay: 0.6, size: 22, path: [0, 10, -8, 0] as number[] },
-    { Icon: BackpackMini, className: "left-4 bottom-40 text-teal-500/45", delay: 1.2, size: 28, path: [0, -8, 12, 0] as number[] },
-    { Icon: GraduationCap, className: "right-5 bottom-32 text-amber-500/40", delay: 0.3, size: 24, path: [0, 12, -10, 0] as number[] },
-    { Icon: Star, className: "left-8 top-[48%] text-yellow-400/50", delay: 1.8, size: 16, path: [0, -6, 8, 0] as number[] },
-    { Icon: Sparkles, className: "right-8 top-[58%] text-fuchsia-400/45", delay: 0.9, size: 18, path: [0, 10, -6, 0] as number[] },
-    { Icon: Zap, className: "left-12 bottom-24 text-violet-400/40", delay: 1.5, size: 14, path: [0, -12, 4, 0] as number[] },
-    { Icon: BookOpen, className: "right-2 top-[72%] text-indigo-400/35", delay: 2.1, size: 20, path: [0, 8, -12, 0] as number[] },
-  ] as const;
-
   return (
-    <div className="app-shell-sidebar-atmosphere pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="sidebar-aurora absolute inset-0" />
-      <div className="sidebar-aurora sidebar-aurora--alt absolute inset-0" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.15)_45%,rgba(255,255,255,0.35)_100%)]" />
-
-      <div className="sidebar-scanline absolute inset-0 opacity-[0.07]" />
-
-      {SPARKLE_SEEDS.map((s) => (
-        <span
-          key={s.id}
-          className="sidebar-sparkle absolute rounded-full bg-white"
-          style={{
-            left: s.left,
-            top: s.top,
-            width: s.size,
-            height: s.size,
-            animationDelay: `${s.delay}s`,
-            animationDuration: `${s.duration}s`,
-          }}
-        />
-      ))}
-
-      <motion.div
-        className="absolute -right-10 top-12 h-44 w-44 rounded-full bg-gradient-to-br from-sky-400/40 to-cyan-300/20 blur-3xl"
-        animate={{ y: [0, 18, 0], x: [0, -8, 0], scale: [1, 1.15, 1], opacity: [0.5, 0.85, 0.5] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute -left-12 bottom-16 h-48 w-48 rounded-full bg-gradient-to-tr from-orange-400/35 to-rose-300/20 blur-3xl"
-        animate={{ y: [0, -16, 0], x: [0, 10, 0], scale: [1, 1.12, 1], opacity: [0.4, 0.75, 0.4] }}
-        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-      />
-      <motion.div
-        className="absolute left-1/2 top-[42%] h-32 w-32 -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-400/30 to-fuchsia-300/20 blur-3xl"
-        animate={{ x: [0, 22, -12, 0], opacity: [0.35, 0.65, 0.45, 0.35] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-      />
-
-      {floaters.map(({ Icon, className, delay, size, path }, i) => (
-        <motion.div
-          key={i}
-          className={cn("absolute drop-shadow-sm", className)}
-          style={{ width: size, height: size }}
-          animate={{
-            y: path,
-            rotate: [0, i % 2 === 0 ? 12 : -12, 0],
-            scale: [1, 1.08, 1],
-            opacity: [0.4, 0.85, 0.4],
-          }}
-          transition={{
-            duration: 4.5 + i * 0.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay,
-          }}
-        >
-          <Icon className="h-full w-full" />
-        </motion.div>
-      ))}
-    </div>
+    <div
+      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.14),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(251,146,60,0.12),transparent_52%)]"
+      aria-hidden="true"
+    />
   );
 }
 
@@ -215,6 +113,7 @@ function NavRow({
 }) {
   const Icon = item.icon;
   const accent = NAV_ACCENTS[accentIndex % NAV_ACCENTS.length];
+  const reduceMotion = useReducedMotion();
   const [location, setLocation] = useLocation();
 
   const handleClick = (e: MouseEvent) => {
@@ -236,8 +135,8 @@ function NavRow({
 
   return (
     <motion.div
-      whileHover={{ x: 5, scale: 1.02 }}
-      whileTap={{ scale: 0.97 }}
+      whileHover={reduceMotion ? undefined : { x: 5, scale: 1.02 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.97 }}
       transition={{ type: "spring", stiffness: 480, damping: 24 }}
     >
       <Link
@@ -253,12 +152,10 @@ function NavRow({
         {active ? (
           <>
             <motion.span
-              layoutId="app-shell-nav-glow"
+              layoutId={reduceMotion ? undefined : "app-shell-nav-glow"}
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(255,255,255,0.35),transparent_58%)]"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
             />
-            <span className="sidebar-nav-shimmer pointer-events-none absolute inset-0" />
-            <span className="pointer-events-none absolute -right-1 top-1/2 h-8 w-8 -translate-y-1/2 rounded-full bg-white/25 blur-md" />
           </>
         ) : (
           <span className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:bg-gradient-to-r group-hover:from-white/60 group-hover:to-sky-50/40" />
@@ -271,9 +168,15 @@ function NavRow({
               ? accent.icon
               : cn("bg-white/80 text-slate-500 ring-sky-100/90 group-hover:scale-110", accent.idle),
           )}
-          animate={active ? { rotate: [0, -6, 6, 0] } : {}}
-          transition={active ? { duration: 0.5, ease: "easeOut" } : { type: "spring", stiffness: 400, damping: 18 }}
-          whileHover={active ? undefined : { rotate: -10, scale: 1.12 }}
+          animate={reduceMotion || !active ? {} : { rotate: [0, -6, 6, 0] }}
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : active
+                ? { duration: 0.5, ease: "easeOut" }
+                : { type: "spring", stiffness: 400, damping: 18 }
+          }
+          whileHover={reduceMotion || active ? undefined : { rotate: -10, scale: 1.12 }}
         >
           <Icon className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
         </motion.span>
@@ -284,7 +187,7 @@ function NavRow({
 
         {active ? (
           <motion.span
-            initial={{ scale: 0, rotate: -30 }}
+            initial={reduceMotion ? false : { scale: 0, rotate: -30 }}
             animate={{ scale: 1, rotate: 0 }}
             className="relative flex h-5 w-5 shrink-0 items-center justify-center"
           >
@@ -324,6 +227,7 @@ function SidebarBody({
   onNavigate?: () => void;
 }) {
   const [, setLocation] = useLocation();
+  const reduceMotion = useReducedMotion();
 
   const goHome = () => {
     onNavigate?.();
@@ -337,9 +241,9 @@ function SidebarBody({
 
       {/* Product brand */}
       <motion.div
-        initial={{ opacity: 0, y: -12 }}
+        initial={reduceMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, type: "spring", stiffness: 260, damping: 22 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 0.45, type: "spring", stiffness: 260, damping: 22 }}
         className="relative z-10"
       >
         <Link
@@ -348,18 +252,15 @@ function SidebarBody({
             e.preventDefault();
             goHome();
           }}
-          className="sidebar-brand-card mx-3 mt-3 flex items-center gap-3 rounded-2xl border border-white/90 bg-white/80 px-3 py-3 shadow-lg shadow-sky-200/40 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-sky-200 hover:bg-white hover:shadow-xl hover:shadow-orange-200/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/50"
+          className="sidebar-brand-card mx-3 mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3 shadow-sm transition-colors hover:border-sky-200 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400/50"
           aria-label="Go to overview"
           title="Overview"
         >
           <div className="relative shrink-0">
-            <span className="sidebar-logo-orbit absolute inset-[-6px] rounded-2xl" aria-hidden="true" />
-            <motion.img
+            <img
               src="/logo-transparent.png"
               alt=""
-              className="relative h-10 w-10 rounded-xl bg-white object-contain p-0.5 ring-2 ring-white/80"
-              animate={{ y: [0, -3, 0], rotate: [0, 2, -2, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="relative h-10 w-10 rounded-xl bg-white object-contain p-0.5 ring-2 ring-sky-100"
             />
           </div>
           <div className="min-w-0">
@@ -374,7 +275,7 @@ function SidebarBody({
 
       <div className="relative z-10 mx-5 mt-5 mb-2 flex items-center gap-2">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-fuchsia-400/50 to-transparent" />
-        <span className="sidebar-menu-label text-[10px] font-black uppercase tracking-[0.22em]">Menu</span>
+        <span className="text-[10px] font-black uppercase tracking-[0.22em] text-sky-700">Menu</span>
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
       </div>
 
@@ -386,9 +287,9 @@ function SidebarBody({
         {nav.map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, x: -20 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.04 * index, duration: 0.4, ease: "easeOut" }}
+            transition={reduceMotion ? { duration: 0 } : { delay: 0.04 * index, duration: 0.4, ease: "easeOut" }}
           >
             <NavRow
               item={item}
@@ -400,7 +301,7 @@ function SidebarBody({
         ))}
       </nav>
 
-      <div className="relative z-10 border-t border-white/70 bg-white/75 px-3 py-3 backdrop-blur-xl">
+      <div className="relative z-10 border-t border-slate-200 bg-white px-3 py-3">
         <ContactSupportLink className="sidebar-support-btn w-full justify-center rounded-xl border-sky-100/80 bg-white/95 text-slate-700 shadow-sm hover:bg-gradient-to-r hover:from-sky-50 hover:to-orange-50 hover:text-slate-900" />
         <p className="mt-2.5 text-center text-[9px] font-medium leading-tight tracking-wide text-slate-400">
           © {new Date().getFullYear()} AsliLearn AI

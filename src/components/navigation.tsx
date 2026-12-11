@@ -212,7 +212,7 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop Header - Modern Gradient Theme */}
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-ink/10 bg-white/85 shadow-elevated backdrop-blur-xl">
+      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-ink/10 bg-white shadow-elevated ">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between sm:h-22">
             {/* Logo Section - simplified, no border around logo */}
@@ -236,7 +236,7 @@ export default function Navigation() {
             
             {/* Navigation Links - Modern Design */}
             {!isMobile && (
-              <div className="hidden max-w-[min(68vw,900px)] items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-slate-100/90 p-1.5 shadow-sm backdrop-blur-md md:flex">
+              <div className="hidden max-w-[min(68vw,900px)] items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-slate-100/90 p-1.5 shadow-sm md:flex">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   const isActive = location === item.path;
@@ -275,7 +275,7 @@ export default function Navigation() {
                       <Menu className="w-4 h-4 sm:w-5 sm:h-5 text-blue-700" />
                     </Button>
                   </SheetTrigger>
-                  <SheetContent side="right" className="w-72 bg-gradient-to-br from-white via-blue-50/30 to-cyan-50/30 backdrop-blur-xl border-l border-blue-200/30">
+                  <SheetContent side="right" className="w-72 bg-gradient-to-br from-white via-blue-50/30 to-cyan-50/30 border-l border-blue-200/30">
                     <div className="flex flex-col space-y-3 mt-8">
                       {/* Mobile Logo */}
                       <Link href="/dashboard">
@@ -315,7 +315,7 @@ export default function Navigation() {
               ) : (
                 <div className="flex items-center space-x-2 lg:space-x-3">
                   <Link href="/profile" aria-label="Open your profile">
-                    <div className="w-10 h-10 lg:w-11 lg:h-11 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg backdrop-blur-sm border-2 border-white hover:scale-110 transition-transform duration-300 hover:shadow-xl group">
+                    <div className="w-10 h-10 lg:w-11 lg:h-11 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full flex items-center justify-center cursor-pointer shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 hover:shadow-xl group">
                       {userInitials ? (
                         <span className="text-xs lg:text-sm font-semibold text-white group-hover:scale-110 transition-transform">
                           {userInitials}
@@ -329,7 +329,7 @@ export default function Navigation() {
                     onClick={handleLogout}
                     disabled={isLoggingOut}
                     variant="ghost"
-                    className="px-3 lg:px-5 py-2 lg:py-2.5 rounded-full bg-gradient-to-r from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20 text-red-600 backdrop-blur-sm border border-red-300/30 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 font-medium"
+                    className="px-3 lg:px-5 py-2 lg:py-2.5 rounded-full bg-gradient-to-r from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20 text-red-600 border border-red-300/30 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 font-medium"
                   >
                     <LogOut className="w-3 h-3 sm:w-4 sm:h-4 lg:mr-2" />
                     <span className="hidden lg:inline">{isLoggingOut ? "Logging out..." : "Logout"}</span>

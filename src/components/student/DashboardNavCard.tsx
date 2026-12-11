@@ -17,13 +17,11 @@ const toneStyles = {
     card: 'from-violet-100/90 via-white to-white border-violet-100/80 hover:border-violet-200',
     icon: 'bg-violet-600 shadow-violet-200/60',
     chevron: 'text-violet-600 group-hover:bg-violet-50',
-    glow: 'bg-violet-400/20',
   },
   orange: {
     card: 'from-orange-100/90 via-white to-white border-orange-100/80 hover:border-orange-200',
     icon: 'bg-orange-500 shadow-orange-200/60',
     chevron: 'text-orange-600 group-hover:bg-orange-50',
-    glow: 'bg-orange-400/20',
   },
 };
 
@@ -41,12 +39,6 @@ export function DashboardNavCard({ href, title, description, icon, tone }: Dashb
         whileHover={reduceMotion ? undefined : { y: -3, scale: 1.01 }}
         whileTap={reduceMotion ? undefined : { scale: 0.99 }}
       >
-        <div
-          className={cn(
-            'pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full blur-2xl',
-            styles.glow,
-          )}
-        />
         <div
           className={cn(
             'relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg sm:h-16 sm:w-16',

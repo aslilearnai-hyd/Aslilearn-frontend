@@ -2056,8 +2056,6 @@ export default function Dashboard() {
           </div>
         )}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-sky-600 to-cyan-600 p-5 shadow-glow-lg sm:p-8 lg:p-10">
-        <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-white/15 blur-3xl"></div>
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-200/25 blur-3xl"></div>
             <div className="relative z-10 flex items-start gap-3 sm:items-center sm:gap-6">
               {/* Left — welcome copy */}
               <div className="min-w-0 flex-1">
@@ -2080,7 +2078,7 @@ export default function Dashboard() {
                   {vidyaEnabled ? (
                   <Button
                     variant="outline"
-                    className="h-11 whitespace-nowrap border-white/40 !bg-white/10 px-5 text-sm font-bold !text-white backdrop-blur hover:!bg-white/20 sm:h-12 sm:px-6 sm:text-base"
+                    className="h-11 whitespace-nowrap border-white/40 !bg-white/10 px-5 text-sm font-bold !text-white hover:!bg-white/20 sm:h-12 sm:px-6 sm:text-base"
                     onClick={() => setLocation('/ai-tutor')}
                   >
                     Ask Vidya AI
@@ -2687,7 +2685,7 @@ export default function Dashboard() {
         {/* Teacher Remarks Section */}
         {remarks.length > 0 && (
           <div className="mb-responsive relative z-10">
-            <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+                                  <Card className="bg-white border-slate-200 shadow-xl">
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-teal-500 rounded-lg flex items-center justify-center">
@@ -2746,7 +2744,7 @@ export default function Dashboard() {
         {/* AI Risk Analysis Reports Section */}
         {riskAnalysisReports.length > 0 && (
           <div className="mb-responsive relative z-10">
-            <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+              <Card className="bg-white border-slate-200 shadow-xl">
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center">
@@ -2849,7 +2847,7 @@ export default function Dashboard() {
           <div className="min-w-0 space-y-3 sm:space-y-4 lg:space-y-6">
             
             {/* Learning Progress */}
-            <Card className="bg-white/60 backdrop-blur-xl border-white/20 shadow-xl">
+              <Card className="bg-white border-slate-200 shadow-xl">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="bg-gradient-to-r from-orange-600 via-orange-400 to-teal-500 bg-clip-text text-transparent">Your Learning Progress</CardTitle>

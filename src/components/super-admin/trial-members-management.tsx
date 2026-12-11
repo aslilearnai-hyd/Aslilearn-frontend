@@ -553,7 +553,7 @@ export default function TrialMembersManagement() {
         </div>
       </div>
 
-      <div className="sticky top-0 z-10 grid grid-cols-3 rounded-xl border border-slate-200 bg-slate-100/95 p-1 shadow-sm backdrop-blur" role="tablist" aria-label="Trial member role">
+      <div className="sticky top-0 z-10 grid grid-cols-3 rounded-xl border border-slate-200 bg-slate-100 p-1 shadow-sm " role="tablist" aria-label="Trial member role">
         {[
           { value: 'student', label: `Students${summary ? ` (${summary.students})` : ''}`, icon: UserRound },
           { value: 'teacher', label: `Teachers${summary ? ` (${summary.teachers})` : ''}`, icon: GraduationCap },

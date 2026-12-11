@@ -1140,7 +1140,7 @@ export default function BookBasedGenerator({ onOpenBookKnowledge, onOpenAiToolDa
                 <div className="max-h-[min(22rem,52vh)] overflow-y-auto rounded-lg border">
                   {visibleBookGroups.map((group) => (
                     <section key={group.key} className="border-b border-slate-100 last:border-b-0">
-                      <p className="sticky top-0 z-10 border-b border-violet-100 bg-violet-50/95 px-3 py-2 text-xs font-bold uppercase tracking-wide text-violet-900 backdrop-blur-sm">
+                      <p className="sticky top-0 z-10 border-b border-violet-100 bg-violet-50 px-3 py-2 text-xs font-bold uppercase tracking-wide text-violet-900 ">
                         {group.label}
                         <span className="ml-2 font-medium normal-case tracking-normal text-violet-700">
                           ({group.books.length})

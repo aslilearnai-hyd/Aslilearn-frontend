@@ -305,7 +305,7 @@ export default function SuperAdminAnalyticsDashboard({ onSelectSchool }: SuperAd
                         }
                       : undefined
                   }
-                  className={`p-4 bg-white/90 backdrop-blur-sm rounded-lg border border-white/50 shadow-md ${
+                  className={`p-4 bg-white rounded-lg border border-white/50 shadow-md ${
                     interactive
                       ? 'cursor-pointer transition hover:ring-2 hover:ring-teal-400 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500'
                       : ''

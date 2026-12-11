@@ -482,7 +482,7 @@ const TeacherDashboard = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-50">
       {/* Header */}
-      <div className="bg-white/40 backdrop-blur-xl border-b border-sky-200 shadow-lg">
+      <div className="bg-white border-b border-sky-200 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-4">
@@ -522,7 +522,7 @@ const TeacherDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white/70 backdrop-blur-xl rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
+                                             className="bg-white rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -539,7 +539,7 @@ const TeacherDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white/70 backdrop-blur-xl rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
+ className="bg-white rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -556,7 +556,7 @@ const TeacherDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white/70 backdrop-blur-xl rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
+ className="bg-white rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -573,7 +573,7 @@ const TeacherDashboard = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white/70 backdrop-blur-xl rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
+ className="bg-white rounded-2xl p-3 sm:p-4 lg:p-6 shadow-lg border border-sky-200"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -589,7 +589,7 @@ const TeacherDashboard = () => {
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-3 sm:space-y-4 lg:space-y-6">
-          <TabsList className="bg-white/40 backdrop-blur-xl border border-sky-200">
+          <TabsList className="bg-white border border-sky-200">
             <TabsTrigger value="overview" className="data-[state=active]:bg-sky-100 data-[state=active]:text-sky-900">
               Overview
             </TabsTrigger>
@@ -640,7 +640,7 @@ const TeacherDashboard = () => {
 
             {/* Content Statistics */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:p-4 lg:p-6">
-              <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                                                                             <Card className="bg-white border-sky-200">
                 <CardContent className="p-3 sm:p-4 lg:p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -652,7 +652,7 @@ const TeacherDashboard = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                <Card className="bg-white border-sky-200">
                 <CardContent className="p-3 sm:p-4 lg:p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -664,7 +664,7 @@ const TeacherDashboard = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                <Card className="bg-white border-sky-200">
                 <CardContent className="p-3 sm:p-4 lg:p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -680,7 +680,7 @@ const TeacherDashboard = () => {
             {/* Recent Content */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:p-4 lg:p-6">
               {/* Recent Videos */}
-              <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                <Card className="bg-white border-sky-200">
                 <CardHeader>
                   <CardTitle className="text-sky-900 flex items-center justify-between">
                     <div className="flex items-center">
@@ -756,7 +756,7 @@ const TeacherDashboard = () => {
               </Card>
 
               {/* Recent Quizzes */}
-              <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                <Card className="bg-white border-sky-200">
                 <CardHeader>
                   <CardTitle className="text-sky-900 flex items-center justify-between">
                     <div className="flex items-center">
@@ -866,7 +866,7 @@ const TeacherDashboard = () => {
             </Card>
 
             {/* Recent Assessments */}
-            <Card className="bg-white/70 backdrop-blur-xl border-sky-200">
+                  <Card className="bg-white border-sky-200">
                   <CardHeader>
                 <CardTitle className="text-sky-900 flex items-center justify-between">
                   <div className="flex items-center">

@@ -80,7 +80,6 @@ import { EduOTTTabsList, eduOttTabTriggerClass } from '@/components/eduott/EduOT
 import { EduOTTFeaturedHero, EduOTTStage } from '@/components/eduott/EduOTTStage';
 import { getEduOTTThumbnailUrl, resolveContentDurationSeconds } from '@/lib/eduott-video-utils';
 import { Skeleton } from '@/components/ui/skeleton';
-import { InteractiveBackground, FloatingParticles } from "@/components/background/InteractiveBackground";
 import { isVidyaEnabledForUser } from '@/lib/vidya-access';
 import { TeacherVidyaToolsGrid } from '@/components/teacher/TeacherVidyaToolsGrid';
 import { isAiToolVisibleForSubjects } from '@/lib/ai-tool-subject-rules';
@@ -2374,7 +2373,7 @@ const TeacherDashboard = () => {
                   }}
                   variant="outline"
                   size="sm"
-                  className="shrink-0 border-white/25 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25 hover:text-white"
+                  className="shrink-0 border-white/25 bg-white/15 text-white hover:bg-white/25 hover:text-white"
                   disabled={isLoading}
                 >
                   <RefreshCw className={'mr-2 h-4 w-4' + (isLoading ? ' animate-spin' : '')} />
@@ -2391,8 +2390,8 @@ const TeacherDashboard = () => {
               {dashboardSubTab === 'ai-classes' && (
                 <>
               <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-sky-600 to-cyan-600 p-5 shadow-glow-lg sm:p-8">
-                <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-amber-200/25 blur-3xl" />
+                
+                
                 <div className="relative z-10 min-w-0">
                   <h2 className="mb-2 font-display text-2xl font-extrabold leading-tight !text-white sm:text-3xl lg:text-4xl">
                     Welcome, {getTeacherDisplayName(teacherUser || getStoredUser())}!
@@ -2639,7 +2638,7 @@ const TeacherDashboard = () => {
 
                 {/* Tabs for Teacher Tools and Chat */}
                 <div className="mt-5">
-                  <div className="inline-flex min-h-12 w-full gap-1 overflow-x-auto rounded-xl border border-white/70 bg-white/90 p-1 backdrop-blur-sm sm:w-auto">
+                  <div className="inline-flex min-h-12 w-full gap-1 overflow-x-auto rounded-xl border border-white/70 bg-white p-1 sm:w-auto">
                     <button
                       onClick={() => setVidyaAiTab('teacher-tools')}
                       className={`min-h-10 flex-1 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
@@ -2856,8 +2855,8 @@ const TeacherDashboard = () => {
               {/* My Students / Reports (student analysis) */}
               {(dashboardSubTab === 'students' || dashboardSubTab === 'reports') && (
                 <div className="relative overflow-hidden rounded-3xl border border-indigo-blue-100/70 bg-gradient-to-br from-sky-100 via-indigo-blue-50 to-violet-100 p-4 shadow-sm sm:p-5 lg:p-6">
-                  <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-white/50 blur-3xl" aria-hidden="true" />
-                  <div className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-violet-200/35 blur-3xl" aria-hidden="true" />
+                  
+                  
 
                   <div className="relative z-[1] space-y-4 sm:space-y-6">
                     {/* Heading intentionally omitted — the page hero above already
@@ -2865,7 +2864,7 @@ const TeacherDashboard = () => {
 
                   {/* Students Sub-Tabs — hidden on dedicated Reports view */}
                   {dashboardSubTab === 'students' ? (
-                  <div className="rounded-2xl border border-white/80 bg-white/90 p-2 shadow-sm backdrop-blur-sm">
+                  <div className="rounded-2xl border border-white/80 bg-white p-2 shadow-sm ">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Button
                         variant={studentsSubTab === 'list' ? 'default' : 'ghost'}
@@ -2935,7 +2934,7 @@ const TeacherDashboard = () => {
                   {dashboardSubTab === 'students' && studentsSubTab === 'list' && (
                     <>
                       {/* Search Bar */}
-                      <div className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm backdrop-blur-sm">
+                      <div className="rounded-2xl border border-white/80 bg-white p-4 shadow-sm ">
                         <div className="relative">
                           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-blue-500" />
                           <Input
@@ -2947,7 +2946,7 @@ const TeacherDashboard = () => {
                         </div>
                       </div>
 
-                  <div className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm backdrop-blur-sm sm:p-6">
+                  <div className="rounded-2xl border border-white/80 bg-white p-4 shadow-sm sm:p-6">
                     <DashboardScrollPanel>
                       <table className="w-full min-w-[960px]">
                         <thead className="sticky top-0 z-10 bg-white">
@@ -3254,7 +3253,7 @@ const TeacherDashboard = () => {
                       {/* Header — hidden on the dedicated Reports tab, which already
                           shows this title/description in the page hero above. */}
                       {dashboardSubTab !== 'reports' ? (
-                      <div className="bg-white/60 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-sm border border-white/20">
+                      <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
                         <div className="flex items-center gap-3">
                           <div className="w-11 h-11 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center shrink-0">
                             <BarChart3 className="w-5 h-5 text-white" />
@@ -3268,7 +3267,7 @@ const TeacherDashboard = () => {
                       ) : null}
 
                       {/* Search Bar and Filters */}
-                      <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20">
+                                                                                             <div className="bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-200">
                         <div className="space-y-4">
                           {/* Search Bar */}
                           <div className="relative">
@@ -3277,7 +3276,7 @@ const TeacherDashboard = () => {
                               placeholder="Search students by name, email, or phone..."
                               value={searchTerm}
                               onChange={(e) => setSearchTerm(e.target.value)}
-                              className="px-0 pl-10 sm:pl-11 w-full rounded-xl bg-white/70 border-gray-200 text-gray-900 backdrop-blur-sm"
+                              className="px-0 pl-10 sm:pl-11 w-full rounded-xl bg-white border-gray-200 text-gray-900 "
                             />
                           </div>
                           
@@ -3373,7 +3372,7 @@ const TeacherDashboard = () => {
                       ) : null}
 
                       {isLoadingProgress ? (
-                        <div className="bg-white/60 backdrop-blur-xl rounded-2xl px-4 py-8 shadow-sm border border-white/20 text-center">
+                        <div className="bg-white rounded-2xl px-4 py-8 shadow-sm border border-slate-200 text-center">
                           <div className="flex flex-col items-center justify-center">
                             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mb-3" />
                             <p className="text-sm text-gray-600">Loading student progress…</p>
@@ -3407,7 +3406,7 @@ const TeacherDashboard = () => {
                   {dashboardSubTab === 'students' && studentsSubTab === 'submissions' && (
                     <div className="space-y-4 sm:space-y-6 lg:space-y-8">
                       {/* Header */}
-                      <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20">
+                        <div className="bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-200">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
                           <div className="flex items-start gap-3 min-w-0">
                             <div className="w-12 h-12 shrink-0 bg-gradient-to-br from-purple-500 to-blue-600 rounded-lg flex items-center justify-center">
@@ -3429,7 +3428,7 @@ const TeacherDashboard = () => {
                       </div>
 
                       {isLoadingSubmissions ? (
-                        <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-12 shadow-xl border border-white/20 text-center">
+                        <div className="bg-white rounded-3xl p-12 shadow-xl border border-slate-200 text-center">
                           <div className="flex flex-col items-center justify-center">
                             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mb-4"></div>
                             <p className="text-gray-600">Loading submissions...</p>
@@ -3438,7 +3437,7 @@ const TeacherDashboard = () => {
                       ) : (
                         <div className="space-y-4 sm:space-y-6 lg:space-y-8">
                           {/* Homework Submissions Section */}
-                          <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20">
+                            <div className="bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-200">
                             <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                               <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
                               H.W Submissions
@@ -3633,7 +3632,7 @@ const TeacherDashboard = () => {
                           </div>
 
                           {/* Submissions by Students Section */}
-                          <div className="bg-white/60 backdrop-blur-xl rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-white/20">
+                            <div className="bg-white rounded-3xl p-3 sm:p-4 lg:p-6 shadow-xl border border-slate-200">
                             <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                               <Users className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
                               H.W Submissions by Students

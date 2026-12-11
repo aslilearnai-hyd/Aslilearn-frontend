@@ -582,7 +582,7 @@ export function TeacherExamQuestionAnalytics({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[200] bg-slate-950/40 backdrop-blur-sm"
+              className="fixed inset-0 z-[200] bg-slate-950/40 "
             >
               <motion.div
                 initial={{ y: 24, opacity: 0 }}
@@ -708,7 +708,7 @@ export function TeacherExamQuestionAnalytics({
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white/60 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-xl border border-white/20"
+        className="bg-white rounded-2xl p-4 sm:p-5 shadow-xl border border-slate-200"
       >
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
           <div>

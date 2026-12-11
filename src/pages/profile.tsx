@@ -378,7 +378,7 @@ export default function Profile() {
         : null;
 
   const profileSettingsSection = (
-    <Card className="border-white/80 bg-white/90 shadow-sm backdrop-blur-sm">
+                   <Card className="border-white/80 bg-white shadow-sm ">
       <CardHeader>
         <CardTitle className="flex items-center">
           <Settings className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
@@ -488,8 +488,8 @@ export default function Profile() {
     <StudentShell contentClassName="w-full p-0">
       <div className="relative min-h-[calc(100dvh-4.5rem)] overflow-hidden bg-gradient-to-br from-sky-100 via-teal-50 to-indigo-blue-50 px-4 py-6 pb-10 sm:px-6 sm:py-8 lg:px-8">
         {/* Soft decorative atmosphere */}
-        <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-sky-300/25 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-16 bottom-24 h-80 w-80 rounded-full bg-teal-200/30 blur-3xl" aria-hidden="true" />
+        
+        
         <div className="pointer-events-none absolute right-2 top-20 h-36 w-36 opacity-[0.14] sm:right-6 sm:top-24 sm:h-48 sm:w-48 lg:h-56 lg:w-56" aria-hidden="true">
           <img src="/ROBOT.gif" alt="" className="h-full w-full object-contain" />
         </div>
@@ -497,7 +497,7 @@ export default function Profile() {
         <div className="relative z-[1] mx-auto w-full max-w-7xl">
         
         {/* Profile Header */}
-        <Card className="mb-8 overflow-visible min-w-0 border-white/80 bg-white/90 shadow-sm backdrop-blur-sm">
+        <Card className="mb-8 overflow-visible min-w-0 border-white/80 bg-white shadow-sm ">
           <CardContent className="p-3 sm:p-4 lg:p-6 overflow-visible min-w-0">
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
@@ -640,7 +640,7 @@ export default function Profile() {
                 {profileSettingsSection}
 
                 {/* Performance Stats */}
-                <Card className="border-white/80 bg-white/90 shadow-sm backdrop-blur-sm">
+                  <Card className="border-white/80 bg-white shadow-sm ">
                   <CardHeader>
                     <CardTitle className="flex items-center">
                       <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />

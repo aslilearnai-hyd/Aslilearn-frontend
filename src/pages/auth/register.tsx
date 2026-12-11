@@ -197,8 +197,8 @@ const Register = () => {
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-sky-50 via-white to-orange-50 px-4 py-8 sm:py-12 2xl:py-16 board:px-10 board:py-20">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-10 top-20 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl" />
-        <div className="absolute bottom-20 right-10 h-96 w-96 rounded-full bg-orange-300/20 blur-3xl" />
+        
+        
       </div>
 
       <motion.div
@@ -206,7 +206,7 @@ const Register = () => {
         animate={{ opacity: 1, y: 0 }}
         className="relative z-10 mx-auto w-full max-w-3xl 2xl:max-w-4xl board:max-w-5xl"
       >
-        <Card className="border-white/40 bg-white/90 shadow-xl backdrop-blur-sm board:shadow-2xl">
+        <Card className="border-white/40 bg-white shadow-xl board:shadow-2xl">
           <CardHeader className="space-y-3 px-5 text-center sm:px-8 board:space-y-4 board:px-12 board:pt-10">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-sky-500 board:h-16 board:w-16">
               <Sparkles className="h-7 w-7 text-white board:h-8 board:w-8" />

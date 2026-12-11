@@ -886,7 +886,7 @@ const PdfMobileScrollViewer = forwardRef<PdfMobileScrollViewerHandle, PdfMobileS
           className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center px-3"
           data-pdf-page-hud=""
         >
-          <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-stone-200/90 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4 sm:py-3">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-stone-200/90 bg-white px-3 py-2.5 shadow-lg sm:gap-3 sm:px-4 sm:py-3">
             <Button
               type="button"
               variant="outline"

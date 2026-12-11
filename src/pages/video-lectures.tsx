@@ -295,16 +295,16 @@ export default function VideoLectures() {
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center space-x-2">
-                      <Badge className="text-xs bg-white/20 text-white border-white/30 backdrop-blur-sm group-hover:bg-white/30 group-hover:shadow-lg transition-all duration-500">
+                      <Badge className="text-xs bg-white/20 text-white border-white/30 group-hover:bg-white/30 group-hover:shadow-lg transition-all duration-500">
                         {video.subjectId}
                       </Badge>
                       {video.isYouTubeVideo && (
-                        <Badge className="text-xs bg-red-500/80 text-white border-red-400 backdrop-blur-sm group-hover:bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg transition-all duration-500">
+                        <Badge className="text-xs bg-red-500/80 text-white border-red-400 group-hover:bg-red-500 group-hover:shadow-red-500/50 group-hover:shadow-lg transition-all duration-500">
                           YouTube
                         </Badge>
                       )}
                     </div>
-                    <Badge className={`text-xs bg-white/20 text-white border-white/30 backdrop-blur-sm group-hover:bg-white/30 group-hover:shadow-lg transition-all duration-500`}>
+                    <Badge className={`text-xs bg-white/20 text-white border-white/30 group-hover:bg-white/30 group-hover:shadow-lg transition-all duration-500`}>
                       {video.difficulty}
                     </Badge>
                   </div>

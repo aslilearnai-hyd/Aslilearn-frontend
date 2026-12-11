@@ -28,8 +28,8 @@ export function EduOTTStage({
   return (
     <div className={cn('space-y-6', className)}>
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 p-6 sm:p-8 lg:p-10 text-white">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-amber-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 left-1/4 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />
+        
+        
 
         <div className="relative z-[1] max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
@@ -54,7 +54,7 @@ export function EduOTTStage({
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 backdrop-blur"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 "
                 >
                   {s.icon && (
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/15 text-amber-200">

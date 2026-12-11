@@ -125,7 +125,7 @@ export function AiToolV2ViewerChrome({ exportRootId }: { exportRootId: string })
     <div
       data-ai-chrome
       className={cn(
-        'sticky top-2 z-30 flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white/95 px-3 py-2.5 shadow-md backdrop-blur-md print:hidden',
+        'sticky top-2 z-30 flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-md print:hidden',
         focusMode && 'border-indigo-200 bg-indigo-50/95',
       )}
     >

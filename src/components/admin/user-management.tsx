@@ -803,7 +803,7 @@ const UserManagement = () => {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: typeof indexKey === 'number' ? 0.03 * indexKey : 0 }}
-      className="group relative min-w-0 overflow-hidden bg-white/80 backdrop-blur-xl rounded-xl p-4 border border-sky-200 hover:border-sky-400 hover:shadow-lg transition-all duration-200"
+      className="group relative min-w-0 overflow-hidden bg-white rounded-xl p-4 border border-sky-200 hover:border-sky-400 hover:shadow-lg transition-all duration-200"
     >
       <div className="flex items-start justify-between gap-2 mb-3 min-w-0">
         <div className="flex items-center space-x-3 min-w-0 flex-1">
@@ -1003,7 +1003,7 @@ const UserManagement = () => {
                   placeholder="Search students by name, email, or class..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="px-0 pl-12 sm:pl-12 h-12 bg-white/70 border-gray-200 text-gray-900 placeholder-gray-600 focus:border-blue-400 focus:ring-blue-400/20 rounded-xl backdrop-blur-sm"
+                  className="px-0 pl-12 sm:pl-12 h-12 bg-white border-gray-200 text-gray-900 placeholder-gray-600 focus:border-blue-400 focus:ring-blue-400/20 rounded-xl "
                 />
               </div>
             </div>
@@ -1055,7 +1055,7 @@ const UserManagement = () => {
                   Upload CSV
                 </Button>
               </DialogTrigger>
-                <DialogContent className="max-w-md bg-white/80 border-sky-200 backdrop-blur-xl">
+                              <DialogContent className="max-w-md bg-white border-sky-200 ">
                   <DialogHeader>
                     <DialogTitle className="text-lg sm:text-xl font-semibold text-sky-900">Upload Students CSV</DialogTitle>
                     <DialogDescription className="text-sky-700">
@@ -1063,7 +1063,7 @@ const UserManagement = () => {
                     </DialogDescription>
                   </DialogHeader>
                   <div className="space-y-3 sm:space-y-4 lg:space-y-6">
-                    <div className="border-2 border-dashed border-sky-300 rounded-xl p-4 sm:p-6 lg:p-8 text-center hover:border-sky-400 transition-colors bg-sky-50 backdrop-blur-sm">
+                    <div className="border-2 border-dashed border-sky-300 rounded-xl p-4 sm:p-6 lg:p-8 text-center hover:border-sky-400 transition-colors bg-sky-50 ">
                       <FileSpreadsheet className="w-16 h-16 text-sky-600 mx-auto mb-4" />
                       <p className="text-sky-800 mb-2 font-medium">Drop your CSV file here</p>
                       <p className="text-xs sm:text-sm text-sky-700 mb-4">CSV Format (comma-separated):</p>
@@ -1166,7 +1166,7 @@ const UserManagement = () => {
               Add New Student
             </Button>
           </DialogTrigger>
-                <DialogContent className="max-w-lg bg-white/80 border-sky-200 backdrop-blur-xl">
+                <DialogContent className="max-w-lg bg-white border-sky-200 ">
                   <DialogHeader>
                     <DialogTitle className="text-lg sm:text-xl font-semibold text-sky-900">Add New Student</DialogTitle>
                     <DialogDescription className="text-sky-700">
@@ -1308,7 +1308,7 @@ const UserManagement = () => {
                         type="button" 
                         variant="outline" 
                         onClick={() => setIsAddDialogOpen(false)}
-                        className="rounded-xl border-sky-200 text-sky-800 hover:bg-sky-50 backdrop-blur-sm"
+                        className="rounded-xl border-sky-200 text-sky-800 hover:bg-sky-50 "
                       >
                     Cancel
                   </Button>
@@ -1459,7 +1459,7 @@ const UserManagement = () => {
             </div>
           ) : (
             <div className="p-12 text-center">
-              <div className="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+              <div className="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-6 ">
                 <Users className="w-12 h-12 text-sky-600" />
               </div>
               <h3 className="text-lg sm:text-xl font-semibold text-sky-900 mb-2">No students found</h3>
@@ -1556,7 +1556,7 @@ const UserManagement = () => {
 
       {/* Assign Class Dialog */}
       <Dialog open={isAssignClassDialogOpen} onOpenChange={setIsAssignClassDialogOpen}>
-        <DialogContent className="max-w-md bg-white/80 border-sky-200 backdrop-blur-xl">
+          <DialogContent className="max-w-md bg-white border-sky-200 ">
           <DialogHeader>
             <DialogTitle className="text-lg sm:text-xl font-semibold text-sky-900">Assign Class to Student</DialogTitle>
             <DialogDescription className="text-sky-700">
@@ -1650,7 +1650,7 @@ const UserManagement = () => {
 
       {/* Edit Student Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-md bg-white/80 border-sky-200 backdrop-blur-xl">
+          <DialogContent className="max-w-md bg-white border-sky-200 ">
           <DialogHeader>
             <DialogTitle className="text-lg sm:text-xl font-semibold text-sky-900">Edit Student Details</DialogTitle>
             <DialogDescription className="text-sky-700">

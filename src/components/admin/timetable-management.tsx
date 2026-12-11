@@ -689,7 +689,7 @@ export default function TimetableManagement() {
   };
 
   const actionBar = (
-    <div className="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white/70 backdrop-blur-xl rounded-2xl p-4 sm:p-6 shadow-xl border border-white/20">
+    <div className="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white rounded-2xl p-4 sm:p-6 shadow-xl border border-slate-200">
       <div className="flex flex-wrap gap-2 items-center w-full lg:w-auto">
         <Select value={filters.classId || 'all'} onValueChange={(v) => setFilters((f) => ({ ...f, classId: v === 'all' ? undefined : v }))}>
           <SelectTrigger className="w-[160px] rounded-xl bg-white border-orange-300 font-medium"><SelectValue placeholder="Select class" /></SelectTrigger>
@@ -775,7 +775,7 @@ export default function TimetableManagement() {
               Upload CSV
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg bg-white/95 border-orange-200 backdrop-blur-xl">
+          <DialogContent className="max-w-lg bg-white border-orange-200 ">
             <DialogHeader>
               <DialogTitle className="text-lg sm:text-xl font-bold bg-gradient-to-r from-indigo-blue-600 to-violet-600 bg-clip-text text-transparent">
                 Upload Timetable

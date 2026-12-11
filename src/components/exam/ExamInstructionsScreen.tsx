@@ -136,20 +136,7 @@ export function ExamInstructionsScreen({
         >
           {/* Hero */}
           <div className="relative overflow-hidden bg-gradient-to-br from-[#5b4be8] via-[#6d4ae8] to-[#8b5cf6] px-5 pb-6 pt-6 sm:px-8 sm:pt-8">
-            {!reduceMotion ? (
-              <>
-                <motion.div
-                  className="pointer-events-none absolute -right-8 top-0 h-40 w-40 rounded-full bg-white/10 blur-2xl"
-                  animate={{ y: [0, -12, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <motion.div
-                  className="pointer-events-none absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-fuchsia-300/15 blur-2xl"
-                  animate={{ y: [0, 12, 0] }}
-                  transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                />
-              </>
-            ) : null}
+            
 
             <motion.div
               initial={reduceMotion ? false : { scale: 0.85, opacity: 0 }}

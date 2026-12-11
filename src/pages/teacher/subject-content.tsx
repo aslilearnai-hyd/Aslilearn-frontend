@@ -231,7 +231,7 @@ export default function TeacherSubjectContent() {
           <Button
             variant="outline"
             onClick={handleBack}
-            className="bg-white/90 backdrop-blur-sm border-blue-200 text-blue-700 shadow-sm hover:bg-blue-50 hover:text-blue-800"
+            className="bg-white border-blue-200 text-blue-700 shadow-sm hover:bg-blue-50 hover:text-blue-800"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             {returnTo === 'eduott' || returnTo === 'edu-ott'

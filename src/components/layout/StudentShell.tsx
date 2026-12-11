@@ -2,10 +2,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { CreditCard } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
-import {
-  FloatingParticles,
-  InteractiveBackground,
-} from "@/components/background/InteractiveBackground";
 import { studentNav, type NavItem } from "@/lib/app-nav";
 import {
   STUDENT_FEATURE_TO_NAV,
@@ -144,14 +140,8 @@ export function StudentShell({
       user={{ name: studentDisplayName, role: "Student" }}
       onLogout={handleLogout}
     >
-      <div className="student-school-surface relative isolate min-h-full">
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <InteractiveBackground />
-          <FloatingParticles />
-        </div>
-        <div className={cn("relative z-10", contentClassName)}>
-          {children}
-        </div>
+      <div className="student-school-surface relative min-h-full">
+        <div className={cn("relative", contentClassName)}>{children}</div>
       </div>
     </AppShell>
   );

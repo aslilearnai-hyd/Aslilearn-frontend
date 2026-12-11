@@ -373,39 +373,6 @@ const Login = () => {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmMWY1ZjkiIGZpbGwtb3BhY2l0eT0iMC40Ij48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
       </div>
 
-      {/* Floating Animated Shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[
-          { left: 8, top: 12 },
-          { left: 72, top: 18 },
-          { left: 24, top: 68 },
-          { left: 84, top: 76 },
-          { left: 46, top: 36 },
-          { left: 58, top: 88 },
-        ].map((position, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-gradient-to-br from-sky-300/30 to-blue-300/30 blur-3xl"
-            style={{
-              width: `${100 + i * 50}px`,
-              height: `${100 + i * 50}px`,
-              left: `${position.left}%`,
-              top: `${position.top}%`,
-            }}
-            animate={{
-              x: [0, 30, 0],
-              y: [0, 30, 0],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 10 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
-
       <AnimatePresence mode="wait">
         {showVideo && (
           <motion.div
@@ -471,7 +438,7 @@ const Login = () => {
             transition={{ duration: 0.6, type: "spring" }}
             className="relative z-10 w-full max-w-6xl 2xl:max-w-7xl board:max-w-[1600px] uhd:max-w-[1800px]"
           >
-            <Card className="relative grid min-h-[680px] overflow-hidden border-white/60 bg-white/95 p-0 shadow-[0_30px_90px_-30px_rgba(6,36,51,0.4)] backdrop-blur-xl lg:grid-cols-[1.05fr_0.95fr] 2xl:min-h-[min(820px,82vh)] board:min-h-[min(920px,86vh)] board:grid-cols-[1.2fr_0.8fr]">
+            <Card className="relative grid min-h-[680px] overflow-hidden border-white/60 bg-white p-0 shadow-[0_30px_90px_-30px_rgba(6,36,51,0.4)] lg:grid-cols-[1.05fr_0.95fr] 2xl:min-h-[min(820px,82vh)] board:min-h-[min(920px,86vh)] board:grid-cols-[1.2fr_0.8fr]">
               {/* Decorative gradient overlay */}
               <div className="absolute left-0 right-0 top-0 z-20 h-1.5 bg-gradient-to-r from-teal-green-400 via-indigo-blue-500 to-amber-400" />
 
@@ -483,12 +450,12 @@ const Login = () => {
                   className="absolute inset-0 h-full w-full object-cover opacity-35"
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#062433]/95 via-[#0b3a45]/88 to-[#0f766e]/75" />
-                <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal-green-400/25 blur-3xl" />
+                
 
                 <div className="relative z-10">
                   <Link
                     href="/"
-                    className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/20 px-3 py-2 backdrop-blur-md"
+                    className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/20 px-3 py-2 "
                   >
                     <img
                       src="/logo-transparent.png"
@@ -511,7 +478,7 @@ const Login = () => {
                 </div>
 
                 <div className="relative z-10 max-w-xl board:max-w-2xl">
-                  <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-teal-green-100 backdrop-blur-md board:text-lg">
+                  <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-teal-green-100 board:text-lg">
                     <Sparkles className="h-5 w-5 board:h-6 board:w-6" />
                     AI-powered education
                   </p>
@@ -533,7 +500,7 @@ const Login = () => {
                     ].map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-base font-semibold text-white/90 backdrop-blur-md board:px-5 board:py-4 board:text-lg"
+                        className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-base font-semibold text-white/90 board:px-5 board:py-4 board:text-lg"
                       >
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-green-300 text-ink">
                           ✓

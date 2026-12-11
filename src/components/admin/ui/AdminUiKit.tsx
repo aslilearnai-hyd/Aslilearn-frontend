@@ -219,8 +219,8 @@ export function AdminPageHero({
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="relative overflow-hidden rounded-3xl border border-indigo-300/30 bg-gradient-to-br from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-5 py-6 text-white shadow-[0_18px_42px_-26px_rgba(79,70,229,0.65)] sm:px-7 sm:py-7"
     >
-      <div className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-16 right-24 h-40 w-40 rounded-full bg-cyan-300/15 blur-3xl" />
+      
+      
 
       <div className="relative flex items-center justify-between gap-4">
         <div className="min-w-0">

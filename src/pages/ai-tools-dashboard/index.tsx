@@ -69,7 +69,7 @@ function ToolCard({
       </CardContent>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-sky-50/70 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-      <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-sky-100/70 blur-2xl" />
+      
     </Card>
   );
 }

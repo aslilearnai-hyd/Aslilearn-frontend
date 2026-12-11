@@ -23,8 +23,8 @@ export function MarketingNav({ scrolled = false }: { scrolled?: boolean }) {
       className={cn(
         "sticky top-0 z-50 border-b transition-colors",
         scrolled
-          ? "border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md"
-          : "border-transparent bg-[#050d24]/95 backdrop-blur-md",
+          ? "border-slate-200 bg-white shadow-sm"
+          : "border-transparent bg-[#050d24]",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -240,7 +240,10 @@ export function MarketingShell({
       setScrolled(false);
       return;
     }
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

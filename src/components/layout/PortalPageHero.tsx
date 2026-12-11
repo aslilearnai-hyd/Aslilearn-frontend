@@ -43,7 +43,6 @@ export function PortalPageHero({
         className,
       )}
     >
-      <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-white/10 blur-3xl" />
       <Sparkles className="pointer-events-none absolute right-8 top-7 h-5 w-5 text-white/20" />
 
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

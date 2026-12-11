@@ -59,7 +59,7 @@ export default function CombinedSuperAdminAnalytics({ initialTab }: Props) {
         onValueChange={(v) => setMainTab(v as AnalyticsMainTab)}
         className="flex min-h-0 flex-1 flex-col overflow-hidden"
       >
-        <TabsList className="sticky top-0 z-10 grid h-auto w-full max-w-4xl shrink-0 grid-cols-3 gap-1 bg-gray-50/95 py-1 backdrop-blur sm:grid-cols-6">
+        <TabsList className="sticky top-0 z-10 grid h-auto w-full max-w-4xl shrink-0 grid-cols-3 gap-1 bg-gray-50 py-1 sm:grid-cols-6">
           <TabsTrigger value="overview" className="gap-2 py-2.5">
             <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4" />
             Overview

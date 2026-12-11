@@ -664,7 +664,7 @@ export function SixSectionViewer({ tool, curriculum, chapter, summary, sections,
     <div className={cn('mx-auto w-full max-w-4xl space-y-5 text-slate-900 dark:text-slate-100', className)}>
       {/* tool header — hero */}
       <div className="relative overflow-hidden rounded-[1.75rem] border border-sky-100 bg-gradient-to-br from-white via-sky-50/40 to-teal-50/50 p-6 shadow-[0_2px_12px_-4px_rgba(14,165,233,0.12)] dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/30">
-        <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-sky-300/25 to-teal-400/15 blur-2xl" />
+        
         <div className="relative flex items-center gap-4">
           <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 text-white shadow-lg shadow-sky-500/25 ring-1 ring-white/40">
             <ToolIcon className="h-8 w-8" />
@@ -763,7 +763,7 @@ export function SixSectionViewer({ tool, curriculum, chapter, summary, sections,
 
       {/* section tabs — "All" (default) plus one focus tab per section */}
       {sections.length > 1 && (
-        <div className="sticky top-0 z-20 flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="sticky top-0 z-20 flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-900/95 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => setActiveTab('all')}

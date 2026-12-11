@@ -465,9 +465,9 @@ export default function AITutor() {
       <div className="min-h-[calc(100dvh-4.5rem)] bg-gradient-to-br from-indigo-blue-100 via-violet-50 to-sky-100 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto w-full max-w-7xl">
           {/* Hero */}
-          <div className="relative mb-6 overflow-hidden rounded-3xl border border-white/70 bg-white/45 p-6 shadow-sm backdrop-blur-sm sm:p-8 lg:p-10">
-            <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-white/55 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-violet-200/45 blur-3xl" />
+          <div className="relative mb-6 overflow-hidden rounded-3xl border border-white/70 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+            
+            
 
             <div className="relative z-[1]">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/75 px-3 py-1 text-sm font-bold text-indigo-blue-700">
@@ -522,7 +522,7 @@ export default function AITutor() {
                   <div
                     key={title}
                     className={cn(
-                      'flex min-w-0 items-center justify-center gap-2 rounded-2xl border px-2 py-3 shadow-sm backdrop-blur sm:justify-start sm:gap-3 sm:px-4',
+                      'flex min-w-0 items-center justify-center gap-2 rounded-2xl border px-2 py-3 shadow-sm sm:justify-start sm:gap-3 sm:px-4',
                       card
                     )}
                   >

@@ -137,7 +137,7 @@ export function EduOTTVideoCard({
         </div>
 
         {durationLabel ? (
-          <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 text-[0.9375rem] font-semibold text-white backdrop-blur-sm">
+          <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 text-[0.9375rem] font-semibold text-white ">
             <Clock className="h-4 w-4 shrink-0" />
             <span>{durationLabel}</span>
           </div>

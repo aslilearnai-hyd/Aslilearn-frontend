@@ -432,7 +432,7 @@ export default function AiReportTab({
           aria-hidden
         />
         <div className="relative z-10 flex flex-col gap-3 sm:block">
-          <span className="self-start sm:absolute sm:right-7 sm:top-[30px] bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-[13px] font-semibold max-w-full truncate">
+          <span className="self-start sm:absolute sm:right-7 sm:top-[30px] bg-white/20 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-[13px] font-semibold max-w-full truncate">
             {examTitle || result.examTitle || 'Exam'} · {totalQuestionCount} Questions
           </span>
           <div>
