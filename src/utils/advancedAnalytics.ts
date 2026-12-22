@@ -24,14 +24,33 @@ export type DifficultyRow = {
   };
 };
 
+export type SubjectCountMap = Record<string, number>;
+
+export type QuestionTypeMatrixStatus = 'correct' | 'wrong' | 'notAnswered';
+
+export type QuestionTypeMatrixSubjects = {
+  correct: SubjectCountMap;
+  wrong: SubjectCountMap;
+  notAnswered: SubjectCountMap;
+};
+
+export type QuestionTypeMatrixRow = {
+  type: string;
+  correct: SubjectCountMap;
+  wrong: SubjectCountMap;
+  notAnswered: SubjectCountMap;
+  subjects?: QuestionTypeMatrixSubjects;
+};
+
+export type AnalyticsSubjectRef = {
+  key: string;
+  label: string;
+};
+
 export type AdvancedAnalyticsPayload = {
   difficultyTimeIntelligence: DifficultyRow[];
-  questionTypeMatrix: Array<{
-    type: string;
-    correct: { physics: number; chemistry: number; maths: number };
-    wrong: { physics: number; chemistry: number; maths: number };
-    notAnswered: { physics: number; chemistry: number; maths: number };
-  }>;
+  subjects?: AnalyticsSubjectRef[];
+  questionTypeMatrix: QuestionTypeMatrixRow[];
   conceptVsApplication: Array<{
     type: 'Concept' | 'Application' | string;
     accuracy: number;
@@ -119,6 +138,282 @@ export const formatTimeBucketCell = (
   const a = Math.max(0, Math.round(Number(avgSec) || 0));
   return `${c} ${a}`;
 };
+
+const SUBJECT_DISPLAY_LABELS: Record<string, string> = {
+  physics: 'Physics',
+  chemistry: 'Chemistry',
+  maths: 'Maths',
+  physics_iit: 'IIT Physics',
+  chemistry_iit: 'IIT Chemistry',
+  maths_iit: 'IIT Maths',
+  biology: 'Biology',
+  biology_iit: 'IIT Biology',
+  science: 'Science',
+  english: 'English',
+  social: 'Social Science',
+  computer: 'Computer Science',
+  hindi: 'Hindi',
+  sanskrit: 'Sanskrit',
+  unknown: 'Unknown',
+};
+
+const SUBJECT_SHORT_LABELS: Record<string, string> = {
+  physics: 'Phy',
+  chemistry: 'Chem',
+  maths: 'Math',
+  physics_iit: 'IIT Phy',
+  chemistry_iit: 'IIT Chem',
+  maths_iit: 'IIT Math',
+  biology: 'Bio',
+  biology_iit: 'IIT Bio',
+  science: 'Sci',
+  english: 'Eng',
+  social: 'Soc',
+  computer: 'Comp',
+  hindi: 'Hin',
+  sanskrit: 'San',
+  unknown: 'Unk',
+};
+
+/** Canonical exam-subject order. CBSE and IIT keys stay distinct. */
+export const SUBJECT_SORT_ORDER = [
+  'physics',
+  'chemistry',
+  'maths',
+  'physics_iit',
+  'chemistry_iit',
+  'maths_iit',
+  'biology',
+  'biology_iit',
+] as const;
+
+const MATRIX_STATUSES: QuestionTypeMatrixStatus[] = ['correct', 'wrong', 'notAnswered'];
+
+const titleCaseSubjectKey = (key: string): string =>
+  key
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(' ');
+
+/**
+ * Normalize a subject key without mapping missing/unknown values onto Maths.
+ * Empty input stays empty so callers can decide how to display it.
+ */
+export const normalizeSubjectKey = (raw: unknown): string => {
+  const key = String(raw ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '_');
+  return key;
+};
+
+const iitBaseKey = (key: string): string | null =>
+  key.endsWith('_iit') && key.length > 4 ? key.slice(0, -4) : null;
+
+export const subjectDisplayLabel = (
+  raw: unknown,
+  payloadSubjects?: AnalyticsSubjectRef[]
+): string => {
+  const original = String(raw ?? '').trim();
+  if (!original) return '';
+  const key = normalizeSubjectKey(original);
+  if (SUBJECT_DISPLAY_LABELS[key]) return SUBJECT_DISPLAY_LABELS[key];
+
+  const payloadLabel = payloadSubjects?.find(
+    (subject) => normalizeSubjectKey(subject.key) === key
+  )?.label;
+  if (payloadLabel && payloadLabel.trim()) return payloadLabel.trim();
+
+  const iitBase = iitBaseKey(key);
+  if (iitBase) {
+    const baseLabel = SUBJECT_DISPLAY_LABELS[iitBase] || titleCaseSubjectKey(iitBase);
+    return `IIT ${baseLabel}`;
+  }
+  return titleCaseSubjectKey(key);
+};
+
+export const subjectShortLabel = (raw: unknown): string => {
+  const original = String(raw ?? '').trim();
+  if (!original) return '';
+  const key = normalizeSubjectKey(original);
+  if (SUBJECT_SHORT_LABELS[key]) return SUBJECT_SHORT_LABELS[key];
+
+  const iitBase = iitBaseKey(key);
+  if (iitBase) {
+    const baseShort = SUBJECT_SHORT_LABELS[iitBase] || titleCaseSubjectKey(iitBase);
+    return `IIT ${baseShort}`;
+  }
+  return titleCaseSubjectKey(key);
+};
+
+export const compareSubjectKeys = (a: string, b: string): number => {
+  const left = normalizeSubjectKey(a);
+  const right = normalizeSubjectKey(b);
+  const leftUnknown = left === 'unknown';
+  const rightUnknown = right === 'unknown';
+  if (leftUnknown && !rightUnknown) return 1;
+  if (!leftUnknown && rightUnknown) return -1;
+
+  const rankedSubjects = SUBJECT_SORT_ORDER as readonly string[];
+  const leftRank = rankedSubjects.indexOf(left);
+  const rightRank = rankedSubjects.indexOf(right);
+  const leftKnown = leftRank !== -1;
+  const rightKnown = rightRank !== -1;
+  if (leftKnown || rightKnown) {
+    if (!leftKnown) return 1;
+    if (!rightKnown) return -1;
+    return leftRank - rightRank;
+  }
+  return left.localeCompare(right);
+};
+
+export const sortSubjectKeys = (keys: Iterable<string>): string[] =>
+  [...new Set([...keys].map((key) => normalizeSubjectKey(key)).filter(Boolean))].sort(
+    compareSubjectKeys
+  );
+
+const asCountMap = (value: unknown): SubjectCountMap => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const counts: SubjectCountMap = {};
+  for (const [rawKey, rawCount] of Object.entries(value as Record<string, unknown>)) {
+    const key = normalizeSubjectKey(rawKey);
+    if (!key) continue;
+    const numeric = Number(rawCount);
+    if (!Number.isFinite(numeric)) continue;
+    counts[key] = (counts[key] || 0) + numeric;
+  }
+  return counts;
+};
+
+/** Prefer the dynamic `subjects` map; otherwise sum every numeric key on the legacy row. */
+export const getMatrixStatusCounts = (
+  row: QuestionTypeMatrixRow | null | undefined,
+  status: QuestionTypeMatrixStatus
+): SubjectCountMap => {
+  if (!row) return {};
+  const nested = row.subjects?.[status];
+  if (nested && typeof nested === 'object') return asCountMap(nested);
+  return asCountMap(row[status]);
+};
+
+export const sumMatrixStatusCounts = (
+  row: QuestionTypeMatrixRow | null | undefined,
+  status: QuestionTypeMatrixStatus
+): number =>
+  Object.values(getMatrixStatusCounts(row, status)).reduce(
+    (total, count) => total + (Number(count) || 0),
+    0
+  );
+
+const collectKeysFromCountMaps = (maps: Array<SubjectCountMap | undefined>) => {
+  const keys: string[] = [];
+  maps.forEach((map) => {
+    if (!map) return;
+    Object.keys(map).forEach((key) => keys.push(key));
+  });
+  return keys;
+};
+
+export const collectAnalyticsSubjectKeys = (
+  payload: Pick<
+    AdvancedAnalyticsPayload,
+    'subjects' | 'questionTypeMatrix' | 'chapterWeakness' | 'timeEfficiency' | 'visuals'
+  > | null | undefined
+): string[] => {
+  if (!payload) return [];
+  const keys: string[] = [];
+
+  payload.subjects?.forEach((subject) => {
+    if (subject?.key) keys.push(subject.key);
+  });
+
+  payload.questionTypeMatrix?.forEach((row) => {
+    MATRIX_STATUSES.forEach((status) => {
+      keys.push(...Object.keys(getMatrixStatusCounts(row, status)));
+    });
+  });
+
+  payload.chapterWeakness?.forEach((row) => {
+    if (row?.subject) keys.push(row.subject);
+  });
+
+  payload.timeEfficiency?.avgTimePerSubject?.forEach((row) => {
+    if (row?.subject) keys.push(row.subject);
+  });
+  if (payload.timeEfficiency?.slowestSubject) keys.push(payload.timeEfficiency.slowestSubject);
+  if (payload.timeEfficiency?.fastestSubject) keys.push(payload.timeEfficiency.fastestSubject);
+
+  payload.visuals?.chapterHeatmap?.forEach((row) => {
+    if (row?.subject) keys.push(row.subject);
+  });
+  payload.visuals?.subjectPerformanceBars?.forEach((row) => {
+    if (row?.subject) keys.push(row.subject);
+  });
+  payload.visuals?.timeVsAccuracy?.forEach((row) => {
+    if (row?.subject) keys.push(row.subject);
+  });
+
+  return sortSubjectKeys(keys);
+};
+
+export const resolveAnalyticsSubjects = (
+  payload: Pick<
+    AdvancedAnalyticsPayload,
+    'subjects' | 'questionTypeMatrix' | 'chapterWeakness' | 'timeEfficiency' | 'visuals'
+  > | null | undefined
+): Array<{ key: string; label: string; shortLabel: string }> =>
+  collectAnalyticsSubjectKeys(payload).map((key) => ({
+    key,
+    label: subjectDisplayLabel(key, payload?.subjects),
+    shortLabel: subjectShortLabel(key),
+  }));
+
+export const formatSubjectBreakdown = (
+  counts: SubjectCountMap | null | undefined,
+  subjectKeys: string[]
+): string => {
+  const map = counts || {};
+  const keys = sortSubjectKeys([
+    ...subjectKeys,
+    ...collectKeysFromCountMaps([map]),
+  ]);
+  if (keys.length === 0) return '';
+  return keys.map((key) => `${subjectShortLabel(key)} ${Number(map[key]) || 0}`).join(' · ');
+};
+
+export const formatMatrixSubjectBreakdown = (
+  row: QuestionTypeMatrixRow | null | undefined,
+  status: QuestionTypeMatrixStatus,
+  subjectKeys: string[]
+): string => formatSubjectBreakdown(getMatrixStatusCounts(row, status), subjectKeys);
+
+export const labelChapterRows = <T extends { chapter: string; subject: string }>(
+  rows: T[] | null | undefined,
+  payloadSubjects?: AnalyticsSubjectRef[]
+): Array<T & { subjectLabel: string; chapterKey: string }> =>
+  (rows || []).map((row) => {
+    const subjectKey = normalizeSubjectKey(row.subject) || 'unknown';
+    return {
+      ...row,
+      subject: subjectKey,
+      subjectLabel: subjectDisplayLabel(subjectKey, payloadSubjects),
+      chapterKey: `${subjectKey}::${row.chapter}`,
+    };
+  });
+
+export const labelSubjectSeries = <T extends { subject: string }>(
+  rows: T[] | null | undefined,
+  payloadSubjects?: AnalyticsSubjectRef[]
+): Array<T & { subjectLabel: string }> =>
+  (rows || []).map((row) => {
+    const subjectKey = normalizeSubjectKey(row.subject) || 'unknown';
+    return {
+      ...row,
+      subject: subjectKey,
+      subjectLabel: subjectDisplayLabel(subjectKey, payloadSubjects),
+    };
+  });
 
 export const advancedAnalyticsMockData: AdvancedAnalyticsPayload = {
   difficultyTimeIntelligence: [

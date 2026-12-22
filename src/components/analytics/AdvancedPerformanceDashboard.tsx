@@ -21,7 +21,13 @@ import {
   advancedAnalyticsMockData,
   type AdvancedAnalyticsPayload,
   difficultyLabel,
+  formatMatrixSubjectBreakdown,
   formatSeconds,
+  labelChapterRows,
+  labelSubjectSeries,
+  resolveAnalyticsSubjects,
+  subjectDisplayLabel,
+  sumMatrixStatusCounts,
 } from '@/utils/advancedAnalytics';
 
 type Props = {
@@ -154,26 +160,27 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
       .filter(Boolean) as AdvancedAnalyticsPayload['difficultyTimeIntelligence'];
   }, [analytics]);
 
+  const activeSubjects = useMemo(
+    () => resolveAnalyticsSubjects(analytics),
+    [analytics]
+  );
+  const activeSubjectKeys = useMemo(
+    () => activeSubjects.map((subject) => subject.key),
+    [activeSubjects]
+  );
+
   const questionTypeChartData = useMemo(
     () =>
       analytics.questionTypeMatrix.map((row) => ({
         type: row.type,
-        correct:
-          row.correct.physics + row.correct.chemistry + row.correct.maths,
-        wrong: row.wrong.physics + row.wrong.chemistry + row.wrong.maths,
-        notAnswered:
-          row.notAnswered.physics + row.notAnswered.chemistry + row.notAnswered.maths,
-        correctPhysics: row.correct.physics,
-        correctChemistry: row.correct.chemistry,
-        correctMaths: row.correct.maths,
-        wrongPhysics: row.wrong.physics,
-        wrongChemistry: row.wrong.chemistry,
-        wrongMaths: row.wrong.maths,
-        notAnsweredPhysics: row.notAnswered.physics,
-        notAnsweredChemistry: row.notAnswered.chemistry,
-        notAnsweredMaths: row.notAnswered.maths,
+        correct: sumMatrixStatusCounts(row, 'correct'),
+        wrong: sumMatrixStatusCounts(row, 'wrong'),
+        notAnswered: sumMatrixStatusCounts(row, 'notAnswered'),
+        correctBreakdown: formatMatrixSubjectBreakdown(row, 'correct', activeSubjectKeys),
+        wrongBreakdown: formatMatrixSubjectBreakdown(row, 'wrong', activeSubjectKeys),
+        notAnsweredBreakdown: formatMatrixSubjectBreakdown(row, 'notAnswered', activeSubjectKeys),
       })),
-    [analytics.questionTypeMatrix]
+    [analytics.questionTypeMatrix, activeSubjectKeys]
   );
 
   const questionTypeHasData = questionTypeChartData.some(
@@ -244,16 +251,29 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
 
   const chapterChartData = useMemo(
     () =>
-      analytics.chapterWeakness.map((row) => ({
-        subject: row.subject.charAt(0).toUpperCase() + row.subject.slice(1),
+      labelChapterRows(analytics.chapterWeakness, analytics.subjects).map((row) => ({
+        subject: row.subjectLabel,
+        subjectKey: row.subject,
         chapter: row.chapter,
+        chapterKey: row.chapterKey,
         correct: row.correct,
         errors: row.errors,
         notAnswered: row.notAnswered,
         total: row.correct + row.errors + row.notAnswered,
         accuracy: row.accuracy,
       })),
-    [analytics.chapterWeakness]
+    [analytics.chapterWeakness, analytics.subjects]
+  );
+
+  const avgTimePerSubjectData = useMemo(
+    () =>
+      labelSubjectSeries(analytics.timeEfficiency.avgTimePerSubject, analytics.subjects).map((item) => ({
+        subject: item.subjectLabel,
+        subjectKey: item.subject,
+        avgTime: item.avgTime,
+        totalQuestions: item.totalQuestions,
+      })),
+    [analytics.timeEfficiency.avgTimePerSubject, analytics.subjects]
   );
 
   const chapterHasData = chapterChartData.some((r) => r.total > 0);
@@ -338,11 +358,19 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
                         const row = item?.payload as (typeof questionTypeChartData)[0] | undefined;
                         if (!row) return [value, name];
                         const subjectBreakdown: Record<string, string> = {
-                          correct: `Phy ${row.correctPhysics} · Chem ${row.correctChemistry} · Math ${row.correctMaths}`,
-                          wrong: `Phy ${row.wrongPhysics} · Chem ${row.wrongChemistry} · Math ${row.wrongMaths}`,
-                          notAnswered: `Phy ${row.notAnsweredPhysics} · Chem ${row.notAnsweredChemistry} · Math ${row.notAnsweredMaths}`,
+                          correct: row.correctBreakdown,
+                          wrong: row.wrongBreakdown,
+                          notAnswered: row.notAnsweredBreakdown,
                         };
-                        const extra = subjectBreakdown[String(name)];
+                        const statusKey =
+                          name === 'Correct' || name === 'correct'
+                            ? 'correct'
+                            : name === 'Wrong' || name === 'wrong'
+                              ? 'wrong'
+                              : name === 'Not Answered' || name === 'notAnswered'
+                                ? 'notAnswered'
+                                : String(name);
+                        const extra = subjectBreakdown[statusKey];
                         return [
                           <span key="v" className="font-semibold">
                             {value}
@@ -560,9 +588,13 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
                     <XAxis type="number" tick={{ fill: '#64748b', fontSize: 11 }} allowDecimals={false} />
                     <YAxis
                       type="category"
-                      dataKey="subject"
+                      dataKey="chapterKey"
+                      tickFormatter={(value) => {
+                        const row = chapterChartData.find((item) => item.chapterKey === value);
+                        return row ? `${row.subject} · ${row.chapter}` : String(value);
+                      }}
                       tick={{ fill: '#64748b', fontSize: 11 }}
-                      width={72}
+                      width={148}
                     />
                     <ChartTooltip
                       content={
@@ -570,7 +602,7 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
                           formatter={(value, name, item) => {
                             const row = item?.payload as (typeof chapterChartData)[0] | undefined;
                             if (name === 'correct' && row) {
-                              return [`${value} / ${row.total}`, 'Correct'];
+                              return [`${value} / ${row.total}`, `${row.subject} · ${row.chapter}`];
                             }
                             return [value, chapterChartConfig[name as keyof typeof chapterChartConfig]?.label || name];
                           }}
@@ -627,7 +659,7 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
         <Card className={`border ${C.blue.border} shadow-sm`}>
           <CardContent className="p-4 space-y-2 text-xs sm:text-sm">
             <p className="font-bold text-blue-800">Time Efficiency</p>
-            {analytics.timeEfficiency.avgTimePerSubject.length > 0 ? (
+            {avgTimePerSubjectData.length > 0 ? (
               <ChartContainer
                 config={{
                   avgTime: { label: 'Avg time', color: COLORS.notAnswered },
@@ -635,15 +667,11 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
                 className="h-[200px] w-full mt-2"
               >
                 <BarChart
-                  data={analytics.timeEfficiency.avgTimePerSubject.map((item) => ({
-                    subject: item.subject.charAt(0).toUpperCase() + item.subject.slice(1),
-                    avgTime: item.avgTime,
-                    totalQuestions: item.totalQuestions,
-                  }))}
+                  data={avgTimePerSubjectData}
                   margin={{ top: 8, right: 8, left: 0, bottom: 8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-slate-200" />
-                  <XAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 11 }} />
+                  <XAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 11 }} interval={0} />
                   <YAxis tick={{ fill: '#64748b', fontSize: 11 }} unit="s" />
                   <ChartTooltip
                     content={
@@ -670,10 +698,10 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
           <CardContent className="p-4 text-xs sm:text-sm text-slate-700 space-y-1">
             <p className="font-bold text-green-800">Summary</p>
             <p>
-              Slowest: <span className="font-semibold capitalize text-orange-700">{analytics.timeEfficiency.slowestSubject}</span>
+              Slowest: <span className="font-semibold text-orange-700">{subjectDisplayLabel(analytics.timeEfficiency.slowestSubject, analytics.subjects) || 'N/A'}</span>
             </p>
             <p>
-              Fastest: <span className="font-semibold capitalize text-green-700">{analytics.timeEfficiency.fastestSubject}</span>
+              Fastest: <span className="font-semibold text-green-700">{subjectDisplayLabel(analytics.timeEfficiency.fastestSubject, analytics.subjects) || 'N/A'}</span>
             </p>
             <p>
               Time on wrong:{' '}
