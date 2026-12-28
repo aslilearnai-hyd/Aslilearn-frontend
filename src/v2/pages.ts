@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { lazy, type ComponentType } from 'react';
 import type { Option } from './kit/Select';
 
 export type Role = 'student' | 'teacher' | 'admin' | 'super-admin';
@@ -9,7 +9,33 @@ export type Page = { path: string; menu: string; title: string; tab?: string; fe
 
 /** The only list of v2 pages: the router, the menu, the tabs, the search and the switch between old and new all read it. */
 export const PAGES: Record<Role, Page[]> = {
-  student: [],
+  student: [
+    { path: '/dashboard', menu: 'home', title: 'Home', load: () => import('./student/Home') },
+    { path: '/learning-paths', menu: 'learn', title: 'Learning paths', tab: 'Learning paths', feature: 'Learning Paths', load: () => import('./student/LearningPaths') },
+    { path: '/subject/:id', menu: 'learn', title: 'Subject', feature: 'Learning Paths', load: () => import('./student/Subject') },
+    { path: '/student/lesson', menu: 'learn', title: 'Lesson', load: () => import('./student/Lesson') },
+    { path: '/pdf-reader', menu: 'learn', title: 'Book', bare: true, load: () => import('./student/Book') },
+    { path: '/asli-prep-content', menu: 'learn', title: 'Asli Prep', tab: 'Asli Prep', feature: 'Learning Paths', load: () => import('./student/AsliPrep') },
+    { path: '/edu-ott', menu: 'learn', title: 'EduOTT videos', tab: 'EduOTT videos', feature: 'Edu OTT', load: () => import('./student/EduOtt') },
+    { path: '/student/live', menu: 'learn', title: 'Live classes', tab: 'Live classes', feature: 'Edu OTT', load: () => import('./shared/LiveClasses') },
+    { path: '/student-exams', menu: 'practice', title: 'Exams', tab: 'Exams', feature: 'Exams', load: () => import('./student/Exams') },
+    { path: '/student/exam', menu: 'practice', title: 'Exam', feature: 'Exams', bare: true, load: () => import('./student/Exam') },
+    { path: '/student/exam-result', menu: 'practice', title: 'Exam result', feature: 'Exams', load: () => import('./student/ExamResult') },
+    { path: '/iq-rank-boost-subjects', menu: 'practice', title: 'Quizzes', tab: 'Quizzes', feature: 'Quiz', load: () => import('./student/Quizzes') },
+    { path: '/iq-rank-boost/quiz/:id', menu: 'practice', title: 'Quiz', feature: 'Quiz', bare: true, load: () => import('./student/Quiz') },
+    { path: '/quiz/:id', menu: 'practice', title: 'Quiz', feature: 'Quiz', bare: true, load: () => import('./student/ClassQuiz') },
+    { path: '/ai-tools', menu: 'practice', title: 'AI tools', tab: 'AI tools', feature: 'Vidya AI', load: () => import('./student/AiTools') },
+    { path: '/student/tools/:toolType', menu: 'practice', title: 'AI tool', feature: 'Vidya AI', load: () => import('./student/AiTool') },
+    { path: '/ai-tutor', menu: 'practice', title: 'Vidya AI', tab: 'Vidya AI', feature: 'Vidya AI', load: () => import('./student/AskVidya') },
+    { path: '/student/progress', menu: 'progress', title: 'Progress', tab: 'By chapter', load: () => import('./student/Progress') },
+    { path: '/student/results', menu: 'progress', title: 'Results', tab: 'Results', load: () => import('./student/Results') },
+    { path: '/student/teachers-report', menu: 'progress', title: 'From teachers', tab: 'From teachers', school: true, load: () => import('./student/FromTeachers') },
+    { path: '/student/streaks', menu: 'progress', title: 'Streaks', tab: 'Streaks', load: () => import('./student/Streaks') },
+    { path: '/profile', menu: 'profile', title: 'Profile', feature: 'Profile', load: () => import('./student/Profile') },
+    { path: '/student/homework', menu: 'work', title: 'Homework', tab: 'Homework', school: true, load: () => import('./student/Homework') },
+    { path: '/student/timetable', menu: 'work', title: 'Timetable', tab: 'Timetable', feature: 'Timetable', school: true, load: () => import('./student/Timetable') },
+    { path: '/student/calendar', menu: 'work', title: 'Calendar', tab: 'Calendar', load: () => import('./student/Calendar') },
+  ],
   teacher: [
     { path: '/teacher/dashboard', menu: 'today', title: 'Today', load: () => import('./teacher/Today') },
     { path: '/teacher/classes', menu: 'classes', title: 'Classes', tab: 'Classes', feature: 'My Classes', school: true, load: () => import('./teacher/Classes') },
@@ -116,8 +142,8 @@ export const PAGES: Record<Role, Page[]> = {
 
 /** What a portal adds to the top bar: its own news, and a search that finds more than pages. */
 export type FinderProps = { onFound: (more: Option[]) => void };
-export const BELLS: Partial<Record<Role, ComponentType>> = {};
-export const FINDERS: Partial<Record<Role, ComponentType<FinderProps>>> = {};
+export const BELLS: Partial<Record<Role, ComponentType>> = { student: lazy(() => import('./student/Bell')) };
+export const FINDERS: Partial<Record<Role, ComponentType<FinderProps>>> = { student: lazy(() => import('./student/Finder')) };
 
 export const PUBLIC_PAGES: { path: string; load: Load }[] = [
   { path: '/signin', load: () => import('./auth/Login') },

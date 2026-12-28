@@ -1,0 +1,13 @@
+/* homework */
+.hand-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+.hand-in-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.grade { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.125rem; padding: 1.125rem 1.375rem; border-radius: 1rem; background: var(--ok-wash); }
+.grade-number { flex: none; color: var(--ok-text); font-weight: 600; }
+.grade-number b { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.grade .soft { font-size: var(--text-s); }
+
+@media (max-width: 1023px) { .hand-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+  .hand-in-actions .btn { flex: 1 1 auto; }
+  .grade { align-items: flex-start; padding: 1rem; }
+}
