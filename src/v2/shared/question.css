@@ -1,0 +1,51 @@
+/* ---- a question ---- */
+.asked { display: grid; gap: 1rem; font-size: var(--text-l); line-height: 1.55; overflow-wrap: anywhere; }
+.asked > * { min-width: 0; }
+.question-text, .shared p, .why p { white-space: pre-line; }
+.math-text .katex { font-size: 1.08em; }
+.math-text .katex-html { white-space: normal; }
+.shared, .why { padding: 1rem 1.25rem; border-radius: var(--round-m); background: var(--page); }
+.shared h3, .why h3 { margin-bottom: 0.25rem; color: var(--ink-soft); font-size: var(--text-s); letter-spacing: 0; }
+.reasoning { display: grid; gap: 0.625rem; }
+.reasoning > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.75rem; }
+.reasoning dt { color: var(--main-text); font-weight: 700; }
+.figure { display: block; max-width: 100%; max-height: 24rem; margin-inline: auto; border-radius: var(--round-s); }
+.figure-lost { padding: 0.75rem 1rem; border-radius: var(--round-m); background: var(--warn-wash); color: var(--warn-text); font-size: var(--text-m); }
+.match { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-m); }
+.match :is(th, td) { padding: 0.625rem 0.75rem; border: 1px solid var(--line-strong); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.match th { background: var(--page); }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr)); gap: 0.75rem; min-width: 0; margin: 1.25rem 0 0; padding: 0; border: 0; }
+.choices legend { padding: 0; margin-bottom: 0.625rem; color: var(--ink-soft); font-size: var(--text-s); }
+.choices :is(label, li) { position: relative; display: flex; align-items: center; gap: 0.875rem; min-height: 3.5rem; padding: 0.625rem 1rem 0.625rem 0.75rem; border: 1px solid var(--edge); border-radius: var(--round-m); background: var(--card); line-height: 1.4; }
+.choices label { cursor: pointer; transition: background-color 0.16s, border-color 0.16s; }
+.choices input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.choices :is(label, li) > b { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--soft); color: var(--main-text); font-size: 0.9375rem; }
+.choices label:has([type="checkbox"]) > b { border-radius: var(--round-xs); }
+.choices .math-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) { .choices label:hover { background: var(--soft); } }
+.choices label:has(:checked) { border-color: var(--main); background: var(--soft); box-shadow: inset 0 0 0 1px var(--main); }
+.choices label:has(:checked) > b { background: var(--main); color: var(--card); }
+.choices label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choices:disabled label { cursor: default; background: var(--page); }
+.number-answer { display: flex; gap: 0.625rem; max-width: 26rem; margin-top: 1.25rem; }
+.number-answer .field { flex: 1; min-width: 0; }
+.number-answer .box { font-size: var(--text-l); }
+.number-answer .btn { flex: none; margin-top: 1.8125rem; white-space: nowrap; }
+
+.choices-solved li { border-color: var(--line); }
+.choices-solved li.is-right { border-color: var(--ok); background: var(--ok-wash); }
+.choices-solved li.is-wrong { border-color: var(--bad); background: var(--bad-wash); }
+.choices-solved small { display: flex; align-items: center; gap: 0.25rem; flex: none; max-width: 45%; font-size: var(--text-s); font-weight: 700; }
+.choices-solved small svg { flex: none; width: 1rem; height: 1rem; }
+.is-right small { color: var(--ok-text); } .is-wrong small { color: var(--bad-text); }
+.answers { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-top: 1.25rem; }
+.answers dt { color: var(--ink-soft); font-size: var(--text-s); }
+.answers dd { font-size: var(--text-l); font-weight: 700; }
+.solved .why { margin-top: 1rem; }
+.solved > .btn { margin-top: 0.75rem; margin-left: -0.9375rem; }
+@media (max-width: 47.99rem) {
+  .choices-solved li { flex-wrap: wrap; }
+  .choices-solved .math-text { flex: 1 1 calc(100% - 2.875rem); }
+  .choices-solved small { max-width: none; flex-basis: 100%; padding-left: 2.875rem; }
+}

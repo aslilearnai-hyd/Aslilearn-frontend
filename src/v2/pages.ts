@@ -8,7 +8,55 @@ type Load = () => Promise<{ default: ComponentType }>;
 export type Page = { path: string; menu: string; title: string; tab?: string; feature?: string | string[]; school?: true; bare?: true; load: Load };
 
 /** The only list of v2 pages: the router, the menu, the tabs, the search and the switch between old and new all read it. */
-export const PAGES: Record<Role, Page[]> = { student: [], teacher: [], admin: [], 'super-admin': [] };
+export const PAGES: Record<Role, Page[]> = {
+  student: [],
+  teacher: [],
+  admin: [],
+  'super-admin': [
+    { path: '/super-admin/dashboard', menu: 'overview', title: 'Overview', load: () => import('./platform/Overview') },
+    { path: '/super-admin/board', menu: 'overview', title: 'Asli Exclusive Schools', load: () => import('./platform/Hub') },
+    { path: '/super-admin/schools', menu: 'schools', title: 'Schools', tab: 'Schools', load: () => import('./platform/Schools') },
+    { path: '/super-admin/schools/new', menu: 'schools', title: 'New school', load: () => import('./platform/SchoolForm') },
+    { path: '/super-admin/schools/:id', menu: 'schools', title: 'School', load: () => import('./platform/School') },
+    { path: '/super-admin/schools/:id/edit', menu: 'schools', title: 'School', load: () => import('./platform/SchoolForm') },
+    { path: '/super-admin/boards', menu: 'schools', title: 'Boards', tab: 'Boards', load: () => import('./platform/Boards') },
+    { path: '/super-admin/products', menu: 'schools', title: 'Products', tab: 'Products', load: () => import('./platform/Products') },
+    { path: '/super-admin/trial-members', menu: 'schools', title: 'Trial members', tab: 'Trial members', load: () => import('./platform/TrialMembers') },
+    { path: '/super-admin/subscriptions', menu: 'schools', title: 'Payments', tab: 'Payments', load: () => import('./platform/Payments') },
+    { path: '/super-admin/orders/new', menu: 'schools', title: 'New order', load: () => import('./platform/Order') },
+    { path: '/super-admin/orders/:id', menu: 'schools', title: 'Order', load: () => import('./platform/Order') },
+    { path: '/super-admin/calendar', menu: 'schools', title: 'Calendar', tab: 'Calendar', load: () => import('./platform/Calendar') },
+    { path: '/super-admin/content', menu: 'content', title: 'Subjects and content', tab: 'Subjects', load: () => import('./platform/Content') },
+    { path: '/super-admin/content/:id', menu: 'content', title: 'Subject', load: () => import('./platform/SubjectContent') },
+    { path: '/super-admin/live', menu: 'content', title: 'Live lessons', tab: 'Live lessons', load: () => import('./platform/LiveLessons') },
+    { path: '/super-admin/exams', menu: 'assess', title: 'Exams', tab: 'Exams', load: () => import('./platform/Exams') },
+    { path: '/super-admin/exams/new', menu: 'assess', title: 'New exam', load: () => import('./platform/ExamForm') },
+    { path: '/super-admin/exams/:id', menu: 'assess', title: 'Exam', load: () => import('./platform/ExamQuestions') },
+    { path: '/super-admin/exams/:id/edit', menu: 'assess', title: 'Exam', load: () => import('./platform/ExamForm') },
+    { path: '/super-admin/exams/:id/paper', menu: 'assess', title: 'From a printed paper', load: () => import('./platform/ExamPaper') },
+    { path: '/super-admin/quizzes', menu: 'assess', title: 'Quizzes', tab: 'Quizzes', load: () => import('./platform/Quizzes') },
+    { path: '/super-admin/quizzes/:id', menu: 'assess', title: 'Quiz', load: () => import('./platform/QuizPage') },
+    { path: '/super-admin/offline-results', menu: 'assess', title: 'Tests on paper', tab: 'Tests on paper', load: () => import('./platform/OfflineResults') },
+    { path: '/super-admin/vidya', menu: 'ai', title: 'Vidya AI', tab: 'Vidya AI', load: () => import('./platform/Vidya') },
+    { path: '/super-admin/ai-topics', menu: 'ai', title: 'Chapters', tab: 'Chapters', load: () => import('./platform/Chapters') },
+    { path: '/super-admin/books', menu: 'ai', title: 'Books for the AI', tab: 'Books', load: () => import('./platform/Books') },
+    { path: '/super-admin/books/:id', menu: 'ai', title: 'Book', load: () => import('./platform/BookPage') },
+    { path: '/super-admin/ai-generator', menu: 'ai', title: 'Let the AI write', tab: 'Write', load: () => import('./platform/Write') },
+    { path: '/super-admin/ai-data', menu: 'ai', title: 'Texts written by AI', tab: 'Texts', load: () => import('./platform/Texts') },
+    { path: '/super-admin/ai-data/:id', menu: 'ai', title: 'Text', load: () => import('./platform/TextPage') },
+    { path: '/super-admin/analytics', menu: 'analytics', title: 'Analytics', tab: 'Overview', load: () => import('./platform/Analytics') },
+    { path: '/super-admin/analytics/schools/:id', menu: 'analytics', title: 'School', load: () => import('./platform/SchoolUsage') },
+    { path: '/super-admin/impact', menu: 'analytics', title: 'Reports of the schools', tab: 'School reports', load: () => import('./platform/SchoolReports') },
+    { path: '/super-admin/impact/:id', menu: 'analytics', title: 'Report', load: () => import('./platform/SchoolReport') },
+    { path: '/super-admin/analytics/students', menu: 'analytics', title: 'Students', tab: 'Students', load: () => import('./platform/Students') },
+    { path: '/super-admin/analytics/students/:id', menu: 'analytics', title: 'Student', load: () => import('./platform/StudentNumbers') },
+    { path: '/super-admin/analytics/own', menu: 'analytics', title: 'Own accounts', tab: 'Own accounts', load: () => import('./platform/OwnAccounts') },
+    { path: '/super-admin/analytics/exams', menu: 'analytics', title: 'Exam results', tab: 'Exams', load: () => import('./platform/ExamNumbers') },
+    { path: '/super-admin/analytics/boards', menu: 'analytics', title: 'Boards compared', tab: 'Boards', load: () => import('./platform/BoardNumbers') },
+    { path: '/super-admin/audit', menu: 'analytics', title: 'Log', tab: 'Log', load: () => import('./platform/Log') },
+    { path: '/super-admin/settings', menu: 'settings', title: 'Settings', load: () => import('./platform/Settings') },
+  ],
+};
 
 /** What a portal adds to the top bar: its own news, and a search that finds more than pages. */
 export type FinderProps = { onFound: (more: Option[]) => void };
