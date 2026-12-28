@@ -13,7 +13,7 @@ import { formOfRow, questionBody, questionForm, questionMistakes, sharedTexts, t
 import type { Pupil, Sheet } from '../shared/papers.ts';
 import { sameName } from './offline-rules.ts';
 import { forWhom, quizBody, quizForm, quizMistakes, type OfficeQuiz } from './quiz-form-rules.ts';
-import { changes, itemForm, itemMistakes, subjectsAt } from './content-rules.ts';
+import { changes, itemForm, itemMistakes, keepsFile, subjectsAt } from './content-rules.ts';
 import { orderBody, orderForm, orderMistakes, sums, type Order } from './order-rules.ts';
 import { findMembers, stateWords, type Member } from './trial-rules.ts';
 
@@ -75,6 +75,9 @@ test('content: what is missing, and only what changed goes to the server', () =>
   assert.deepEqual(Object.keys(itemMistakes(f, false)), ['title', 'link']);
   assert.deepEqual(itemMistakes({ ...f, title: 'A' }, true), {});
   assert.deepEqual(Object.keys(itemMistakes({ ...f, title: 'A', type: 'Video', link: 'youtube' }, false)), ['chapter', 'link']);
+  const kept = (fileUrl: string) => { const c = { _id: '1', title: 'A', type: 'Video', chapter: '3', fileUrl, subject: { _id: 's', name: 'Science_8' } }; return itemMistakes({ ...itemForm(c), link: '' }, keepsFile(c)); };
+  assert.deepEqual(Object.keys(kept('https://youtu.be/abc')), ['link']); // the address stood in the box and was emptied: the server would store nothing
+  assert.deepEqual(kept('/uploads/a.mp4'), {}); // an own file never stands in the box: it stays
   const old = itemForm({ _id: '1', title: 'A', type: 'TextBook', chapter: 'Chapter 3', fileUrl: '/uploads/a.pdf', subject: { _id: 's', name: 'x' } });
   assert.equal(old.chapter, '3'); assert.equal(old.link, '');
   assert.deepEqual(changes(old, { ...old, title: ' A ' }), {});
