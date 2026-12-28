@@ -1,0 +1,15 @@
+/* minutes per day: one bar for each, its value stands under it */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+.week li { display: grid; grid-template-rows: 9rem auto auto; justify-items: center; gap: 0.125rem; }
+.week i { align-self: end; width: min(2.5rem, 70%); height: var(--share); min-height: 0.1875rem; border-radius: 0.25rem 0.25rem 0 0; background: var(--main); }
+.week .no-time i { background: var(--track); }
+.week b { margin-top: 0.375rem; font-size: 0.9375rem; font-weight: 700; }
+.week small { color: var(--ink-soft); }
+.week [aria-current] small { color: var(--main-text); font-weight: 700; }
+
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+.who .avatar { width: 5rem; height: 5rem; font-size: 1.75rem; }
+.who > div { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.who .card-actions { flex: 0 1 auto; margin: 0; }
+.who .btn:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.who .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
