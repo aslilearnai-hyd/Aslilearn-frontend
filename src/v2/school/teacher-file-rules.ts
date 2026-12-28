@@ -19,14 +19,16 @@ export const phoneOf = (t: string) => { const d = t.replace(/\D/g, ''); return d
 
 /** People write "maths, physics" without quotes, and a comma starts a new cell. So what a line has more than the first line belongs to the subjects.
   `joined`: the lines where that was done. */
-function subjectsTogether([head = [], ...rows]: string[][]) {
-  const wide = head.findLastIndex((h) => h.trim()) + 1, at = head.findIndex((h) => NAMES.subjects.includes(plain(h))), joined = new Set<number>();
-  const table = [head, ...rows.map((cells, i) => {
-    const more = cells.findLastIndex((c) => c.trim()) + 1 - wide;
-    if (at < 0 || more <= 0) return cells;
-    joined.add(i + 2);
+function subjectsTogether(all: string[][]) {
+  const first = all.findIndex((cells) => cells.some((c) => c.trim())), head = all[first] ?? [],
+    wide = head.findLastIndex((h) => h.trim()) + 1, at = head.findIndex((h) => NAMES.subjects.includes(plain(h))), joined = new Set<number>();
+  const table = all.map((cells, i) => {
+    // empty cells count too: the columns after the subjects may be empty. An Excel file fills up its first line with empty ones
+    const more = Math.max(cells.length - head.length, cells.findLastIndex((c) => c.trim()) + 1 - wide);
+    if (i <= first || at < 0 || more <= 0) return cells;
+    joined.add(i + 1);
     return [...cells.slice(0, at), cells.slice(at, at + more + 1).join(','), ...cells.slice(at + more + 1)];
-  })];
+  });
   return { table, joined };
 }
 

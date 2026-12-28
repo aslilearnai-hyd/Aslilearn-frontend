@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cellsOf } from '../lib/table-file.ts';
+import { cellsOf, tableOf } from '../lib/table-file.ts';
 import type { Teacher } from './rules';
 import { lookTeachers, phoneOf, phoneOk } from './teacher-file-rules.ts';
 
@@ -56,4 +56,19 @@ test('a subject the school has only for IIT: the plain name is enough when there
 test('department and qualifications are not needed; what is written is kept, also under "Dept"', () => {
   const [a, b] = file('name,email,password,Dept,Qualification,subjects\nA,a@x.com,secret12,,,Physics\nB,b@x.com,secret12,Science,B.Sc,Physics').ready;
   assert.deepEqual([a.department, a.qualifications, b.department, b.qualifications], ['Physics', '', 'Science', 'B.Sc']);
+});
+test('subjects without quotes: empty columns after them still count, and an empty first line does not', () => {
+  for (const text of ['name,email,password,phone,subjects,department,qualifications\nA,a@x.com,secret12,,maths, physics, chemistry,,',
+    'name,email,password,subjects,phone\nA,a@x.com,secret12,maths, physics, chemistry,', '\nname,email,password,subjects\nA,a@x.com,secret12,maths, physics, chemistry']) {
+    const [t] = file(text).ready;
+    assert.deepEqual([t?.subjects, t?.qualifications, t?.phone], [THREE, '', ''], text);
+  }
+});
+test('an Excel file: empty cells to the right of a line are no more subjects', async () => {
+  const { default: Excel } = await import('exceljs'), book = new Excel.Workbook(), sheet = book.addWorksheet('a');
+  sheet.addRow(['name', 'email', 'password', 'subjects', 'department']);
+  sheet.addRow(['A', 'a@x.com', 'secret12', 'maths, physics', 'Science']).getCell(9).font = { bold: true };
+  const table = await tableOf(new File([await book.xlsx.writeBuffer()], 'a.xlsx')), r = lookTeachers(table, here, THREE.map((title) => ({ _id: title, title })));
+  assert.ok(typeof r !== 'string');
+  assert.deepEqual([r.ready[0]?.subjects, r.ready[0]?.department], [['Mathematics', 'Physics'], 'Science']);
 });
