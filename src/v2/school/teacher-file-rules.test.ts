@@ -37,9 +37,16 @@ test('all subjects between commas are kept, with quotes or without, wherever the
   }
   assert.equal(file(`${middle}maths, physics,9876543210`).ready[0].phone, '9876543210');
 });
-test('a comma too many in another column is said, not guessed at', () => {
-  const r = file('name,email,password,qualifications,subjects\nA,a@x.com,secret12,M.Sc., B.Ed.,Physics');
-  assert.deepEqual([r.ready.length, r.wrong[0].why], [0, 'Your school has no subject B.Ed..']);
+test('several departments and qualifications: kept with quotes or ";", and without them it is said, not guessed at', () => {
+  const head = 'name,email,password,department,qualifications,subjects\nA,a@x.com,secret12,', of = (end: string) => file(head + end);
+  for (const end of ['"Science, Maths","M.Sc., B.Ed.","maths, physics"', 'Science; Maths,M.Sc.; B.Ed.,maths; physics']) {
+    const [t] = of(end).ready;
+    assert.deepEqual([t.department, t.qualifications, t.subjects].map((x) => String(x).replaceAll(';', ',')), ['Science, Maths', 'M.Sc., B.Ed.', 'Mathematics,Physics']);
+  }
+  for (const end of ['Science, Maths,,physics', 'Science,M.Sc., B.Ed.,physics', 'Science, Maths,M.Sc., B.Ed.,maths, physics']) {
+    const r = of(end); assert.equal(r.ready.length, 0, end); assert.match(r.wrong[0].why, /more commas than columns.*quotes.*;/, end);
+  }
+  assert.equal(of('Science,M.Sc.,maths, alchemy').wrong[0].why, 'Your school has no subject alchemy.');
 });
 test('a subject the school has only for IIT: the plain name is enough when there is one', () => {
   const line = 'name,email,password,subjects\nA,a@x.com,secret12,"maths, physics"';
