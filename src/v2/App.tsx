@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useMemo, type ComponentType, type ReactNode } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Redirect, Route, Switch, useLocation } from 'wouter';
+import { getUser } from '@/lib/auth-utils';
 import { queryClient } from '@/lib/queryClient';
 import { mustPay, paysAlone } from './auth/rules';
 import { keptPayment } from './pay/kept';
@@ -59,6 +60,7 @@ function Portal() {
     return () => window.removeEventListener('pageshow', check);
   }, [refetch]);
 
+  if (!user && !isV2(path, getUser()?.role)) return <OldScreen />; // like the home page. The same question as in main.tsx
   if (isPending) return <Waiting />;
   if (isError && !user) return <div className="page-wait"><Failed what="Your account" onRetry={() => void refetch()} /></div>;
   if (!user) return <SignedOut />;
