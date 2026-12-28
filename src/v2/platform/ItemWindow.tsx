@@ -14,7 +14,7 @@ import { Sure } from '../kit/Sure';
 import { Upload } from '../kit/Upload';
 import { fileUrl } from '../shared/files';
 import { typeLook } from '../shared/lesson';
-import { byLink, changes, classOf, itemForm, itemMistakes, KINDS, type Item, type ItemForm, type SubjectRow } from './content-rules';
+import { byLink, changes, classOf, itemForm, itemMistakes, keepsFile, KINDS, type Item, type ItemForm, type SubjectRow } from './content-rules';
 import { useSave } from '../data/save';
 import { digits } from './school-rules';
 
@@ -43,11 +43,11 @@ export function ItemWindow({ item, subject, close }: { item?: Item; subject?: Su
   const [before] = useState(() => itemForm(item)), [f, setForm] = useState<ItemForm>(before), [file, setFile] = useState<File | null>(null), [tried, setTried] = useState(false), [percent, setPercent] = useState<number | null>(null), [fileWrong, setFileWrong] = useState(''), stop = useRef(new AbortController()), cover = useCover(file), client = useQueryClient(), { toast } = useToast();
   const save = useSave<object, { data: Item; bookSync?: { error?: string } }>(item ? 'PUT' : 'POST', item ? `${PATH}/${item._id}` : PATH, [PATH]), gone = useSave<void>('DELETE', `${PATH}/${item?._id}`, [PATH]);
   useEffect(() => () => stop.current.abort(), []);
-  const wrong = tried ? itemMistakes(f, Boolean(file ?? item?.fileUrl)) : {}, set = (part: Partial<ItemForm>) => setForm({ ...f, ...part }), ends = ENDS[f.type] ?? DOCS, link = byLink(f.type), busy = save.busy || percent !== null;
+  const wrong = tried ? itemMistakes(f, Boolean(file) || keepsFile(item)) : {}, set = (part: Partial<ItemForm>) => setForm({ ...f, ...part }), ends = ENDS[f.type] ?? DOCS, link = byLink(f.type), busy = save.busy || percent !== null;
 
   async function send() {
     setTried(true); setFileWrong('');
-    if (Object.keys(itemMistakes(f, Boolean(file ?? item?.fileUrl))).length) return;
+    if (Object.keys(itemMistakes(f, Boolean(file) || keepsFile(item))).length) return;
     const body: Record<string, unknown> = item ? changes(before, f) : { type: f.type, title: f.title.trim(), description: f.description.trim(), date: f.date, chapter: f.chapter, ...(f.type === 'Video' && { module: f.module }), board: subject!.board, stateName: subject!.stateName ?? '', productCategory: subject!.productCategory ?? '', subject: subject!._id, classNumber: classOf(subject!) };
     try {
       if (file) {

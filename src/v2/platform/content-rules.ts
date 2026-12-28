@@ -17,6 +17,8 @@ export const itemForm = (c?: Item): ItemForm => ({ type: c?.type ?? 'TextBook', 
 export const byLink = (type: string) => type === 'Video' || type === 'Audio';
 const isLink = (t: string) => { try { return /^https?:$/.test(new URL(t.trim()).protocol); } catch { return false; } };
 
+/** A stored file stays when the form is saved. One with an address on the internet does not count: it stands in the box, and an emptied box takes it away. */
+export const keepsFile = (c?: Item) => Boolean(c?.fileUrl) && !itemForm(c).link;
 /** `hasFile`: chosen now, or kept from before. */
 export function itemMistakes(f: ItemForm, hasFile: boolean): Partial<Record<keyof ItemForm, string>> {
   const all: Partial<Record<keyof ItemForm, string>> = {

@@ -136,4 +136,5 @@ test('bell: tasks first, exams of the next 7 days, marks and remarks of the last
   const exams = [exam('later', '2026-12-31T08:00:00', '2026-12-31T20:00:00'), exam('soon', '2026-12-29T08:00:00', '2026-12-29T20:00:00'), exam('far', '2027-01-20T08:00:00', '2027-01-20T20:00:00')];
   const list = studentNews({ tasks: nextTasks({ open: [work('w', '2026-12-26')], exams, results: [], quizzes: [], dailyDone: true }, now), exams, results: [], remarks: [{ _id: 'r', remark: 'Good', isPositive: true, createdAt: '2026-12-25T08:00:00' }], done, reports: [{ _id: 'p', sentAt: '2026-11-01T08:00:00' }, { _id: 'read', isRead: true, sentAt: '2026-12-25T08:00:00' }] }, now);
   assert.deepEqual(list.map((n) => [n.id, n.when]), [['w', 'Tomorrow'], ['soon', 'Tue, 29 Dec'], ['later', 'Thu, 31 Dec'], ['m-marked', 'Yesterday'], ['p', '1 Nov'], ['r', 'Today']]);
+  assert.equal(list.find((n) => n.id === 'r')!.path, '/student/teachers-report'); // the page that shows remarks
 });
