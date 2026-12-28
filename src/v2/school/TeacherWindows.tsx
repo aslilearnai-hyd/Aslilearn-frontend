@@ -39,7 +39,7 @@ export function AddTeacher({ subjects, close, then }: Close & { subjects: Subjec
         <PasswordField label="First password" help={PASSWORD_RULE} autoComplete="new-password" value={f.password}
           error={show(goodPassword(f.password) ? '' : PASSWORD_RULE)}
           onChange={(e) => set({ password: e.target.value })} />
-        <TextField label="Phone" type="tel" value={f.phone} error={show(phoneOk(f.phone) ? '' : 'A phone number with 10 to 15 digits.')}
+        <TextField label="Phone" help="Not needed." type="tel" value={f.phone} error={show(phoneOk(f.phone) ? '' : 'A phone number with 10 to 15 digits.')}
           onChange={(e) => set({ phone: e.target.value })} />
         <Choices many short label="Subjects" value={f.subjects} error={show(f.subjects.length ? '' : 'Choose at least one subject.')}
           onChange={(v) => set({ subjects: v })} options={asChoices(subjects)} />
