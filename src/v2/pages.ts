@@ -151,6 +151,21 @@ export const PUBLIC_PAGES: { path: string; load: Load }[] = [
   { path: '/auth/register', load: () => import('./auth/Register') },
 ];
 
+/** The website, for everybody. */
+export const SITE_PAGES: { path: string; load: Load }[] = [
+  { path: '/', load: () => import('./site/Home') },
+  { path: '/features', load: () => import('./site/Features') },
+  { path: '/platform', load: () => import('./site/Platform') },
+  { path: '/pricing', load: () => import('./site/Pricing') },
+  { path: '/resources', load: () => import('./site/Resources') },
+  { path: '/about-us', load: () => import('./site/About') },
+  { path: '/faq', load: () => import('./site/Faq') },
+  { path: '/book-a-demo', load: () => import('./site/Demo') },
+  { path: '/contact', load: () => import('./site/Contact') },
+  { path: '/privacy-policy', load: () => import('./site/Policy').then((m) => ({ default: m.Privacy })) },
+  { path: '/terms-of-use', load: () => import('./site/Policy').then((m) => ({ default: m.Terms })) },
+];
+
 /** The plans. For everybody signed in who pays without a school, in every role: it belongs to no portal and has no menu. */
 export const PAY: { path: string; load: Load } = { path: '/auth/subscribe', load: () => import('./pay/Subscribe') };
 
@@ -166,6 +181,7 @@ export const fits = (pattern: string, path: string) =>
 const LIVE = String(import.meta.env?.VITE_V2_PORTALS ?? '').split(',').map((s) => s.trim());
 
 export function isV2(path: string, role: Role | undefined, live: string[] = LIVE): boolean {
+  if (SITE_PAGES.some((p) => fits(p.path, path))) return live.includes('website');
   if (live.includes('login') && PUBLIC_PAGES.some((p) => fits(p.path, path))) return true;
   if (fits(PAY.path, path)) return live.includes('login') || Boolean(role && live.includes(role)); // the new portals send people here
   const inPortal = (r: Role) => live.includes(r) && PAGES[r].some((p) => fits(p.path, path));

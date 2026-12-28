@@ -4,7 +4,7 @@ import { dirname, join, relative } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), PORTALS = ['student', 'platform', 'teacher', 'school'];
+const HERE = dirname(fileURLToPath(import.meta.url)), PORTALS = ['student', 'platform', 'teacher', 'school', 'site'];
 const files = readdirSync(HERE, { recursive: true, encoding: 'utf8' }).map((f) => f.replaceAll('\\', '/')).filter((f) => /\.tsx?$/.test(f));
 const read = (f: string) => readFileSync(join(HERE, f), 'utf8');
 const folder = (f: string) => f.split('/')[0];
@@ -17,7 +17,7 @@ test('a portal takes nothing from another portal, and what all share takes nothi
 });
 
 test('lines of the newer portals can be read: 160 signs at most', () => {
-  const long = files.filter((f) => ['teacher', 'school'].includes(folder(f)) && !f.includes('.test.'))
+  const long = files.filter((f) => ['teacher', 'school', 'site'].includes(folder(f)) && !f.includes('.test.'))
     .flatMap((f) => read(f).split(/\r?\n/).flatMap((line, i) => (line.length > 160 ? [`${f}:${i + 1} ${line.length}`] : [])));
   assert.deepEqual(long, []);
 });
