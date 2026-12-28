@@ -79,7 +79,8 @@ function invalidTokenMessage(text: string): boolean {
   return t.includes("invalid token") || t.includes("tokenexpirederror") || t.includes("jwt expired");
 }
 
-async function tryRefreshOnce(): Promise<string | null> {
+/** One refresh for everybody who asks at the same time: the refresh cookie can be used once. */
+export async function tryRefreshOnce(): Promise<string | null> {
   if (!refreshInflight) {
     refreshInflight = refreshAccessToken(API_BASE_URL).finally(() => {
       refreshInflight = null;

@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-import { SECTION_LABELS, mathTokenParts, normalizeChatStructure, splitInline, type InlinePart } from "./chat-text-normalize";
+import { SECTION_LABELS, mathTokenParts, normalizeChatStructure, splitInline, type InlinePart } from "@/lib/chat-text-normalize";
 
 export { normalizeChatStructure };
 

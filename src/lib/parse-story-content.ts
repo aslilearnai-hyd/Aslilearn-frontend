@@ -2,6 +2,7 @@
  * Parse Story & Passage Creator output (JSON, markdown sections, legacy passages bundle).
  */
 
+import { withoutListMark } from '@/lib/list-lines';
 import { parseNumberedTemplateSections } from './ai-tool-display-content';
 
 export type ResolveStoryOptions = {
@@ -82,7 +83,7 @@ function strArr(v: unknown): string[] {
   if (typeof v === 'string' && v.trim()) {
     return v
       .split(/\n+/)
-      .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+      .map((line) => withoutListMark(line).trim())
       .filter(Boolean);
   }
   return [];
@@ -545,7 +546,7 @@ function applyStorySectionBody(story: ParsedStory, key: StorySectionKey, body: s
 function linesToList(body: string): string[] {
   return body
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+    .map((line) => withoutListMark(line).trim())
     .filter(Boolean);
 }
 

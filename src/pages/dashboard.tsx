@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { completedBySubject, completedKey } from '@/lib/completed-content';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -104,7 +105,7 @@ import { buildExamCalendarEntries, buildSchoolEventCalendarEntries } from '@/lib
 import { buildTimetableCalendarEntries } from '@/lib/timetable-calendar-entries';
 import { useTimetableEntries } from '@/hooks/useTimetable';
 import { format, startOfMonth, endOfMonth, startOfWeek, addDays, parseISO } from 'date-fns';
-import { getUser as getStoredUser, getStudentDisplayName, getAuthToken } from '@/lib/auth-utils';
+import { getUser as getStoredUser, getStudentDisplayName, getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import { isIndividualAccount } from '@/lib/individual-signup';
 import { showTrialUpgrade } from '@/lib/individual-subscription';
 import { TrialUpgradeBanner } from '@/components/b2c/TrialUpgradeBanner';
@@ -175,13 +176,7 @@ function mergeDisplayedStudyTime(
 function collectCompletedContentIds(): Set<string> {
   const completedContentIds = new Set<string>();
   try {
-    Object.keys(localStorage).forEach((key) => {
-      if (!key.startsWith('completed_content_')) return;
-      const completed = JSON.parse(localStorage.getItem(key) || '[]');
-      if (Array.isArray(completed)) {
-        completed.forEach((id: string) => completedContentIds.add(String(id)));
-      }
-    });
+    Object.values(completedBySubject()).flat().forEach((id) => completedContentIds.add(id));
     collectScheduleCompletedIdsOnly().forEach((id) => completedContentIds.add(id));
   } catch {
     // ignore
@@ -659,7 +654,7 @@ export default function Dashboard() {
         let subjectsList: any[] = [];
         try {
           const token = getAuthToken();
-          if (token) {
+          if (hasAuthSession()) {
             const subjectsResponse = await fetch(`${API_BASE_URL}/api/student/subjects`, {
               headers: {
                 'Authorization': `Bearer ${token}`,
@@ -744,12 +739,12 @@ export default function Dashboard() {
         let learningPathProgress: Map<string, number> = new Map();
         try {
           const token = getAuthToken();
-          if (token && subjectsList.length > 0) {
+          if (hasAuthSession() && subjectsList.length > 0) {
             // Get progress for each subject from localStorage and content count
             for (const subject of subjectsList) {
               const subjectId = subject._id || subject.id;
               try {
-                const stored = localStorage.getItem(`completed_content_${subjectId}`);
+                const stored = localStorage.getItem(completedKey(subjectId));
                 if (stored) {
                   const completedIds = JSON.parse(stored);
                   
@@ -1017,7 +1012,7 @@ export default function Dashboard() {
           const { today } = getDisplayedStudyTime();
           const dateKey = getLocalIsoDateKey();
           const token = getAuthToken();
-          if (token && today > 0) {
+          if (hasAuthSession() && today > 0) {
             await fetch(`${API_BASE_URL}/api/student/session-time`, {
               method: 'POST',
               headers: {
@@ -1047,7 +1042,7 @@ export default function Dashboard() {
     const refreshSessionTime = async () => {
       try {
         const token = getAuthToken();
-        if (token) {
+        if (hasAuthSession()) {
           const response = await fetch(`${API_BASE_URL}/api/student/session-time`, {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -1175,7 +1170,7 @@ export default function Dashboard() {
       const finalTimes = trackingStarted ? getDisplayedStudyTime() : updateStudyTime();
       const dateKey = getLocalIsoDateKey();
       const token = getAuthToken();
-      if (token && finalTimes.today > 0) {
+      if (hasAuthSession() && finalTimes.today > 0) {
         fetch(`${API_BASE_URL}/api/student/session-time`, {
           method: 'POST',
           headers: {
@@ -1477,7 +1472,7 @@ export default function Dashboard() {
     dates: ChapterCompletedDates
   ) => {
     const token = getAuthToken();
-    if (!token || !subjectId) return;
+    if (!hasAuthSession() || !subjectId) return;
     try {
       await fetch(`${API_BASE_URL}/api/student/video-chapter-progress`, {
         method: 'POST',
@@ -1520,7 +1515,7 @@ export default function Dashboard() {
 
     // If it's content, keep subject progress storage in sync as well.
     if (!isQuiz && subjectId) {
-      const subjectKey = `completed_content_${subjectId}`;
+      const subjectKey = completedKey(subjectId);
       const stored = localStorage.getItem(subjectKey);
       let completed = stored ? JSON.parse(stored) : [];
 
@@ -1535,7 +1530,7 @@ export default function Dashboard() {
 
     if (!isQuiz && isVideoContentType(item.type)) {
       const token = getAuthToken();
-      if (token) {
+      if (hasAuthSession()) {
         fetch(`${API_BASE_URL}/api/student/content-progress`, {
           method: 'POST',
           headers: {
@@ -1606,7 +1601,7 @@ export default function Dashboard() {
       setIsSubmittingHomework(true);
       setHomeworkSubmitError('');
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         setHomeworkSubmitError('Please login again and retry.');
         return;
       }

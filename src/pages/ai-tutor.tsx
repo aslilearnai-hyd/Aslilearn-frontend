@@ -26,7 +26,7 @@ import { useLocation, useSearch } from "wouter";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { API_BASE_URL } from "@/lib/api-config";
 import { collectVidyaSubjectLabels } from "@/lib/vidya-subjects";
-import { getStudentDisplayName, getAuthToken } from '@/lib/auth-utils';
+import { getStudentDisplayName, getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import { isAiToolVisibleForSubjects } from "@/lib/ai-tool-subject-rules";
 import { isVidyaEnabledForUser } from "@/lib/vidya-access";
 import { vidyaPastelToneForTool } from "@/lib/vidya-pastel-tones";
@@ -272,7 +272,7 @@ export default function AITutor() {
     queryKey: ["/api/users", userId, "chat-sessions"],
     queryFn: async () => {
       const token = getAuthToken();
-      if (!token) return [];
+      if (!hasAuthSession()) return [];
       
       const response = await fetch(`${API_BASE_URL}/api/users/${userId}/chat-sessions`, {
         headers: {

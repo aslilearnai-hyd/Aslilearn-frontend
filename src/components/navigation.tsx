@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { BookOpen, FileText, MessageCircle, User, Menu, LogOut, Sparkles, Video, Brain, Layers, Trophy } from "lucide-react";
 import { API_BASE_URL } from '@/lib/api-config';
-import { clearAuthData, getAuthToken, getUser, setUser } from '@/lib/auth-utils';
+import { clearAuthData, getAuthToken, getUser, setUser, hasAuthSession } from '@/lib/auth-utils';
 import { fetchAuthUser } from '@/lib/auth-session';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +58,7 @@ export default function Navigation() {
   useEffect(() => {
     const fetchUser = async () => {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         setUserInitials('');
         try {
           sessionStorage.removeItem(NAV_INITIALS_KEY);
@@ -100,7 +100,7 @@ export default function Navigation() {
     setIsLoggingOut(true);
     try {
       const token = getAuthToken();
-      if (token) {
+      if (hasAuthSession()) {
         try {
           await fetch(`${API_BASE_URL}/api/auth/logout`, {
             method: 'POST',

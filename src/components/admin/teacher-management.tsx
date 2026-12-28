@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { API_BASE_URL } from '@/lib/api-config';
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import {
   contactFieldError,
   normalizePhoneInput,
@@ -662,7 +662,7 @@ const TeacherManagement = () => {
 
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Authentication token not found. Please log in again.');
         return;
       }
@@ -707,7 +707,7 @@ const TeacherManagement = () => {
     if (!ok) return;
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Authentication token not found. Please log in again.', 'destructive');
         return;
       }
@@ -746,7 +746,7 @@ const TeacherManagement = () => {
     setIsBulkDeleting(true);
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Authentication token not found. Please log in again.');
         return;
       }
@@ -794,7 +794,7 @@ const TeacherManagement = () => {
     
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('You are not authenticated. Please log in again.');
         setIsUploading(false);
         return;
@@ -906,7 +906,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
 
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Authentication token not found. Please log in again.');
         return;
       }
@@ -951,7 +951,7 @@ Jane Smith,jane.smith@school.edu,TeacherPass2,1234567891,Science,MSc in Chemistr
 
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Authentication token not found. Please log in again.');
         return;
       }

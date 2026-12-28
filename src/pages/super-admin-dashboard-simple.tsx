@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 
 export default function SuperAdminDashboard() {
   const [isLoading, setIsLoading] = useState(true);
@@ -11,7 +11,7 @@ export default function SuperAdminDashboard() {
   useEffect(() => {
     // Check if user is authenticated
     const token = getAuthToken();
-    if (!token) {
+    if (!hasAuthSession()) {
       window.location.href = '/signin';
     } else {
       setIsLoading(false);

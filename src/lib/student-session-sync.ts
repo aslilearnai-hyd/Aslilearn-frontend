@@ -1,5 +1,5 @@
-import { API_BASE_URL } from '@/lib/api-config';
-import { getAuthToken, getUser } from '@/lib/auth-utils';
+import { apiFetch } from '@/lib/api-config';
+import { getUser, hasAuthSession } from '@/lib/auth-utils';
 import {
   endSession,
   getLocalIsoDateKey,
@@ -19,19 +19,13 @@ import {
 let lastPosted: { date: string; minutes: number } | null = null;
 
 async function persistStudentSessionTime(): Promise<void> {
-  const token = getAuthToken();
-  if (!token) return;
   const { today } = updateStudyTime();
   const date = getLocalIsoDateKey();
   if (today <= 0) return;
   if (lastPosted && lastPosted.date === date && lastPosted.minutes >= today) return;
   lastPosted = { date, minutes: today };
-  await fetch(`${API_BASE_URL}/api/student/session-time`, {
+  await apiFetch('/api/student/session-time', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
     body: JSON.stringify({ date, totalMinutes: today }),
     keepalive: true,
   }).catch(() => {
@@ -41,7 +35,8 @@ async function persistStudentSessionTime(): Promise<void> {
 
 export function startStudentPlatformSessionSync(): () => void {
   // /profile and /ai-tools render StudentShell for every role; only students post time here.
-  if (!getAuthToken() || String(getUser()?.role || '').toLowerCase() !== 'student') return () => {};
+  // The session is a cookie: after a reload there is no token in memory, but the student is still signed in.
+  if (!hasAuthSession() || String(getUser()?.role || '').toLowerCase() !== 'student') return () => {};
   startSession();
   void persistStudentSessionTime();
 

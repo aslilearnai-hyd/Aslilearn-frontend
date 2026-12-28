@@ -27,7 +27,7 @@ function normalizeSubjectKey(value: string): string {
   return compact;
 }
 
-function dedupeSubjectOptions(subjects: string[]): string[] {
+export function dedupeSubjectOptions(subjects: string[]): string[] {
   const seen = new Set<string>();
   const result: string[] = [];
   for (const subject of subjects) {

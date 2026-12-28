@@ -1,3 +1,4 @@
+import { withoutListMark } from '@/lib/list-lines';
 import { filterUnsupportedQuestions, isUnsupportedQuestionStem } from './unsupported-question-filter';
 /**
  * Parse Smart Q&A Practice Generator payloads (sections A–G + answer key).
@@ -78,7 +79,7 @@ function coalesceLines(v: unknown): string[] {
   if (typeof v === 'string' && v.trim()) {
     return v
       .split(/\n+/)
-      .map((ln) => sanitizeAiDisplayText(ln.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '')))
+      .map((ln) => sanitizeAiDisplayText(withoutListMark(ln)))
       .filter(Boolean);
   }
   return [];

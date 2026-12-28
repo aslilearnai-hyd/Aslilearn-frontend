@@ -1,3 +1,4 @@
+import { withoutListMark } from '@/lib/list-lines';
 import { stripDisplayMarkdown } from '@/lib/parse-lesson-planner';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 
@@ -53,7 +54,7 @@ function coalesceLines(v: unknown): string[] {
   if (typeof v === 'string' && v.trim()) {
     return v
       .split(/\n+/)
-      .map((line) => stripDisplayMarkdown(line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '')))
+      .map((line) => stripDisplayMarkdown(withoutListMark(line)))
       .filter(Boolean);
   }
   return [];
@@ -71,7 +72,7 @@ function linesToList(body: string): string[] {
   void slots;
   return prose
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+    .map((line) => withoutListMark(line).trim())
     .filter(Boolean);
 }
 

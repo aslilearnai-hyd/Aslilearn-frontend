@@ -1,5 +1,5 @@
 import { API_BASE_URL } from '@/lib/api-config';
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import {
   endSession,
   getLocalIsoDateKey,
@@ -19,7 +19,7 @@ export function startTeacherPlatformSessionSync(): () => void {
 
   const persist = async () => {
     const token = getAuthToken();
-    if (!token || cancelled) return;
+    if (!hasAuthSession() || cancelled) return;
     const { today } = updateStudyTime();
     if (today <= 0) return;
     await fetch(sessionTimeUrl(), {
@@ -37,7 +37,7 @@ export function startTeacherPlatformSessionSync(): () => void {
 
   const bootstrap = async () => {
     const token = getAuthToken();
-    if (token) {
+    if (hasAuthSession()) {
       await fetch(sessionTimeUrl(), {
         headers: {
           Authorization: `Bearer ${token}`,

@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { ExternalLink, FileText, Loader2 } from 'lucide-react';
 import { API_BASE_URL, openProtectedFile } from '@/lib/api-config';
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import { filterContentsBySchoolProgram, resolveIsAsliPrepExclusive } from '@/lib/school-program';
 import { fetchAuthUser } from '@/lib/auth-session';
 
@@ -126,7 +126,7 @@ export function StudentHomeworkView() {
       setSubmitting(true);
       setSubmitError('');
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         setSubmitError('Please login again and retry.');
         return;
       }

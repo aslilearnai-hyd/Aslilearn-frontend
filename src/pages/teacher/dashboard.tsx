@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { API_BASE_URL, openProtectedFile } from '@/lib/api-config';
-import { getAuthToken, getUser as getStoredUser, getTeacherDisplayName, setUser as persistUser } from '@/lib/auth-utils';
+import { getAuthToken, getUser as getStoredUser, getTeacherDisplayName, setUser as persistUser, hasAuthSession, getUserIdFromAuthToken } from '@/lib/auth-utils';
 import TeacherShell from '@/components/layout/TeacherShell';
 import PortalPageHero from '@/components/layout/PortalPageHero';
 import { DashboardScrollPanel } from '@/components/layout/DashboardScrollPanel';
@@ -1316,7 +1316,7 @@ const TeacherDashboard = () => {
       formData.append('file', file);
       
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         throw new Error('Please sign in again, then retry creating homework.');
       }
 
@@ -1385,7 +1385,7 @@ const TeacherDashboard = () => {
       }
 
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('Please sign in again, then retry creating homework.');
         return;
       }
@@ -2113,11 +2113,7 @@ const TeacherDashboard = () => {
           } else {
             // Try to extract from token
             try {
-              const token = getAuthToken();
-              if (token) {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                setTeacherId(payload.userId || payload.id || '');
-              }
+              setTeacherId(getUserIdFromAuthToken() || '');
             } catch (e) {
               console.error('Failed to extract teacher ID from token:', e);
             }

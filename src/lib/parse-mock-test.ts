@@ -1,3 +1,4 @@
+import { listLines } from '@/lib/list-lines';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 import {
   examPaperHasQuestions,
@@ -65,15 +66,7 @@ function coerceToMarkdownText(value: unknown): string {
   return cleanText(value);
 }
 
-function toList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((v) => cleanText(v)).filter(Boolean);
-  const s = cleanText(value);
-  if (!s) return [];
-  return s
-    .split(/\n|;/)
-    .map((line) => line.replace(/^\s*[-*•]\s*/, '').trim())
-    .filter(Boolean);
-}
+const toList = (value: unknown): string[] => listLines(value, cleanText);
 
 function pickStr(sources: Record<string, unknown>[], ...keys: string[]): string {
   for (const src of sources) {
@@ -145,7 +138,7 @@ export function parseNumberedMarkdownSections(markdown: string): Map<number, str
 
   const result = new Map<number, string>();
   for (const [num, body] of sections.entries()) {
-    result.set(num, cleanText(body.join('\n')));
+    result.set(num, body.join('\n').trim());
   }
   return result;
 }
