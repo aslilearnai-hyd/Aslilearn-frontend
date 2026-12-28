@@ -1,0 +1,7 @@
+.class-cards { --least: 24rem; }
+.class-cards > .card { display: grid; align-content: space-between; gap: 1.25rem; }
+.class-cards .head { margin-bottom: 0; }
+.class-cards .card-actions { margin-top: 0; }
+.diary-form { display: grid; gap: 1.125rem; }
+.progress-cell { display: grid; gap: 0.25rem; min-width: 6rem; }
+.tips { max-width: 60rem; white-space: pre-line; }

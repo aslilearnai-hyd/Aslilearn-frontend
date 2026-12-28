@@ -1,0 +1,10 @@
+.maker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.25rem; }
+.card > .segment + .maker, .card > .state + .maker { margin-top: 1.25rem; }
+.maker-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 1rem; }
+.made { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.made-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.875rem 1.5rem; }
+.made-top > div:first-child { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; }
+.made-top h2 { outline: 0; font-size: var(--title-l); scroll-margin-top: 6rem; }
+.made-do { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.made-note { font-size: var(--text-s); }
+.made-files { display: grid; justify-items: start; gap: 0.25rem; }

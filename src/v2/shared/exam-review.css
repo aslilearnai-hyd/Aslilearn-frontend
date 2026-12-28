@@ -1,0 +1,15 @@
+.picked li > .picked-end { display: grid; flex: none; justify-items: end; gap: 0.125rem; max-width: 45%; }
+.picked li > .picked-end small { max-width: none; padding: 0; }
+.names { margin-top: 1rem; }
+.names summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--main-text); font-weight: 700; cursor: pointer; }
+.names dl { display: grid; gap: 0.75rem; }
+.names dt { color: var(--ink-soft); font-size: var(--text-s); }
+.discuss { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--gap); min-height: 100dvh; padding: 0 1.25rem; }
+.discuss-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; padding-block: 0.75rem; }
+.discuss-bar h1 { flex: 1 1 16rem; min-width: 0; font-size: var(--title-s); overflow-wrap: anywhere; }
+.discuss-bar .field { flex: 0 1 14rem; }
+.discuss > .card { display: grid; align-content: center; padding: clamp(1.25rem, 3vw, 2.5rem); }
+.discuss .asked { font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); }
+.discuss .choices :is(label, li) { min-height: clamp(4.25rem, 13dvh, 9rem); font-size: clamp(1.0625rem, 1rem + 0.6vw, 1.5rem); }
+.discuss-steps { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.625rem; margin-inline: -1.25rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); }
+@media (max-width: 47.99rem) { .picked li > .picked-end { max-width: none; flex-basis: 100%; grid-auto-flow: column; justify-content: start; gap: 0.75rem; padding-left: 2.875rem; } .discuss-steps .btn { flex: 1 1 auto; padding-inline: 0.625rem; white-space: nowrap; } .discuss-steps .btn svg { display: none; } .discuss .choices :is(label, li) { min-height: 4.25rem; } }
