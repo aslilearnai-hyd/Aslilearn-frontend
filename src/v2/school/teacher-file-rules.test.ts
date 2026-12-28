@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { cellsOf } from '../lib/table-file.ts';
 import type { Teacher } from './rules';
 import { lookTeachers, phoneOf, phoneOk } from './teacher-file-rules.ts';
 
@@ -19,3 +20,33 @@ test('what the server would drop or refuse is said before', () => {
 });
 test('a column that is missing', () => assert.match(String(lookTeachers([['name', 'email', 'password', 'phone'], ['A']], here, SUBJECTS)), /Missing: subjects/));
 test('phone', () => { assert.ok(phoneOk('(040) 1234-5678')); assert.ok(!phoneOk('98765 4321x')); assert.equal(phoneOf(' +91 98'), '+9198'); });
+test('a teacher without a phone number: an empty place or no such column', () => {
+  const [t] = read(['Asha', 'asha@x.com', 'secret12', '', 'Physics', '']).ready;
+  assert.equal(t.phone, '');
+  const r = lookTeachers([['name', 'email', 'password', 'subjects'], ['Asha', 'asha@x.com', 'secret12', 'Physics']], here, SUBJECTS);
+  assert.ok(typeof r !== 'string', String(r)); assert.equal(r.ready[0].phone, '');
+  assert.ok(!phoneOk('N/A')); assert.ok(!phoneOk('12')); assert.equal(phoneOf(' + '), '');
+});
+const THREE = ['Mathematics', 'Physics', 'Chemistry'];
+const file = (text: string, titles = THREE) => { const r = lookTeachers(cellsOf(text), here, titles.map((title) => ({ _id: title, title }))); assert.ok(typeof r !== 'string', String(r)); return r; };
+test('all subjects between commas are kept, with quotes or without, wherever the column stands', () => {
+  const last = 'name,email,password,phone,subjects\nA,a@x.com,secret12,,', middle = 'name,email,password,subjects,phone\nA,a@x.com,secret12,';
+  for (const text of [`${last}"maths, physics, chemistry"`, `${last}maths, physics, chemistry`, `${last}maths, physics, chemistry,,`, `${middle}maths, physics, chemistry,9876543210`,
+    'name,email,password,phone,subjects,,\nA,a@x.com,secret12,,maths,physics,chemistry']) {
+    assert.deepEqual(file(text).ready.map((t) => t.subjects), [THREE], text);
+  }
+  assert.equal(file(`${middle}maths, physics,9876543210`).ready[0].phone, '9876543210');
+});
+test('a comma too many in another column is said, not guessed at', () => {
+  const r = file('name,email,password,qualifications,subjects\nA,a@x.com,secret12,M.Sc., B.Ed.,Physics');
+  assert.deepEqual([r.ready.length, r.wrong[0].why], [0, 'Your school has no subject B.Ed..']);
+});
+test('a subject the school has only for IIT: the plain name is enough when there is one', () => {
+  const line = 'name,email,password,subjects\nA,a@x.com,secret12,"maths, physics"';
+  assert.deepEqual(file(line, ['Mathematics', 'Mathematics IIT Alpha', 'Physics IIT Alpha']).ready[0].subjects, ['Mathematics', 'Physics IIT Alpha']);
+  assert.equal(file(line, ['Mathematics', 'Physics IIT Alpha', 'Physics IIT Beta']).wrong[0].why, 'Write which physics: Physics IIT Alpha or Physics IIT Beta.');
+});
+test('department and qualifications are not needed; what is written is kept, also under "Dept"', () => {
+  const [a, b] = file('name,email,password,Dept,Qualification,subjects\nA,a@x.com,secret12,,,Physics\nB,b@x.com,secret12,Science,B.Sc,Physics').ready;
+  assert.deepEqual([a.department, a.qualifications, b.department, b.qualifications], ['Physics', '', 'Science', 'B.Sc']);
+});
