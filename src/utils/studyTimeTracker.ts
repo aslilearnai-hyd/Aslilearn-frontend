@@ -1,4 +1,4 @@
-import { getAuthToken } from '@/lib/auth-utils';
+import { getUser } from '@/lib/auth-utils';
 /**
  * Study Time Tracker Utility
  * Tracks study time using timestamps and ignores time when app is in background
@@ -12,42 +12,11 @@ export function getLocalIsoDateKey(date: Date = new Date()): string {
   return `${y}-${m}-${day}`;
 }
 
-/**
- * Get user-specific storage key
- */
-function getStorageKey(): string {
-  // Try to get user ID from JWT token
-  try {
-    const token = getAuthToken();
-    if (token) {
-      // Decode JWT to get user ID (simple base64 decode, no verification needed for storage key)
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const userId = payload.userId || payload.id || payload._id;
-      if (userId) {
-        return `studyTimeData_${userId}`;
-      }
-    }
-  } catch (error) {
-    console.warn('Could not extract user ID from token:', error);
-  }
-  
-  // Fallback: try to get from user data in localStorage
-  try {
-    const userData = localStorage.getItem('userData');
-    if (userData) {
-      const user = JSON.parse(userData);
-      if (user.id || user._id) {
-        return `studyTimeData_${user.id || user._id}`;
-      }
-    }
-  } catch (error) {
-    console.warn('Could not extract user ID from userData:', error);
-  }
-  
-  // Final fallback: use default key (for backward compatibility, but should be avoided)
-  console.warn('⚠️ Using default study time storage key - data may be shared across users');
-  return 'studyTimeData';
-}
+/** One counter per person, so two students on one computer do not share it. */
+const getStorageKey = (): string => {
+  const user = getUser();
+  return `studyTimeData_${user?._id || user?.id || 'nobody'}`;
+};
 
 interface DailyData {
   totalMinutes: number;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { API_BASE_URL } from '@/lib/api-config';
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 
 const SKIP_PATHS = [
   '/auth/login',
@@ -33,7 +33,7 @@ export function IndividualTrialGate({ children }: { children: React.ReactNode })
 
     const run = async () => {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         if (!cancelled) setReady(true);
         return;
       }

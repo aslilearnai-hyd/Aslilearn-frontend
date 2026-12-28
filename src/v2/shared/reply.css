@@ -1,0 +1,9 @@
+.reply { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; line-height: 1.6; }
+.reply .katex { max-width: 100%; }
+.reply > * { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.reply-step { display: flex; gap: 0.5rem; }
+.reply-step > b { flex: none; color: var(--main-text); }
+.reply-step > span { min-width: 0; }
+.reply code { font: 0.9em ui-monospace, Consolas, monospace; padding: 0.0625rem 0.25rem; border-radius: var(--round-xs); background: var(--soft); overflow-wrap: anywhere; }
+.reply pre { padding: 0.75rem 1rem; border-radius: var(--round-s); background: var(--soft); }
+.reply pre code { padding: 0; background: none; overflow-wrap: normal; }

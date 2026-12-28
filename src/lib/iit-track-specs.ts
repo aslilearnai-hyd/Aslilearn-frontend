@@ -40,10 +40,10 @@ export const IIT_TRACK_SPECS: IitTrackSpec[] = [
     body: 'Chapter-by-chapter CBSE coverage with beginner Olympiad, JEE and NEET Foundation questions from the Asli Prep Alpha books.',
     forWhom: 'Best when the student is building school concepts first and wants a gentle start on competitive exams.',
     points: [
-      'CBSE-aligned Alpha book chapters',
+      'Chapters that follow the CBSE syllabus',
       'Concept videos and Vidya explanations for the same chapter',
-      'Daily quizzes mapped to the Alpha book',
-      'Foundation-level Olympiad / JEE / NEET practice',
+      'A daily quiz on what the book teaches',
+      'First practice for Olympiad, JEE and NEET',
     ],
     tone: {
       border: 'border-blue-200',
@@ -62,10 +62,10 @@ export const IIT_TRACK_SPECS: IitTrackSpec[] = [
     body: 'Asli Prep Beta books go beyond the Board syllabus with higher-difficulty JEE, NEET and Olympiad problem sets through Class 10.',
     forWhom: 'Choose Beta when the student is ready for a faster competitive pace alongside Board learning.',
     points: [
-      'Beta book chapters as the source of truth',
-      'Higher-difficulty adaptive practice from the same topics',
-      'Previous-year question banks linked to Beta chapters',
-      'Class-wise progression from 6 through 10',
+      'Every lesson and quiz follows the chapters of the Beta book',
+      'Harder practice on the same topics',
+      'Questions of earlier years, chapter by chapter',
+      'One book for each class from 6 to 10',
     ],
     tone: {
       border: 'border-emerald-200',
@@ -84,10 +84,10 @@ export const IIT_TRACK_SPECS: IitTrackSpec[] = [
     body: 'Asli Prep Gamma is the advanced IIT Foundation book set — tougher multi-concept problems for students targeting serious JEE / NEET readiness.',
     forWhom: 'Recommended for Class 8–10 students who already handle Beta-level work comfortably.',
     points: [
-      'Gamma book chapters for advanced Foundation',
-      'Multi-concept and higher-order problems',
-      'Timed mock tests aligned to Gamma topics',
-      'Revision sheets pulled from the same Gamma chapters',
+      'Advanced chapters from the Gamma book',
+      'Problems that join several topics',
+      'Timed practice tests on the same topics',
+      'Revision sheets for every chapter',
     ],
     tone: {
       border: 'border-violet-200',

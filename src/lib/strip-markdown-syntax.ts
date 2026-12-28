@@ -13,14 +13,15 @@ export function stripMarkdownSyntax(text: string): string {
     const prev = s;
     s = s
       .replace(/\*\*(.*?)\*\*/gs, "$1")
-      .replace(/__(.*?)__/gs, "$1")
+      // "______" is a blank to fill in, not bold text.
+      .replace(/(?<!_)__(?!_)(.*?)(?<!_)__(?!_)/gs, "$1")
       .replace(/(?<!\*)\*(?!\*)([^*\n]+?)(?<!\*)\*(?!\*)/g, "$1")
       // "_note_" is italics; "a_1 + a_2" is subscripts and must survive.
       .replace(/(?<![A-Za-z0-9_])_(?!_)([^_\n]+?)(?<!_)_(?![A-Za-z0-9_])/g, "$1");
     if (s === prev) break;
   }
 
-  s = s.replace(/\*\*/g, "").replace(/__/g, "");
+  s = s.replace(/\*\*/g, "").replace(/(?<!_)__(?!_)/g, "");
 
   s = s
     .split("\n")

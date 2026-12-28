@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useConfirm } from '@/hooks/use-confirm';
 import { cn } from '@/lib/utils';
 import { formatSeatUsage, seatUsageHint, useAccountSeats } from '@/hooks/use-account-seats';
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import { 
   Users, 
   Plus, 
@@ -356,7 +356,7 @@ const UserManagement = () => {
     
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         notify('You are not authenticated. Please log in again.');
         setIsUploading(false);
         return;

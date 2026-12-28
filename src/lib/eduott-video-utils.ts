@@ -15,6 +15,8 @@ export function extractYouTubeId(url: string): string | null {
   if (match && match[2].length === 11) return match[2];
   const shortMatch = url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
   if (shortMatch) return shortMatch[1];
+  const pathMatch = url.match(/youtube\.com\/(?:shorts|live)\/([a-zA-Z0-9_-]{11})/);
+  if (pathMatch) return pathMatch[1];
   const partialMatch = url.match(/watch\?v=([a-zA-Z0-9_-]{11})/);
   if (partialMatch) return partialMatch[1];
   return null;

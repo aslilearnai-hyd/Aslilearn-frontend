@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { API_BASE_URL } from "@/lib/api-config";
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 
 export type AccountSeatUsage = {
   usedStudents: number;
@@ -43,7 +43,7 @@ export function useAccountSeats() {
   const refresh = useCallback(async () => {
     try {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         setSeats(emptySeats);
         return;
       }

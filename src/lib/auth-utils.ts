@@ -162,10 +162,8 @@ export const refreshAccessToken = async (apiBaseUrl: string): Promise<string | n
       credentials: 'include',
       body: JSON.stringify({}),
     });
-    if (!res.ok) {
-      clearAuthData();
-      return null;
-    }
+    // Only answers. The caller signs out: clearing here emptied the data store under the request that asked
+    if (!res.ok) return null;
     const data = await res.json();
     const next = data.accessToken || data.token;
     if (next) setAuthToken(next, null);

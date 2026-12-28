@@ -1,3 +1,4 @@
+import { withoutListMark } from '@/lib/list-lines';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 import { protectMultiplication } from '@/lib/strip-markdown-syntax';
 
@@ -399,7 +400,7 @@ function htmlToPlainText(html: string): string {
 function linesToList(body: string): string[] {
   return body
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+    .map((line) => withoutListMark(line).trim())
     .filter(Boolean);
 }
 

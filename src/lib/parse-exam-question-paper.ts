@@ -813,7 +813,7 @@ function collectNumberedMarkdownSections(markdown: string): {
 
   const bodies = new Map<number, string>();
   for (const [num, body] of numberedSections.entries()) {
-    bodies.set(num, cleanText(body.join('\n')));
+    bodies.set(num, body.join('\n').trim());
   }
   return { headingMap, bodies };
 }

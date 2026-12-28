@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { completedKey } from '@/lib/completed-content';
 import { useRoute, useSearch } from 'wouter';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -163,7 +164,7 @@ export default function SubjectContent() {
   // Load completed content from localStorage
   const loadCompletedContent = (subjectId: string) => {
     try {
-      const stored = localStorage.getItem(`completed_content_${subjectId}`);
+      const stored = localStorage.getItem(completedKey(subjectId));
       if (stored) {
         const completedIds = JSON.parse(stored);
         setCompletedContentIds(new Set(completedIds));
@@ -176,7 +177,7 @@ export default function SubjectContent() {
   // Save completed content to localStorage
   const saveCompletedContent = (subjectId: string, completedIds: Set<string>) => {
     try {
-      localStorage.setItem(`completed_content_${subjectId}`, JSON.stringify(Array.from(completedIds)));
+      localStorage.setItem(completedKey(subjectId), JSON.stringify(Array.from(completedIds)));
     } catch (error) {
       console.error('Failed to save completed content:', error);
     }
@@ -323,7 +324,7 @@ export default function SubjectContent() {
       const lpContents = filterVideosForLearningPath(mergedContents);
       setContents(lpContents);
       if (params?.id) {
-        const stored = localStorage.getItem(`completed_content_${params.id}`);
+        const stored = localStorage.getItem(completedKey(params.id));
         const completedIds = stored ? JSON.parse(stored) : [];
         const progress = calculateProgress(lpContents.length, completedIds.length);
         setSubject((prev) => (prev ? { ...prev, progress } : prev));

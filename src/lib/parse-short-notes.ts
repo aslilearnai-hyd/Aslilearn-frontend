@@ -1,3 +1,4 @@
+import { withoutListMark } from '@/lib/list-lines';
 import {
   contentHasNumberedTemplateSections,
   parseNumberedTemplateSections,
@@ -49,7 +50,7 @@ function listFrom(obj: Record<string, unknown>, ...keys: string[]): string[] {
     if (typeof v === 'string' && v.trim()) {
       return v
         .split(/\n+/)
-        .map((ln) => ln.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+        .map((ln) => withoutListMark(ln).trim())
         .filter(Boolean);
     }
     return [];

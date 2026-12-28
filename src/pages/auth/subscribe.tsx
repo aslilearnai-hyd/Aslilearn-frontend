@@ -3,7 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { API_BASE_URL } from '@/lib/api-config';
-import { clearAuthData, getAuthToken } from '@/lib/auth-utils';
+import { clearAuthData, getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import { INDIVIDUAL_TRIAL_DAYS } from '@/lib/individual-signup';
 import { IndividualPlanCheckout } from '@/components/b2c/IndividualPlanCheckout';
 import { SchoolStudentPlanCheckout } from '@/components/b2b/SchoolStudentPlanCheckout';
@@ -37,7 +37,7 @@ export default function SubscribePage() {
 
   useEffect(() => {
     const token = getAuthToken();
-    if (!token) {
+    if (!hasAuthSession()) {
       setLocation('/auth/login');
       return;
     }

@@ -1,3 +1,4 @@
+import { listLines } from '@/lib/list-lines';
 import { viewerPayloadFromRecord } from '@/lib/resolve-ai-structured-content';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 
@@ -23,15 +24,7 @@ function cleanText(value: unknown): string {
   return sanitizeAiDisplayText(value);
 }
 
-function toList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((v) => cleanText(v)).filter(Boolean);
-  const s = cleanText(value);
-  if (!s) return [];
-  return s
-    .split(/\n|;/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
-    .filter(Boolean);
-}
+const toList = (value: unknown): string[] => listLines(value, cleanText);
 
 function normalizeConcepts(raw: unknown): KeyPointsConcept[] {
   if (!Array.isArray(raw)) return [];

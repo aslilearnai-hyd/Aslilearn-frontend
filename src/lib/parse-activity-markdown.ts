@@ -2,6 +2,7 @@
  * Parse Activity & Project Generator markdown (## Activity N + numbered sections) into structured rows.
  */
 
+import { withoutListMark } from '@/lib/list-lines';
 import { stripAiGeneratorLeakage } from '@/lib/strip-ai-tool-metadata';
 
 function cleanActivityLine(line: string): string {
@@ -64,7 +65,7 @@ function asStringList(value: unknown): string[] {
   if (!s) return [];
   return s
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+    .map((line) => withoutListMark(line).trim())
     .filter(Boolean);
 }
 
@@ -611,7 +612,7 @@ export function sanitizeParsedActivity(activity: ParsedActivity): ParsedActivity
 function linesToList(body: string): string[] {
   return body
     .split(/\n+/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+    .map((line) => withoutListMark(line).trim())
     .filter(Boolean);
 }
 

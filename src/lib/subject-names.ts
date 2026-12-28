@@ -1,4 +1,4 @@
-import { normalizeBoardKey } from '@/lib/board-label';
+import { normalizeBoardKey } from './board-label.ts';
 
 /** Parse Super Admin style subject keys, e.g. Chemistry_10 → class "10", plain "Chemistry". */
 

@@ -1,3 +1,4 @@
+import { listLines } from '@/lib/list-lines';
 import { viewerPayloadFromRecord } from '@/lib/resolve-ai-structured-content';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 
@@ -22,15 +23,7 @@ function cleanText(value: unknown): string {
   return sanitizeAiDisplayText(value);
 }
 
-function toList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((v) => cleanText(v)).filter(Boolean);
-  const s = cleanText(value);
-  if (!s) return [];
-  return s
-    .split(/\n|;/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
-    .filter(Boolean);
-}
+const toList = (value: unknown): string[] => listLines(value, cleanText);
 
 function detectSectionNumFromTitle(title: string): number {
   const t = String(title || '').toLowerCase();
@@ -89,7 +82,7 @@ function parseNumberedSections(markdown: string): Map<number, string> {
     const mapped =
       num >= 4 && num <= 10 && byFirstLine > 0 ? byFirstLine : num;
     const existing = result.get(mapped) || '';
-    const chunk = cleanText(bodyLines.join('\n'));
+    const chunk = bodyLines.join('\n').trim();
     result.set(mapped, existing ? `${existing}\n\n${chunk}` : chunk);
   }
   return result;

@@ -1,3 +1,4 @@
+import { listLines } from '@/lib/list-lines';
 import { formatLabeledMcqOptions } from '@/lib/parse-exam-question-paper';
 import { sanitizeAiDisplayText } from '@/lib/sanitize-ai-display-text';
 import { viewerPayloadFromRecord } from '@/lib/resolve-ai-structured-content';
@@ -143,15 +144,7 @@ function sectionNumberFromHeading(lineNum: number, heading: string): number | nu
   return null;
 }
 
-function toList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((v) => cleanText(v)).filter(Boolean);
-  const s = cleanText(value);
-  if (!s) return [];
-  return s
-    .split(/\n|;/)
-    .map((line) => line.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
-    .filter(Boolean);
-}
+const toList = (value: unknown): string[] => listLines(value, cleanText);
 
 function parseNumberedSections(markdown: string): Map<number, string> {
   const lines = String(markdown || '').split('\n');
@@ -175,7 +168,7 @@ function parseNumberedSections(markdown: string): Map<number, string> {
 
   const result = new Map<number, string>();
   for (const [num, body] of sections.entries()) {
-    result.set(num, cleanText(body.join('\n')));
+    result.set(num, body.join('\n').trim());
   }
   return result;
 }

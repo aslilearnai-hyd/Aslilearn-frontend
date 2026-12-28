@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import StudentShell from "@/components/layout/StudentShell";
-import { getAuthToken } from '@/lib/auth-utils';
+import { getAuthToken, hasAuthSession } from '@/lib/auth-utils';
 import {
   User, 
   Settings, 
@@ -95,7 +95,7 @@ export default function Profile() {
   useEffect(() => {
     const fetchOverviewData = async () => {
       const token = getAuthToken();
-      if (!token) {
+      if (!hasAuthSession()) {
         setExamResults([]);
         setRankings([]);
         setProgressRecords([]);

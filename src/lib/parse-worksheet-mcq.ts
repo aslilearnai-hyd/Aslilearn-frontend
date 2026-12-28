@@ -2,6 +2,7 @@
  * Parse Worksheet & MCQ Generator payloads into a 10-section worksheet model.
  */
 
+import { withoutListMark } from '@/lib/list-lines';
 import { renumberSectionQuestionLists } from '@/lib/renumber-questions';
 import { reconcileInstructionCounts } from '@/lib/reconcile-instructions';
 import { protectMultiplication } from '@/lib/strip-markdown-syntax';
@@ -95,7 +96,7 @@ function coalesceLines(v: unknown): string[] {
   if (typeof v === 'string' && v.trim()) {
     return v
       .split(/\n+/)
-      .map((ln) => ln.replace(/^\s*[-*•]\s*|\s*\d+[\).\s]+/i, '').trim())
+      .map((ln) => withoutListMark(ln).trim())
       .filter(Boolean)
       .filter(filterWorksheetLearningObjectiveLine);
   }
