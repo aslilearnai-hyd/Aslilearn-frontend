@@ -11,7 +11,7 @@ import { open } from './frame/access';
 import { portalColours } from './frame/portal';
 import { Failed, Loading } from './kit/States';
 import { Messages } from './kit/Messages';
-import { fits, HOME, isV2, PAGES, PAY, PUBLIC_PAGES, type Role } from './pages';
+import { fits, HOME, isV2, PAGES, PAY, PUBLIC_PAGES, SITE_PAGES, type Role } from './pages';
 
 // lazy() must run once per page, or every render would load the page again
 const seen = new Map<unknown, ComponentType>();
@@ -89,7 +89,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <Suspense fallback={<Waiting />}>
         <Switch>
-          {PUBLIC_PAGES.map((p) => { const Screen = screen(p.load); return <Route key={p.path} path={p.path}><Screen /></Route>; })}
+          {[...PUBLIC_PAGES, ...SITE_PAGES.filter((p) => isV2(p.path, undefined))].map((p) => { const Screen = screen(p.load); return <Route key={p.path} path={p.path}><Screen /></Route>; })}
           <Route><Portal /></Route>
         </Switch>
       </Suspense>
