@@ -2,12 +2,23 @@
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCHZGZ3DF7"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-ZCHZGZ3DF7');
+      // The script itself comes 2 seconds after the page: it keeps a slow phone busy.
+      // So the first page is noted here, and the one where the visitor is by then, if it is another.
+      gtag('config', 'G-ZCHZGZ3DF7', { send_page_view: false });
+      {
+        const seen = () => gtag('event', 'page_view', { page_location: location.href });
+        const first = location.href;
+        seen();
+        addEventListener('load', () => setTimeout(() => {
+          document.head.append(Object.assign(document.createElement('script'), {
+            async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-ZCHZGZ3DF7', onload: () => { if (location.href !== first) seen(); },
+          }));
+        }, 2000));
+      }
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
