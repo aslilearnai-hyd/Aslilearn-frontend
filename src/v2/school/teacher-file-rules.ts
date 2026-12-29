@@ -40,25 +40,23 @@ export function lookTeachers(table: string[][], here: Teacher[], subjects: { _id
   for (const { line, get } of lines) {
     const fullName = get('name'), email = loginOf(get('email')), password = get('password'),
       typed = get('subjects').split(/[,;|]/).map((t) => t.trim()).filter(Boolean);
-    // the subject itself, or else the ones for IIT: "Physics IIT Alpha" when somebody writes physics, "physics alpha" or "physics IIT"
+    // "physics" is all of it: the normal one and every IIT track. "physics beta" is that track, "physics IIT" are all tracks
+    const named = (text: string, title: string) => [text, subjectDisplayLabel(text)].some((n) => plain(n) === plain(title));
     const fits = typed.map((t) => {
-      const named = (text: string, title: string) => [text, subjectDisplayLabel(text)].some((n) => plain(n) === plain(title)),
-        same = subjects.filter((s) => named(t, s.title)
-          || (/ IIT$/.test(s.title) && /\biit\b/i.test(t) && named(t.replace(/\biit\b/i, ''), s.title.slice(0, -4))));
-      return same.length ? same.slice(0, 1) : subjects.filter((s) => {
-        const [, name, track] = s.title.match(/^(.*?) IIT\b ?(.*)$/) ?? [], words = t.split(/[^\p{L}\p{N}]+/u);
-        return name && named(words.filter((w) => !/^(iit|neet)$/i.test(w) && plain(w) !== plain(track)).join(' '), name);
+      const words = t.split(/[^\p{L}\p{N}]+/u);
+      return subjects.filter((s) => {
+        const iit = s.title.match(/^(.*?) IIT\b ?(.*)$/);
+        return iit ? named(words.filter((w) => !/^(iit|neet)$/i.test(w) && plain(w) !== plain(iit[2])).join(' '), iit[1]) : named(t, s.title);
       });
     });
-    const found = fits.map(([s]) => s), strange = typed.filter((_, i) => !fits[i].length), open = fits.findIndex((s) => s.length > 1);
+    const found = fits.flat(), strange = typed.filter((_, i) => !fits[i].length);
     // the first joined piece is no subject: the comma too many stands in a column before it, and nobody can tell in which
     const astray = joined.has(line) && (!get('subjects').split(',')[0].trim() || !fits[0]?.length);
     const why = !fullName ? 'The name is missing.' : !email ? 'The email is missing or not right.' : seen.has(email) ? 'This email stands twice in the file.'
       : known.has(email) ? 'Is in the school already.' : !goodPassword(password) ? `The password: ${PASSWORD_RULE.toLowerCase()}` : !phoneOk(get('phone'))
         ? 'The phone number needs 10 to 15 digits.'
       : astray ? 'The line has more commas than columns. Put quotes around a cell with commas, or write ; between the words.'
-      : !typed.length ? 'The subjects are missing.' : strange.length ? `Your school has no subject ${strange.join(', ')}.`
-      : open >= 0 ? `Write which ${typed[open]}: ${fits[open].map((s) => s.title).join(' or ')}.` : '';
+      : !typed.length ? 'The subjects are missing.' : strange.length ? `Your school has no subject ${strange.join(', ')}.` : '';
     seen.add(email);
     if (why) { result.wrong.push({ line, name: fullName || get('email'), why }); continue; }
     result.ready.push({ line, fullName, email, password, phone: phoneOf(get('phone')), department: get('department') || found[0].title,
