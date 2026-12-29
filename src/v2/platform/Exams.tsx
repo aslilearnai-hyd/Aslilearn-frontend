@@ -11,7 +11,7 @@ import { Empty, Failed, Loading } from '../kit/States';
 import { classWords, plural, typedWords } from '../lib/text';
 import { nameOf, useBoards, useSchools } from './data';
 import { classesOf, schoolIds, type OfficeExam } from './exam-form-rules';
-import { stateOf, STATES, subjectLabel, typeName } from '../shared/exam';
+import { stateOf, STATES, subjectName, typeName } from '../shared/exam';
 import { FromFile } from '../shared/FromFile';
 import { EXAM_TEMPLATE } from './question-form-rules';
 import { dayWords } from '../lib/dates';
@@ -32,7 +32,7 @@ export function useForWhom() {
 export default function Exams() {
   const { data, isError, refetch } = useData<OfficeExam[]>(EXAMS), schools = useSchools().data ?? [], whom = useForWhom(), [typed, setTyped] = useTyped(), [school, setSchool] = useState(''), [cls, setCls] = useState(''), [state, setState] = useState(''), [file, setFile] = useState(false);
   const words = typedWords(typed), board = schools.find((s) => s.id === school);
-  const list = (data ?? []).filter((e) => words.every((w) => `${e.title} ${(e.subjects ?? []).map(subjectLabel).join(' ')} ${typeName(e.examType)}`.toLowerCase().includes(w)) && (!cls || classesOf(e).includes(cls)) && (!state || stateOf(e) === state)
+  const list = (data ?? []).filter((e) => words.every((w) => `${e.title} ${(e.subjects ?? []).map(subjectName).join(' ')} ${typeName(e.examType)}`.toLowerCase().includes(w)) && (!cls || classesOf(e).includes(cls)) && (!state || stateOf(e) === state)
     && (!board || (e.isSchoolSpecific ? schoolIds(e).includes(school) : e.isAllBoards || [board.board, board.curriculumBoard].includes(e.board))));
   return (
     <Sheet note="Exams for the schools: plan them, and fill them with questions." actions={<><Button look="plain" icon={FileSpreadsheet} onClick={() => setFile(true)}>From a file</Button><Link className={buttonClass()} href="/super-admin/exams/new"><Plus aria-hidden="true" />New exam</Link></>}>
@@ -42,7 +42,7 @@ export default function Exams() {
           <Select hideLabel label="Class" options={[{ value: '', label: 'All classes' }, ...[...new Set(data.flatMap(classesOf))].sort((a, b) => +a - +b).map((value) => ({ value, label: classWords(value) }))]} value={cls} onChange={setCls} />
           <Select hideLabel label="When" options={[{ value: '', label: 'Any time' }, ...Object.entries(STATES).map(([value, [label]]) => ({ value, label }))]} value={state} onChange={setState} /></div>}
         <DataTable<OfficeExam> label="Exams" rows={list} rowKey={(e) => e._id} empty={<Empty picture="paper" title={data.length ? 'No exam fits' : 'No exams yet'} text={data.length ? 'Try other words or another filter.' : 'Plan the first one, then add its questions.'} />} columns={[
-          { key: 'title', head: 'Exam', sort: (e) => e.title, cell: (e) => <span className="person"><span><b>{e.title}</b><small>{[typeName(e.examType), ...(e.subjects ?? []).map(subjectLabel)].filter(Boolean).join(', ')}</small></span></span> },
+          { key: 'title', head: 'Exam', sort: (e) => e.title, cell: (e) => <span className="person"><span><b>{e.title}</b><small>{[typeName(e.examType), ...(e.subjects ?? []).map(subjectName)].filter(Boolean).join(', ')}</small></span></span> },
           { key: 'whom', head: 'For', sort: whom, cell: (e) => <span className="person"><span>{whom(e)}<small>{classesOf(e).map(classWords).join(', ')}</small></span></span> },
           { key: 'when', head: 'When', sort: (e) => e.startDate, cell: (e) => <span className="person"><span>{dayWords(e.startDate)}<small>until {dayWords(e.endDate)}</small></span></span> },
           { key: 'state', head: 'State', sort: (e) => stateOf(e), cell: (e) => <Chip tone={STATES[stateOf(e)][1]}>{STATES[stateOf(e)][0]}</Chip> },

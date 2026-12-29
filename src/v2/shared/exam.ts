@@ -7,8 +7,6 @@ export type Exam = { _id: string; title: string; subject?: string; subjects?: st
 
 export const TYPES = [{ value: 'mains', label: 'Mains' }, { value: 'advanced', label: 'Advanced' }, { value: 'weekend', label: 'Weekend' }, { value: 'practice', label: 'Practice' }];
 export const typeName = (t?: string) => TYPES.find((x) => x.value === t)?.label ?? '';
-export const SUBJECTS = [['maths', 'Mathematics'], ['physics', 'Physics'], ['chemistry', 'Chemistry'], ['biology', 'Biology'], ['science', 'Science'], ['english', 'English'], ['hindi', 'Hindi'], ['social_science', 'Social Science']].map(([value, label]) => ({ value, label }));
-export const subjectLabel = (s?: string) => SUBJECTS.find((x) => x.value === s)?.label ?? s ?? '';
 /** Is this exam for this class? Without a class it is for every one. */
 export const isExamOf = (e: { classNumber?: string; assignedClasses?: string[] }, c: { classNumber?: string }) => {
   const all = e.assignedClasses?.length ? e.assignedClasses : [e.classNumber ?? ''].filter(Boolean), digits = (t = '') => t.replace(/\D/g, '');
