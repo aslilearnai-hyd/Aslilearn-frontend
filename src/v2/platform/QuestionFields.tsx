@@ -8,7 +8,7 @@ import { pictureUrl } from '../shared/files';
 import { KINDS } from '../shared/question';
 import { OptionsEdit } from '../shared/OptionsEdit';
 import { Asked, Choose } from '../shared/QuestionView';
-import { subjectLabel } from '../shared/exam';
+import { subjectName } from '../shared/exam';
 import { asQuestion, LEVELS, REASONING, type QuestionForm, type QuestionMistakes } from './question-form-rules';
 import '../shared/office.css';
 
@@ -42,7 +42,7 @@ export function QuestionFields({ form: f, onChange, wrong, subjects, texts = [],
   return (
     <div className="form-grid">
       <Select label="Kind of question" options={Object.entries(KINDS).filter(([k]) => k !== 'text').map(([value, { name }]) => ({ value, label: name }))} value={f.kind} onChange={kind} />
-      <Select label="Subject" options={subjects.map((value) => ({ value, label: subjectLabel(value) }))} value={f.subject} error={wrong.subject} onChange={(subject) => set({ subject })} />
+      <Select label="Subject" options={subjects.map((value) => ({ value, label: subjectName(value) }))} value={f.subject} error={wrong.subject} onChange={(subject) => set({ subject })} />
       {texts.length > 0 && <div className="whole"><Select label="Text before the question" options={[{ value: '', label: 'None' }, { value: NEW, label: 'A new text' }, ...texts.map((t) => ({ value: t.id, label: t.text.slice(0, 70) }))]} value={f.sharedKind === 'case' ? (texts.some((t) => t.id === f.sharedId) ? f.sharedId : NEW) : ''} onChange={(v) => set(v === '' ? { shared: '', sharedId: '', sharedKind: '' } : v === NEW ? { shared: '', sharedId: made, sharedKind: 'case' } : { shared: texts.find((t) => t.id === v)!.text, sharedId: v, sharedKind: 'case' })} /></div>}
       {(!texts.length || f.sharedKind !== '') && <div className="whole"><TextArea label={f.sharedKind && f.sharedKind !== 'case' ? 'How to answer' : 'Text to read first'} help={texts.some((t) => t.id === f.sharedId) ? 'Other questions use this text too. A change counts for all of them.' : undefined} rows={2} placeholder="Not needed" value={f.shared} onChange={(e) => set({ shared: e.target.value, ...(!f.sharedKind && { sharedId: made, sharedKind: 'case' }) })} /></div>}
       <div className="whole"><TextArea label="Question" rows={3} placeholder={f.kind === 'assertion_reason' ? 'Not needed here' : undefined} {...text('text')} /></div>

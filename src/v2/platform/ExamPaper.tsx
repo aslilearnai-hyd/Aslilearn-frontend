@@ -16,7 +16,7 @@ import { plural } from '../lib/text';
 import { kindOf } from '../shared/question';
 import { Asked, Solved } from '../shared/QuestionView';
 import { noRoom, type OfficeExam } from './exam-form-rules';
-import { subjectLabel } from '../shared/exam';
+import { subjectName } from '../shared/exam';
 import { EXAMS } from './Exams';
 import { asQuestion, formOfRow, questionBody, questionMistakes, type OfficeQuestion, type QuestionForm } from './question-form-rules';
 import type { Picture } from './QuestionFields';
@@ -63,7 +63,7 @@ function Read({ exam, job, again }: { exam: OfficeExam; job: Job; again: () => v
     {check.length > 0 && <Segment label="Which questions" options={[{ value: 'all', label: `All (${drafts.length})` }, { value: 'check', label: `To check (${check.length})` }]} value={which} onChange={setWhich} />}
     {list.slice(0, first).map((d) => (
       <Card key={d.id} className="solved">
-        <Head title={`Question ${d.n}`} note={[subjectLabel(d.form.subject), kindOf({ questionType: d.form.kind }).name].filter(Boolean).join(', ')}>{(d.wrong || d.note || d.failed) && <Chip tone={d.wrong || d.failed ? 'bad' : 'warn'}>Check it</Chip>}</Head>
+        <Head title={`Question ${d.n}`} note={[subjectName(d.form.subject), kindOf({ questionType: d.form.kind }).name].filter(Boolean).join(', ')}>{(d.wrong || d.note || d.failed) && <Chip tone={d.wrong || d.failed ? 'bad' : 'warn'}>Check it</Chip>}</Head>
         {[d.failed, d.wrong, d.note].filter(Boolean).slice(0, 2).map((t) => <p key={t} className="field-error">{t}</p>)}
         <Asked q={asQuestion(d.form, String(d.id))} /><Solved q={asQuestion(d.form, String(d.id))} />
         <div className="q-end"><Button look="plain" small icon={Pencil} disabled={sent !== null} onClick={() => setEdit(d)}>Change</Button><Button look="quiet" small icon={Trash2} disabled={sent !== null} onClick={() => setDrafts(drafts.filter((x) => x.id !== d.id))}>Take it away</Button></div>

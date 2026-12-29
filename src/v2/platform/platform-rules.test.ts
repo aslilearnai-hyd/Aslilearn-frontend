@@ -7,7 +7,7 @@ import { choicesAt, choose, chapterCalls, chapterProblems, chaptersOf, goesWith,
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { eventBody, eventMistakes, shown, type NewEvent } from './calendar-rules.ts';
-import { examBody, examForm, examMistakes, noRoom, type OfficeExam } from './exam-form-rules.ts';
+import { examBody, examForm, examMistakes, noRoom, offeredSubjects, subjectsAddress, type OfficeExam } from './exam-form-rules.ts';
 import { stateOf } from '../shared/exam.ts';
 import { formOfRow, questionBody, questionForm, questionMistakes, sharedTexts, type OfficeQuestion } from './question-form-rules.ts';
 import type { Pupil, Sheet } from '../shared/papers.ts';
@@ -262,4 +262,17 @@ test('after an error the words say only what is sure', () => {
 test('deleting for ALPHA also takes chapters without a product, never borrowed ones', () => {
   const c = (from: string, n: number) => ({ from, rows: Array(n).fill({}) }) as never;
   assert.equal(goesWith([c('ALPHA', 2), c('', 3), c('NEET', 4)], 'ALPHA'), 5); assert.equal(goesWith([c('ALPHA', 2), c('', 3)], ''), 3); assert.equal(goesWith([c('NEET', 2), c('', 3)], 'NEET'), 2);
+});
+test('exam: the subjects come from the board, and what the saved exam has already stays', () => {
+  const s = (value: string) => ({ value, name: value }), iit = [{ title: 'IIT/NEET', subjects: [s('maths'), s('physics')] }];
+  const mixed = [...iit, { title: 'General', subjects: [s('science')] }];
+  assert.equal(subjectsAddress({ ...examForm(), board: 'CBSE', classes: ['8', '9'] }), '/api/public/board-subjects?board=CBSE&classes=8%2C9&allBoards=false');
+  assert.equal(subjectsAddress({ ...examForm(), whom: 'all' }), '/api/public/board-subjects?board=CBSE&classes=&allBoards=true');
+  // CBSE with English chosen, then the board becomes IIT: English falls out
+  assert.deepEqual(offeredSubjects(iit, ['maths', 'english']).chosen, ['maths']);
+  // an exam that was saved with English keeps it, and shows it
+  const old = offeredSubjects(iit, ['maths', 'english'], ['maths', 'english']);
+  assert.deepEqual(old.chosen, ['maths', 'english']);
+  assert.deepEqual(old.groups.map((g) => [g.title, g.subjects.map((x) => x.value)]), [['IIT/NEET', ['maths', 'physics']], ['Saved with this exam', ['english']]]);
+  assert.deepEqual(offeredSubjects(mixed, []).groups.length, 2);
 });

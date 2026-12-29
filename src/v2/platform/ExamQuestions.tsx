@@ -15,7 +15,7 @@ import { kindOf } from '../shared/question';
 import { Asked, Solved } from '../shared/QuestionView';
 import { useSave } from '../data/save';
 import { classesOf, type OfficeExam } from './exam-form-rules';
-import { stateOf, STATES, subjectLabel, typeName } from '../shared/exam';
+import { stateOf, STATES, subjectName, typeName } from '../shared/exam';
 import { EXAMS, useForWhom } from './Exams';
 import { FromFile } from '../shared/FromFile';
 import { questionForm, sharedTexts, TEMPLATE, type OfficeQuestion } from './question-form-rules';
@@ -30,7 +30,7 @@ function One({ q, n, last, exam, onChange }: { q: OfficeQuestion; n: number; las
   const path = `${EXAMS}/${exam}/questions/${q._id}`, move = useSave<{ displayOrder: number }>('PUT', path, [`${EXAMS}/${exam}`]), gone = useSave<void>('DELETE', path, [EXAMS]), to = (place: number) => move.run({ displayOrder: place }, `It is question ${place} now`);
   return (
     <Card className="solved">
-      <Head title={`Question ${n}`} note={[subjectLabel(q.subject), q.chapter !== 'General' && q.chapter, kindOf(q).name].filter(Boolean).join(', ')}>{q.needsReview && <Chip tone="bad">Check it</Chip>}<Chip>{plural(q.marks, 'mark')}{q.negativeMarks ? `, ${q.negativeMarks} cut` : ''}</Chip></Head>
+      <Head title={`Question ${n}`} note={[subjectName(q.subject), q.chapter !== 'General' && q.chapter, kindOf(q).name].filter(Boolean).join(', ')}>{q.needsReview && <Chip tone="bad">Check it</Chip>}<Chip>{plural(q.marks, 'mark')}{q.negativeMarks ? `, ${q.negativeMarks} cut` : ''}</Chip></Head>
       {q.needsReview && q.reviewNote && <p className="field-error">{q.reviewNote}</p>}
       <Asked q={q} /><Solved q={q} />
       {q.explanation?.trim() && <div className="why"><h3>Why</h3><p><MathText text={q.explanation} subject={q.subject} /></p></div>}
@@ -47,7 +47,7 @@ export default function ExamQuestions() {
   if (!e || !all) return <Sheet title={e?.title ?? 'Exam'} back={['/super-admin/exams', 'All exams']}><Card>{exam.isError || questions.isError ? (exam.error?.message === 'Exam not found' ? <Empty picture="paper" title="This exam is not here" text="It may have been deleted. Look for it in the list of exams." /> : <Failed what="The exam" onRetry={() => { void exam.refetch(); void questions.refetch(); }} />) : <Loading rows={6} label="Loading the exam" />}</Card></Sheet>;
   const subjects = e.subjects?.length ? e.subjects : [e.subject ?? 'maths'], marks = all.reduce((n, q) => n + q.marks, 0), numbered = all.map((q, i) => ({ q, n: i + 1 })), check = numbered.filter(({ q }) => q.needsReview), list = which === 'check' && check.length ? check : numbered, full = all.length >= e.totalQuestions, state = STATES[stateOf(e)];
   return (
-    <Sheet back={['/super-admin/exams', 'All exams']} title={e.title} note={[typeName(e.examType), ...subjects.map(subjectLabel)].join(', ')} actions={<><Link className={buttonClass('plain')} href={`/super-admin/exams/${id}/edit`}><Pencil aria-hidden="true" />Change the exam</Link><Button icon={Plus} disabled={full} onClick={() => setEdit('new')}>Add a question</Button></>}>
+    <Sheet back={['/super-admin/exams', 'All exams']} title={e.title} note={[typeName(e.examType), ...subjects.map(subjectName)].join(', ')} actions={<><Link className={buttonClass('plain')} href={`/super-admin/exams/${id}/edit`}><Pencil aria-hidden="true" />Change the exam</Link><Button icon={Plus} disabled={full} onClick={() => setEdit('new')}>Add a question</Button></>}>
       <Card>
         <Head title="The plan"><Chip tone={state[1]}>{state[0]}</Chip></Head>
         <Facts items={[['For', whom(e)], ['Classes', classesOf(e).map(classWords).join(', ')], ['Opens', when(e.startDate)], ['Closes', when(e.endDate)], ['Time', plural(e.duration, 'minute')], ['Tries', String(e.maxAttempts ?? 1)]]} />

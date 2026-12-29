@@ -30,6 +30,9 @@ type Props = {
 
 const difficultyRows = ['easy', 'moderate', 'difficult', 'highly_difficult'] as const;
 
+/** Every subject the server sends counts, not only the three of the first exams. */
+const allSubjects = (bySubject: Record<string, number>) => Object.values(bySubject).reduce((sum, n) => sum + (Number(n) || 0), 0);
+
 const COLORS = {
   correct: '#22c55e',
   wrong: '#f97316',
@@ -158,11 +161,9 @@ export default function AdvancedPerformanceDashboard({ examId }: Props) {
     () =>
       analytics.questionTypeMatrix.map((row) => ({
         type: row.type,
-        correct:
-          row.correct.physics + row.correct.chemistry + row.correct.maths,
-        wrong: row.wrong.physics + row.wrong.chemistry + row.wrong.maths,
-        notAnswered:
-          row.notAnswered.physics + row.notAnswered.chemistry + row.notAnswered.maths,
+        correct: allSubjects(row.correct),
+        wrong: allSubjects(row.wrong),
+        notAnswered: allSubjects(row.notAnswered),
         correctPhysics: row.correct.physics,
         correctChemistry: row.correct.chemistry,
         correctMaths: row.correct.maths,

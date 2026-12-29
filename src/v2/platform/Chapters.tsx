@@ -19,6 +19,7 @@ import { useSave } from '../data/save';
 import { useBoards } from './data';
 import { chapterCalls, chapterProblems, chaptersOf, choicesAt, goesWith, linesOf, NOWHERE, subjectsOf, tidy, type ChapterDraft, type TopicCall, type TopicPlace, type TopicRow } from './topic-rules';
 import { TopicPicks, TOPICS, useTopics } from './TopicPicks';
+import { boardSubjects, withSaved, type SubjectGroup } from '../shared/board-subjects';
 import '../shared/office.css';
 
 /** All parts of a subject. The server gives at most 200 at a time. */
@@ -40,12 +41,12 @@ function useCalls() {
   } };
 }
 
-const NEW = 'new:';
 /** One chapter with its parts, new or stored. A new one may open a new class or subject. */
 function ChapterWindow({ rows, start, close }: { rows: TopicRow[]; start: TopicPlace; close: () => void }) {
-  const [draft, setDraft] = useState<ChapterDraft>({ name: rows[0]?.topicName ?? '', parts: {}, gone: [], more: '' }), [place, setPlace] = useState(start), [fresh, setFresh] = useState(''), [tried, setTried] = useState(false), set = (part: Partial<ChapterDraft>) => setDraft((d) => ({ ...d, ...part }));
-  const { boards, products, tree } = useTopics(place), ours = useBoards().forSchools.map((b) => b.code), calls = useCalls(), isNew = !rows.length, fixed = !isNew || Boolean(start.subject), other = place.subject === NEW, subject = other ? tidy(fresh) : place.subject;
-  const wrong = chapterProblems(rows, draft), noPlace = { board: place.board ? '' : 'Choose the board.', cls: place.cls ? '' : 'Choose the class.', subject: subject ? '' : other ? 'Write the subject.' : 'Choose the subject.' }, show = <T extends string | undefined>(t: T) => (tried ? t : undefined), todo = chapterCalls(rows, draft, { ...place, subject });
+  const [draft, setDraft] = useState<ChapterDraft>({ name: rows[0]?.topicName ?? '', parts: {}, gone: [], more: '' }), [place, setPlace] = useState(start), [tried, setTried] = useState(false), set = (part: Partial<ChapterDraft>) => setDraft((d) => ({ ...d, ...part }));
+  const { boards, products, tree } = useTopics(place), ours = useBoards().forSchools.map((b) => b.code), calls = useCalls(), isNew = !rows.length, fixed = !isNew || Boolean(start.subject);
+  const offer = useData<SubjectGroup[]>(boardSubjects(place.board, [place.cls.replace(/\D/g, '')]), { enabled: !fixed && Boolean(place.board && place.cls) });
+  const wrong = chapterProblems(rows, draft), noPlace = { board: place.board ? '' : 'Choose the board.', cls: place.cls ? '' : 'Choose the class.', subject: place.subject ? '' : 'Choose the subject.' }, show = <T extends string | undefined>(t: T) => (tried ? t : undefined), todo = chapterCalls(rows, draft, place);
   const save = () => { setTried(true); if (wrong.name || wrong.more || Object.keys(wrong.parts).length || Object.values(noPlace).some(Boolean)) return; if (!todo.length) return close(); void calls.run(todo, isNew ? 'The chapter is added' : 'The chapter is saved', close); };
   return (
     <Window open side onOpenChange={close} title={isNew ? 'New chapter' : rows[0].topicName} note={fixed ? [place.board, place.cls, place.subject].join(', ') : 'The AI writes and sorts by these chapters.'} footer={<><Button look="plain" onClick={close}>Cancel</Button><Button busy={calls.busy} onClick={save}>{isNew ? 'Add the chapter' : 'Save'}</Button></>}>
@@ -54,8 +55,8 @@ function ChapterWindow({ rows, start, close }: { rows: TopicRow[]; start: TopicP
           <Select label="Board" options={[...new Set([...boards, ...ours])].map((value) => ({ value, label: value }))} value={place.board} error={show(noPlace.board)} onChange={(board) => setPlace({ ...NOWHERE, board })} />
           {products.length > 1 && <Select label="Product" options={products.map((p) => ({ value: p.code, label: p.code ? p.label : 'No product' }))} value={place.product} onChange={(product) => setPlace({ ...place, product, subject: '' })} />}
           <Select label="Class" options={[...new Set([...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`), ...choicesAt(tree, place).classes])].map((value) => ({ value, label: value }))} value={place.cls} error={show(noPlace.cls)} onChange={(cls) => setPlace({ ...place, cls, subject: '' })} />
-          <Select label="Subject" disabled={!place.cls} placeholder={place.cls ? 'Choose' : 'First choose a class'} options={[...choicesAt(tree, place).subjects.map((value) => ({ value, label: value })), { value: NEW, label: 'A new subject' }]} value={place.subject} error={other ? '' : show(noPlace.subject)} onChange={(s) => setPlace({ ...place, subject: s })} />
-          {other && <TextField label="Name of the subject" value={fresh} error={show(noPlace.subject)} onChange={(e) => setFresh(e.target.value)} />}
+          <Select label="Subject" disabled={!place.cls} placeholder={place.cls ? 'Choose' : 'First choose a class'} 
+            options={withSaved(choicesAt(tree, place).subjects, offer.data).map((value) => ({ value, label: value }))} value={place.subject} error={show(noPlace.subject)} onChange={(s) => setPlace({ ...place, subject: s })} />
         </>}
         <div className="whole"><TextField label="Name of the chapter" placeholder="For example: 1. Motion" value={draft.name} error={show(wrong.name)} onChange={(e) => set({ name: e.target.value })} /></div>
         {!isNew && <fieldset className="options-edit whole"><legend>Parts</legend>{rows.map((r, i) => { const gone = draft.gone.includes(r._id); return (

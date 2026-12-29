@@ -19,8 +19,6 @@ export type School = {
 export type Access = SchoolRoleAccessState;
 
 export const HUB = 'ASLI_EXCLUSIVE_SCHOOLS';
-/** The server can keep questions and quizzes only for these boards, not for one that the office made itself. */
-export const HOLDS_EXAMS = [HUB, 'IIT', 'CBSE', 'STATE', 'SSC', 'ICSE', 'IB', 'CAMBRIDGE'];
 export const nameOf = (s: Pick<School, 'schoolName' | 'name'>) => s.schoolName || s.name || 'School';
 export const isActive = (s: Pick<School, 'status'>) => String(s.status ?? '').toLowerCase() === 'active';
 

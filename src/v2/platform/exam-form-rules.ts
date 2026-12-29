@@ -1,5 +1,6 @@
-import type { Exam } from '../shared/exam.ts';
+import { subjectName, type Exam } from '../shared/exam.ts';
 import { dayKey } from '../lib/dates.ts';
+import { boardSubjects, type SubjectGroup } from '../shared/board-subjects.ts';
 
 /** An exam as the office sees it. */
 export type OfficeExam = Exam & { description?: string; instructions?: string; board: string; classNumber?: string; assignedClasses?: string[]; isAllBoards?: boolean; isSchoolSpecific?: boolean; targetSchools?: ({ _id: string; schoolName?: string; fullName?: string } | string)[]; createdAt?: string; actualQuestionCount?: number; actualMarksSum?: number };
@@ -18,6 +19,14 @@ export const examForm = (e?: OfficeExam): ExamForm => (e ? {
   title: e.title, examType: e.examType ?? 'mains', description: e.description ?? '', whom: e.isSchoolSpecific ? 'schools' : e.isAllBoards ? 'all' : 'board', board: e.board, schools: schoolIds(e), classes: classesOf(e), subjects: e.subjects?.length ? e.subjects : e.subject ? [e.subject] : [],
   attempts: String(e.maxAttempts ?? 1), duration: String(e.duration), questions: String(e.totalQuestions), marks: String(e.totalMarks), fromDay: dayKey(e.startDate), fromTime: time(e.startDate), toDay: dayKey(e.endDate), toTime: time(e.endDate), instructions: e.instructions ?? '',
 } : { title: '', examType: 'mains', description: '', whom: 'board', board: 'CBSE', schools: [], classes: [], subjects: [], attempts: '1', duration: '60', questions: '', marks: '', fromDay: '', fromTime: '09:00', toDay: '', toTime: '18:00', instructions: '' });
+
+export const subjectsAddress = (f: Pick<ExamForm, 'board' | 'classes' | 'whom'>) => boardSubjects(f.board, f.classes, f.whom === 'all');
+/** What to show, and which chosen ones still count. `saved`: an exam keeps the subjects it has, its questions use them. */
+export function offeredSubjects(groups: SubjectGroup[], chosen: string[], saved: string[] = []) {
+  const offered = groups.flatMap((g) => g.subjects.map((s) => s.value)), extra = saved.filter((s) => !offered.includes(s));
+  return { chosen: chosen.filter((s) => offered.includes(s) || extra.includes(s)),
+    groups: extra.length ? [...groups, { title: 'Saved with this exam', subjects: extra.map((value) => ({ value, name: subjectName(value) })) }] : groups };
+}
 
 const at = (day: string, t: string) => new Date(`${day}T${t || '00:00'}`);
 /** `there`: the questions that are in it already. The plan cannot be smaller. */

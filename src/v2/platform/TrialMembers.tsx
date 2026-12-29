@@ -3,7 +3,8 @@ import { Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
 import { formatInr } from '@/lib/individual-subscription';
 import { CURRICULUM_BOARD_OPTIONS, INDIVIDUAL_CLASS_OPTIONS } from '@/lib/individual-signup';
 import { TEACHER_AI_TOOLS } from '@/lib/teacher-ai-tools';
-import { fromAddress, GOALS, mistakes, signUpBody, subjectsFor, type SignUp } from '../auth/signup';
+import { fromAddress, GOALS, mistakes, signUpBody, subjectsFor, withOffered, type SignUp } from '../auth/signup';
+import { namesOf, type SubjectGroup } from '../shared/board-subjects';
 import { useData } from '../data/api';
 import { Sheet } from '../frame/Frame';
 import { Button, Card, Chip, Head, Stats } from '../kit/basics';
@@ -79,7 +80,7 @@ function MemberWindow({ m, types, close }: { m: Member; types: string[]; close: 
 }
 
 function AddMember({ days, close }: { days: number; close: () => void }) {
-  const [f, setForm] = useState<SignUp>(() => fromAddress('')), [tried, setTried] = useState(false), [note, setNote] = useState(''), bad = mistakes(f), wrong = tried ? bad : {}, save = useSave<object>('POST', PATH, [PATH]);
+  const [typed, setForm] = useState<SignUp>(() => fromAddress('')), list = useData<SubjectGroup[]>(subjectsFor(typed)), offered = namesOf(list.data), f = withOffered(typed, offered), [tried, setTried] = useState(false), [note, setNote] = useState(''), bad = mistakes(f), wrong = tried ? bad : {}, save = useSave<object>('POST', PATH, [PATH]);
   const set = (part: Partial<SignUp>) => setForm({ ...f, ...part }), text = (name: 'fullName' | 'email' | 'phone' | 'schoolName' | 'password') => ({ value: f[name], error: wrong[name]?.replace('your ', 'the '), onChange: (e: { target: { value: string } }) => set({ [name]: e.target.value }) });
   return (
     <Window open side onOpenChange={close} title="New member" note={`Somebody without a school. The trial is ${days} days.`} footer={<><Button look="plain" onClick={close}>Cancel</Button><Button busy={save.busy} onClick={() => { setTried(true); if (!Object.keys(bad).length) save.run({ ...signUpBody(f), trialAdminNotes: note.trim() }, `${f.fullName.trim()} can sign in now`, close); }}>Add the member</Button></>}>
@@ -89,9 +90,10 @@ function AddMember({ days, close }: { days: number; close: () => void }) {
         <TextField label="Email" type="email" autoCapitalize="none" spellCheck={false} {...text('email')} /><PasswordField label="Password" autoComplete="new-password" help="At least 6 characters." {...text('password')} />
         <TextField label="School" {...text('schoolName')} />
         <Select label="Board" options={options(CURRICULUM_BOARD_OPTIONS)} value={f.curriculumBoard} onChange={(curriculumBoard) => set({ curriculumBoard })} />
-        {f.role === 'student' && <Select label="Class" options={options(INDIVIDUAL_CLASS_OPTIONS)} value={f.classNumber} error={wrong.classNumber?.replace('your', 'the')} onChange={(classNumber) => set({ classNumber, interestedSubjects: f.interestedSubjects.filter((s) => subjectsFor(classNumber).some((x) => x === s)) })} />}
+        {f.role === 'student' && <Select label="Class" options={options(INDIVIDUAL_CLASS_OPTIONS)} value={f.classNumber} error={wrong.classNumber?.replace('your', 'the')} onChange={(classNumber) => set({ classNumber })} />}
         <div className="whole"><Choices many short label="Wants to learn for" error={wrong.interestedCourses} options={GOALS.map((value) => ({ value, title: value }))} value={f.interestedCourses} onChange={(interestedCourses) => set({ interestedCourses })} /></div>
-        <div className="whole"><Choices many short label="Subjects" error={wrong.interestedSubjects} options={subjectsFor(f.classNumber).map((value) => ({ value: value as string, title: value }))} value={f.interestedSubjects} onChange={(interestedSubjects) => set({ interestedSubjects })} /></div>
+        <div className="whole">{list.isError && <Failed what="The subjects" onRetry={() => void list.refetch()} />}
+          <Choices many short label="Subjects" error={wrong.interestedSubjects} options={offered.map((value) => ({ value, title: value }))} value={f.interestedSubjects} onChange={(interestedSubjects) => set({ interestedSubjects })} /></div>
         <div className="whole"><TextArea label="Note, only for the platform office" rows={2} value={note} onChange={(e) => setNote(e.target.value)} /></div>
       </div>
     </Window>

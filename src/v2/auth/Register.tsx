@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { CircleAlert } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { CURRICULUM_BOARD_OPTIONS, INDIVIDUAL_CLASS_OPTIONS, INDIVIDUAL_TRIAL_DAYS } from '@/lib/individual-signup';
 import mark from '../assets/logo-mark.webp';
-import { api, ApiError } from '../data/api';
+import { api, ApiError, useData } from '../data/api';
+import { Failed } from '../kit/States';
 import { toFirstMistake } from '../lib/first-mistake';
 import { Button, buttonClass } from '../kit/basics';
 import { Choices } from '../kit/Choices';
@@ -17,7 +18,8 @@ import { recommended, tracksFor } from '../pay/rules';
 import { enter } from './enter';
 import { login } from './session';
 import { Side } from './Side';
-import { fromAddress, GOALS, mistakes, signUpBody, subjectsFor, type SignUp } from './signup';
+import { fromAddress, GOALS, mistakes, signUpBody, subjectsFor, withOffered, type SignUp } from './signup';
+import { namesOf, type SubjectGroup } from '../shared/board-subjects';
 
 type Wrong = Partial<Record<keyof SignUp, string>>;
 const cards = (list: readonly string[]) => list.map((value) => ({ value, title: value }));
@@ -25,7 +27,8 @@ const options = (list: readonly string[]) => list.map((value) => ({ value, label
 
 /** An account without a school, for a student or a teacher. It starts with the free trial. */
 export default function Register() {
-  const [, go] = useLocation(), [form, setForm] = useState(() => fromAddress(window.location.search)), [wrong, setWrong] = useState<Wrong>({});
+  const [, go] = useLocation(), [typed, setForm] = useState(() => fromAddress(window.location.search)), list = useData<SubjectGroup[]>(subjectsFor(typed));
+  const offered = useMemo(() => namesOf(list.data), [list.data]), form = useMemo(() => withOffered(typed, offered), [typed, offered]), [wrong, setWrong] = useState<Wrong>({});
   const [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [made, setMade] = useState(false), page = useRef<HTMLFormElement>(null);
   useEffect(() => { document.title = 'Create an account, AsliLearn.ai'; }, []);
 
@@ -80,9 +83,10 @@ export default function Register() {
             <Select label="Board" options={options(CURRICULUM_BOARD_OPTIONS)} value={form.curriculumBoard} onChange={(curriculumBoard) => set({ curriculumBoard })} />
           </div>
           <Select label={form.role === 'student' ? 'Class' : 'Class you teach (you can leave it open)'} placeholder="Choose a class" error={wrong.classNumber} options={options(INDIVIDUAL_CLASS_OPTIONS)} value={form.classNumber}
-            onChange={(classNumber) => set({ classNumber, interestedSubjects: form.interestedSubjects.filter((s) => (subjectsFor(classNumber) as string[]).includes(s)), iitCategories: form.iitCategories.filter((c) => tracksFor(classNumber).some((t) => t.code === c)) })} />
+            onChange={(classNumber) => set({ classNumber, iitCategories: form.iitCategories.filter((c) => tracksFor(classNumber).some((t) => t.code === c)) })} />
           <Choices many short label="What do you want to learn for?" error={wrong.interestedCourses} options={cards(GOALS)} value={form.interestedCourses} onChange={(interestedCourses) => set({ interestedCourses })} />
-          <Choices many short label="Subjects" error={wrong.interestedSubjects} options={cards(subjectsFor(form.classNumber))} value={form.interestedSubjects} onChange={(interestedSubjects) => set({ interestedSubjects })} />
+          {list.isError && <Failed what="The subjects" onRetry={() => void list.refetch()} />}
+          <Choices many short label="Subjects" error={wrong.interestedSubjects} options={cards(offered)} value={form.interestedSubjects} onChange={(interestedSubjects) => set({ interestedSubjects })} />
           {tracks.length > 0 && <Choices many label="IIT books (you can leave this open)" help="Vidya, quizzes and practice exams then follow this book." options={tracks.map((t) => ({ value: t.code as string, title: t.book, note: t.code === best ? `${t.classes}. Best for ${form.classNumber}.` : `${t.classes}.` }))} value={form.iitCategories} onChange={(iitCategories) => set({ iitCategories })} />}
           {problem && <p className="login-wrong" role="alert"><CircleAlert aria-hidden="true" />{problem}</p>}
           <Legal start="By making an account" />
