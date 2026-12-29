@@ -40,10 +40,15 @@ export function lookTeachers(table: string[][], here: Teacher[], subjects: { _id
   for (const { line, get } of lines) {
     const fullName = get('name'), email = loginOf(get('email')), password = get('password'),
       typed = get('subjects').split(/[,;|]/).map((t) => t.trim()).filter(Boolean);
-    // the subject itself, or else the ones for IIT: "Physics IIT Alpha" when somebody writes physics
+    // the subject itself, or else the ones for IIT: "Physics IIT Alpha" when somebody writes physics, "physics alpha" or "physics IIT"
     const fits = typed.map((t) => {
-      const named = (title: string) => [t, subjectDisplayLabel(t)].some((n) => plain(n) === plain(title)), same = subjects.filter((s) => named(s.title));
-      return same.length ? same.slice(0, 1) : subjects.filter((s) => named(s.title.replace(/ IIT\b.*$/, '')));
+      const named = (text: string, title: string) => [text, subjectDisplayLabel(text)].some((n) => plain(n) === plain(title)),
+        same = subjects.filter((s) => named(t, s.title)
+          || (/ IIT$/.test(s.title) && /\biit\b/i.test(t) && named(t.replace(/\biit\b/i, ''), s.title.slice(0, -4))));
+      return same.length ? same.slice(0, 1) : subjects.filter((s) => {
+        const [, name, track] = s.title.match(/^(.*?) IIT\b ?(.*)$/) ?? [], words = t.split(/[^\p{L}\p{N}]+/u);
+        return name && named(words.filter((w) => !/^(iit|neet)$/i.test(w) && plain(w) !== plain(track)).join(' '), name);
+      });
     });
     const found = fits.map(([s]) => s), strange = typed.filter((_, i) => !fits[i].length), open = fits.findIndex((s) => s.length > 1);
     // the first joined piece is no subject: the comma too many stands in a column before it, and nobody can tell in which
