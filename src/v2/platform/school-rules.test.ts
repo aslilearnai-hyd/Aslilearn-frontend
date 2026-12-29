@@ -31,3 +31,7 @@ test('search: every word, in any order, with or without accents', () => {
   const names = (typed: string) => find([old], typed, (c) => (c === 'SSC' ? 'State board' : '')).length;
   assert.deepEqual(['valley green', 'nizamabad', 'state board', 'green guntur'].map(names), [1, 1, 1, 0]);
 });
+test('a new school gets the IIT books, a saved one keeps what it has', () => {
+  assert.equal(formOf().exclusive, true);
+  assert.equal(formOf({ id: '1', name: 'A', email: 'a@x.com', isAsliPrepExclusive: false } as unknown as Parameters<typeof formOf>[0]).exclusive, false);
+});
