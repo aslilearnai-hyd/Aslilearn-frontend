@@ -1,9 +1,10 @@
-import { subjectDisplayLabel } from '../../lib/subject-names.ts';
+import { extractClassNumberFromSubjectName, subjectDisplayLabel } from '../../lib/subject-names.ts';
 import { byText, isActive } from '../shared/people.ts';
 import type { ClassRow, SubjectOf, Teacher } from './rules';
 
-/** One subject as people know it. A class or a teacher can hold any of its copies (`variantIds`), such as Maths and Maths_9. */
-export type Subject = { _id: string; title: string; variantIds: string[]; teachers: { id: string; fullName: string }[] };
+/** One subject as people know it. A class or a teacher can hold any of its copies (`variantIds`), such as Maths and Maths_9.
+  `classOf`: the class of a copy that is made for one class only. */
+export type Subject = { _id: string; title: string; variantIds: string[]; classOf?: Record<string, string>; teachers: { id: string; fullName: string }[] };
 /** A subject as the server sends it. In the list of the school `variantIds` puts History and Geography into one line;
   `?includeCatalog=true` gives each alone. */
 export type Sent = SubjectOf & { productCategory?: string; variantIds?: string[]; teachers?: { id: string; fullName: string }[] };
@@ -20,7 +21,9 @@ export function bySubject(listed: Sent[], each: Sent[]): Subject[] {
   const add = (s: Sent, only?: boolean) => {
     const title = titleOf(s), key = title.toLowerCase(), old = of.get(key);
     if (!old && only) return;
+    const ofClass = extractClassNumberFromSubjectName(s.name);
     of.set(key, { _id: old?._id ?? s._id, title, variantIds: [...new Set([...(old?.variantIds ?? []), s._id])],
+      classOf: { ...old?.classOf, ...(ofClass && { [s._id]: ofClass }) },
       teachers: [...new Map([...(old?.teachers ?? []), ...(s.teachers ?? [])].map((t) => [t.id, t])).values()] });
   };
   // the main copy of a line comes first: that one is given to a class that has none yet
@@ -44,10 +47,13 @@ export const heldOf = (held: string[], subjects: Subject[]) => subjects.filter((
 /** Held, but not in the list of the school: they stay when something else is changed. */
 export const foreignOf = (held: string[], subjects: Subject[]) => held.filter((id) => !subjects.some((s) => copies(s).has(id)));
 
+/** The copy for a class that has none yet: its own, when the main one is made for another class. */
+const copyFor = (s: Subject, classNumber = '') => s.classOf?.[s._id] ? s.variantIds.find((id) => s.classOf![id] === classNumber) ?? s._id : s._id;
+
 /** What is saved for the subjects `on`: the copy that is held already, and everything the list does not know. */
-export const keepCopies = (held: string[], subjects: Subject[], on: string[]) => [
+export const keepCopies = (held: string[], subjects: Subject[], on: string[], classNumber?: string) => [
   ...subjects.filter((s) => on.includes(s._id)).flatMap((s) => { const all = copies(s), own = held.filter((id) => all.has(id));
-    return own.length ? own : [s._id]; }),
+    return own.length ? own : [copyFor(s, classNumber)]; }),
   ...foreignOf(held, subjects)];
 
 /** The class itself has the subject. */
@@ -71,11 +77,14 @@ export function planBody(t: Pick<Teacher, 'subjects' | 'assignments'>, to: Recor
   const on = Object.keys(to), held = t.subjects.map((s) => s._id);
   const pairs = subjects.filter((s) => on.includes(s._id)).flatMap((s) => to[s._id].flatMap((classId): Pair[] => {
     const all = copies(s), had = t.assignments.find((a) => a.classId === classId && all.has(a.subjectId)), row = classes.find((c) => c.id === classId);
-    return row ? [{ classId, subjectId: had?.subjectId ?? row.assignedSubjects.find((x) => all.has(x._id))?._id ?? s._id }] : [];
+    return row ? [{ classId, subjectId: had?.subjectId ?? row.assignedSubjects.find((x) => all.has(x._id))?._id ?? copyFor(s, row.classNumber) }] : [];
   }));
   const other = t.assignments.filter((a) => foreignOf([a.subjectId], subjects).length && classes.some((c) => c.id === a.classId));
   const assignments = [...pairs, ...other];
-  return { subjectIds: [...new Set([...keepCopies(held, subjects, on), ...assignments.map((a) => a.subjectId)])], assignments };
+  // of a subject with classes the teacher keeps no copy that is made for another class
+  const stays = keepCopies(held, subjects, on).filter((id) => { const s = subjects.find((x) => copies(x).has(id)), of = s?.classOf?.[id];
+    return !s || !of || !to[s._id].length || to[s._id].some((classId) => classes.find((c) => c.id === classId)?.classNumber === of); });
+  return { subjectIds: [...new Set([...stays, ...assignments.map((a) => a.subjectId)])], assignments };
 }
 
 /** Who teaches a subject in a class. */

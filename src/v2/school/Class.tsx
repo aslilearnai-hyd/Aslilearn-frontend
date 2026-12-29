@@ -24,7 +24,7 @@ type Part = { name: string; run: () => Promise<unknown> };
 /** First the class, then each student: a student has an own list of subjects, which the server fills only when the student is put in a class. */
 function ChooseSubjects({ cls, pupils, subjects, close }: { cls: ClassRow; pupils: Pupil[]; subjects: Subject[]; close: () => void }) {
   const held = cls.assignedSubjects.map((s) => s._id), [on, setOn] = useState(() => heldOf(held, subjects)), other = foreignOf(held, subjects),
-    ids = keepCopies(held, subjects, on);
+    ids = keepCopies(held, subjects, on, cls.classNumber);
   const behind = pupils.filter((p) => { const own = p.assignedSubjects ?? []; return own.length !== ids.length || own.some((id) => !ids.includes(id)); });
   const parts: Part[] = [{ name: longName(cls), run: () => api(`${CLASSES}/by-id/${cls.id}/assign-subjects`, { method: 'POST', body: { subjectIds: ids } }) },
     ...behind.map((p) => ({ name: p.fullName, run: () => moveTo(p._id, cls.id) }))];

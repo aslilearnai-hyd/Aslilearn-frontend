@@ -22,6 +22,21 @@ test('a new class gets the copy it has itself, and the teacher gets it too', () 
   const body = planBody(teacher(['m1'], []), { m1: ['a'] }, all, [cls('a', ['m2'])]);
   assert.deepEqual(body, { subjectIds: ['m1', 'm2'], assignments: [{ classId: 'a', subjectId: 'm2' }] });
 });
+test('IIT subjects are saved per class: class 8 gets the copy of class 8, not the first one', () => {
+  const each = ['10', '6', '8'].map((n) => ({ _id: `b${n}`, name: `Mathematics_${n}`, productCategory: 'BETA' }));
+  const [beta] = bySubject([{ ...each[0], name: 'Mathematics', variantIds: ['b10', 'b6', 'b8'] }], each), classes = [cls('a', [], '8'), cls('b', [], '6')];
+  assert.equal(beta._id, 'b10');
+  assert.deepEqual(keepCopies([], [beta], ['b10'], '8'), ['b8']);
+  assert.deepEqual(planBody(teacher([], []), { b10: ['a', 'b'] }, [beta], classes),
+    { subjectIds: ['b8', 'b6'], assignments: [{ classId: 'a', subjectId: 'b8' }, { classId: 'b', subjectId: 'b6' }] });
+  // a teacher file knows no class yet, so it saved the first copy
+  assert.deepEqual(planBody(teacher(['b10'], []), { b10: ['a'] }, [beta], classes).subjectIds, ['b8']);
+  assert.deepEqual(planBody(teacher(['b10'], []), { b10: [] }, [beta], classes).subjectIds, ['b10']);
+});
+test('the shared Maths stays the one for every class', () => {
+  const [shared] = bySubject([{ _id: 'm', name: 'Maths', variantIds: ['m', 'm8'] }], [{ _id: 'm', name: 'Maths' }, { _id: 'm8', name: 'Mathematics_8' }]);
+  assert.deepEqual(keepCopies([], [shared], ['m'], '8'), ['m']);
+});
 test('a deleted class falls out, a subject the list does not know stays', () => {
   const t = teacher(['x', 's1'], [['a', 'x'], ['gone', 's1'], ['gone', 'x']]);
   assert.deepEqual(planBody(t, plan(t, all), all, [cls('a', [])]), { subjectIds: ['s1', 'x'], assignments: [{ classId: 'a', subjectId: 'x' }] });

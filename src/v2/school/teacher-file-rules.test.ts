@@ -72,3 +72,21 @@ test('an Excel file: empty cells to the right of a line are no more subjects', a
   assert.ok(typeof r !== 'string');
   assert.deepEqual([r.ready[0]?.subjects, r.ready[0]?.department], [['Mathematics', 'Physics'], 'Science']);
 });
+
+test('a track next to the subject says which one is meant', () => {
+  const titles = ['Mathematics', 'Physics', 'Mathematics IIT Alpha', 'Mathematics IIT Beta', 'Physics IIT Beta', 'Biology IIT Alpha', 'Biology IIT Beta'];
+  const list = titles.map((title) => ({ _id: title, title }));
+  const read = (typed: string, from = list) => {
+    const r = lookTeachers([['name', 'email', 'password', 'subjects'], ['A', 'a@t.in', 'Abcd1234!', typed]], [], from);
+    return typeof r === 'string' ? r : r.ready[0]?.subjects.join(', ') ?? r.wrong[0].why;
+  };
+  assert.equal(read('maths'), 'Mathematics');
+  for (const typed of ['maths beta', 'Maths IIT Beta', 'mathematics - BETA', 'IIT maths beta', 'math_beta', 'Mathematics IIT Beta'])
+    assert.equal(read(typed), 'Mathematics IIT Beta', typed);
+  assert.equal(read('maths alpha, physics beta, maths'), 'Mathematics IIT Alpha, Physics IIT Beta, Mathematics');
+  assert.equal(read('physics alpha'), 'Your school has no subject physics alpha.');
+  assert.equal(read('maths iit'), 'Write which maths iit: Mathematics IIT Alpha or Mathematics IIT Beta.');
+  assert.equal(read('physics iit'), 'Physics IIT Beta');
+  assert.equal(read('biology'), 'Write which biology: Biology IIT Alpha or Biology IIT Beta.');
+  assert.equal(read('maths iit', [...list, { _id: 'Mathematics IIT', title: 'Mathematics IIT' }]), 'Mathematics IIT');
+});
