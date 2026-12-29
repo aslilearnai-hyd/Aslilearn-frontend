@@ -15,7 +15,7 @@ export const KINDS = ['Government', 'Private', 'Aided', 'International', 'Other'
 const FIELDS = ['schoolName', 'doorNo', 'street', 'area', 'city', 'district', 'state', 'pin', 'medium', 'classesFrom', 'classesTo', 'totalStrength', 'schoolType', 'name', 'email', 'password', 'contactPerson', 'phone', 'secondaryContactPerson', 'secondaryContactPhone', 'board', 'price', 'trialDays'] as const;
 export type FieldName = (typeof FIELDS)[number];
 export type SchoolForm = Record<FieldName, string> & { schoolLogo: string; exclusive: boolean; tracks: Record<string, string[]>; billing: boolean; payment: 'online' | 'offline' | 'both' };
-const EMPTY = { ...(Object.fromEntries(FIELDS.map((f) => [f, ''])) as Record<FieldName, string>), board: 'CBSE', classesFrom: '6', classesTo: '10', price: '0', trialDays: '15', schoolLogo: '', exclusive: false, tracks: {}, billing: false, payment: 'offline' as const };
+const EMPTY = { ...(Object.fromEntries(FIELDS.map((f) => [f, ''])) as Record<FieldName, string>), board: 'CBSE', classesFrom: '6', classesTo: '10', price: '0', trialDays: '15', schoolLogo: '', exclusive: true, tracks: {}, billing: false, payment: 'offline' as const };
 
 export function formOf(s?: School): SchoolForm {
   if (!s) return EMPTY;
