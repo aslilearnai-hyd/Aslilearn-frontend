@@ -1,5 +1,6 @@
-import { CURRICULUM_BOARD_OPTIONS, INDIVIDUAL_CLASS_OPTIONS, INDIVIDUAL_SUBJECT_OPTIONS } from '../../lib/individual-signup.ts';
+import { CURRICULUM_BOARD_OPTIONS, INDIVIDUAL_CLASS_OPTIONS } from '../../lib/individual-signup.ts';
 import { IIT_TRACK_SPECS } from '../../lib/iit-track-specs.ts';
+import { boardSubjects } from '../shared/board-subjects.ts';
 import { emailError, passwordError } from './rules.ts';
 
 export type SignUp = {
@@ -10,8 +11,10 @@ const NEW: SignUp = { role: 'student', fullName: '', email: '', phone: '', schoo
 
 /** The server's list also holds CBSE and STATE. Those are boards, and the board has its own question. */
 export const GOALS = ['Board Exams', 'IIT Foundation', 'NEET'];
-/** Science is one subject up to class 10 and three after it. No class chosen: all. */
-export const subjectsFor = (classNumber: string) => INDIVIDUAL_SUBJECT_OPTIONS.filter((s) => !classNumber || (/1[12]$/.test(classNumber) ? s !== 'Science' : !['Physics', 'Chemistry', 'Biology'].includes(s)));
+/** Where the subjects come from. No class chosen (a teacher may leave it open): those of all classes. */
+export const subjectsFor = (f: Pick<SignUp, 'curriculumBoard' | 'classNumber'>) => boardSubjects(f.curriculumBoard, (f.classNumber ? [f.classNumber] : INDIVIDUAL_CLASS_OPTIONS).map((c) => c.replace(/\D/g, '')));
+/** The answer with only the subjects that are on offer. As long as the list is not there, nothing is taken away. */
+export const withOffered = (f: SignUp, offered: string[]): SignUp => (offered.length ? { ...f, interestedSubjects: f.interestedSubjects.filter((s) => offered.includes(s)) } : f);
 
 const COURSES: Record<string, string[]> = { board: ['Board Exams'], iit: ['IIT Foundation'], both: ['Board Exams', 'IIT Foundation'] };
 /** The price list sends people here with ?class=Class 8&track=BETA&package=both. */

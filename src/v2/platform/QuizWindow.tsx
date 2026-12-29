@@ -9,7 +9,7 @@ import { Select } from '../kit/Select';
 import { Sure } from '../kit/Sure';
 import { classOf, plain, type SubjectRow } from './content-rules';
 import { useSave } from '../data/save';
-import { HOLDS_EXAMS, useBoards } from './data';
+import { useBoards } from './data';
 import { AUDIENCES, DAYS, KINDS, LEVELS, quizBody, quizForm, quizMistakes, type OfficeQuiz, type QuizForm } from './quiz-form-rules';
 import { SchoolPicks } from './SchoolPicks';
 import { digits } from './school-rules';
@@ -20,7 +20,7 @@ export const QUIZZES = '/api/super-admin/iq-rank-activities';
 export const CLASSES = Array.from({ length: 12 }, (_, i) => ({ value: `${i + 1}`, label: `Class ${i + 1}` }));
 /** The subjects of a class, with their board: a quiz belongs to one of them. */
 export function useSubjects(cls: string) {
-  const all = useData<SubjectRow[]>('/api/super-admin/subjects').data ?? [], boards = useBoards(), list = all.filter((s) => HOLDS_EXAMS.includes(s.board) && (cls === 'all' || classOf(s) === cls));
+  const all = useData<SubjectRow[]>('/api/super-admin/subjects').data ?? [], boards = useBoards(), list = all.filter((s) => cls === 'all' || classOf(s) === cls);
   return { all, options: list.map((s) => ({ value: s._id, label: plain(s.name), note: [boards.nameOf(s.board), s.productCategory, cls === 'all' && classOf(s) && `Class ${classOf(s)}`].filter(Boolean).join(', ') })).sort((a, b) => a.label.localeCompare(b.label)) };
 }
 function Members({ value, error, onChange }: { value: string[]; error?: string; onChange: (ids: string[]) => void }) {
