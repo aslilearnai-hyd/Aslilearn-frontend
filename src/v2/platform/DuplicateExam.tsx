@@ -38,7 +38,7 @@ export function DuplicateExam({ exam, questions, close }: { exam: OfficeExam; qu
     });
   }
   return (
-    <Window open onOpenChange={close} title="Duplicate this exam" note={`A new exam from ${exam.title}.`} onSend={send} footer={<><Button look="plain" onClick={close}>Cancel</Button><Button type="submit" busy={save.isPending}>Duplicate this exam</Button></>}>
+    <Window open side onOpenChange={close} title="Duplicate this exam" note={`A new exam from ${exam.title}.`} onSend={send} footer={<><Button look="plain" onClick={close}>Cancel</Button><Button type="submit" busy={save.isPending}>Duplicate this exam</Button></>}>
       <div ref={page} className="form-grid by-two">
         <div className="whole"><TextField label="Name" value={f.title} error={wrong.title} onChange={(e) => set({ title: e.target.value })} /></div>
         <DateField label="Opens on" value={f.fromDay} error={wrong.fromDay} onChange={(fromDay) => set({ fromDay, ...(!f.toDay && { toDay: fromDay }) })} /><TextField label="Opens at" type="time" value={f.fromTime} onChange={(e) => set({ fromTime: e.target.value })} />
