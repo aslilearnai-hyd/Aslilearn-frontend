@@ -2013,7 +2013,7 @@ export default function ExamManagement() {
     if (!selectedExam || !questionPdfFile) {
       toast({
         title: 'Validation Error',
-        description: 'Please select a PDF or Word (.docx) file and an exam.',
+        description: 'Please select a PDF or Word (.doc, .docx) file and an exam.',
         variant: 'destructive'
       });
       return;
@@ -4916,7 +4916,7 @@ export default function ExamManagement() {
                       <Input
                         id="questionPdfFile"
                         type="file"
-                        accept=".pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        accept=".pdf,application/pdf,.doc,application/msword,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                         onChange={(e) => selectQuestionPaperFile(e.target.files?.[0] || null)}
                         className="cursor-pointer file:mr-3 file:rounded-md file:border-0 file:bg-blue-100 file:px-3 file:py-2 file:text-xs sm:text-sm file:font-medium file:text-blue-700 hover:file:bg-blue-200"
                       />
@@ -4941,7 +4941,7 @@ export default function ExamManagement() {
                     )}
                   </Button>
                   <p className="text-xs text-slate-500">
-                    Tip: leave this tab open. PDF and Word (.docx) both work. Figures from the paper
+                    Tip: leave this tab open. PDF and Word (.doc, .docx) both work. Figures from the paper
                     appear in a strip at the top — use <span className="font-semibold">Select photo</span>{' '}
                     on each question to assign. Flagged rows need review before upload.
                   </p>
