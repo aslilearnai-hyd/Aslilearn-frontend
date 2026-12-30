@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileSpreadsheet, ListChecks, Plus } from 'lucide-react';
+import { Copy, FileSpreadsheet, ListChecks, Plus } from 'lucide-react';
 import { Link } from 'wouter';
 import { useData } from '../data/api';
 import { Sheet } from '../frame/Frame';
@@ -10,12 +10,13 @@ import { Select } from '../kit/Select';
 import { Empty, Failed, Loading } from '../kit/States';
 import { classWords, plural, typedWords } from '../lib/text';
 import { nameOf, useBoards, useSchools } from './data';
-import { classesOf, schoolIds, type OfficeExam } from './exam-form-rules';
+import { classesOf, questionsOn, schoolIds, type OfficeExam } from './exam-form-rules';
 import { stateOf, STATES, subjectName, typeName } from '../shared/exam';
 import { FromFile } from '../shared/FromFile';
 import { EXAM_TEMPLATE } from './question-form-rules';
 import { dayWords } from '../lib/dates';
 import { useTyped } from '../shared/address';
+import { DuplicateExam } from './DuplicateExam';
 import '../shared/office.css';
 
 export const EXAMS = '/api/super-admin/exams';
@@ -30,7 +31,7 @@ export function useForWhom() {
 }
 
 export default function Exams() {
-  const { data, isError, refetch } = useData<OfficeExam[]>(EXAMS), schools = useSchools().data ?? [], whom = useForWhom(), [typed, setTyped] = useTyped(), [school, setSchool] = useState(''), [cls, setCls] = useState(''), [state, setState] = useState(''), [file, setFile] = useState(false);
+  const { data, isError, refetch } = useData<OfficeExam[]>(EXAMS), schools = useSchools().data ?? [], whom = useForWhom(), [typed, setTyped] = useTyped(), [school, setSchool] = useState(''), [cls, setCls] = useState(''), [state, setState] = useState(''), [file, setFile] = useState(false), [copy, setCopy] = useState<OfficeExam | null>(null);
   const words = typedWords(typed), board = schools.find((s) => s.id === school);
   const list = (data ?? []).filter((e) => words.every((w) => `${e.title} ${(e.subjects ?? []).map(subjectName).join(' ')} ${typeName(e.examType)}`.toLowerCase().includes(w)) && (!cls || classesOf(e).includes(cls)) && (!state || stateOf(e) === state)
     && (!board || (e.isSchoolSpecific ? schoolIds(e).includes(school) : e.isAllBoards || [board.board, board.curriculumBoard].includes(e.board))));
@@ -47,8 +48,9 @@ export default function Exams() {
           { key: 'when', head: 'When', sort: (e) => e.startDate, cell: (e) => <span className="person"><span>{dayWords(e.startDate)}<small>until {dayWords(e.endDate)}</small></span></span> },
           { key: 'state', head: 'State', sort: (e) => stateOf(e), cell: (e) => <Chip tone={STATES[stateOf(e)][1]}>{STATES[stateOf(e)][0]}</Chip> },
           { key: 'questions', head: 'Questions', sort: (e) => e.actualQuestionCount, cell: (e) => ((e.actualQuestionCount ?? 0) < e.totalQuestions ? <Chip tone="warn">{e.actualQuestionCount ?? 0} of {e.totalQuestions}</Chip> : `${e.totalQuestions}`) },
-          { key: 'do', head: '', cell: (e) => <Link className={buttonClass('plain', true)} href={`/super-admin/exams/${e._id}`} aria-label={`Open ${e.title}`}><ListChecks aria-hidden="true" />Open</Link> }]} /></>}</Card>
+          { key: 'do', head: '', cell: (e) => <span className="two"><Link className={buttonClass('plain', true)} href={`/super-admin/exams/${e._id}`} aria-label={`Open ${e.title}`}><ListChecks aria-hidden="true" />Open</Link><Button look="plain" small icon={Copy} aria-label={`Duplicate ${e.title}`} onClick={() => setCopy(e)}>Duplicate this exam</Button></span> }]} /></>}</Card>
       {file && <FromFile<{ created: number; errors?: string[] }> title="Many exams from a file" note="One line for each exam. The questions come later." example={{ name: 'exams-example.csv', rows: EXAM_TEMPLATE }} to={{ path: `${EXAMS}/bulk-upload` }} read={(a) => ({ said: `${plural(a.created, 'exam')} added`, wrong: a.errors ?? [] })} refresh={EXAMS} close={() => setFile(false)} />}
+      {copy && <DuplicateExam exam={copy} questions={questionsOn(copy)} close={() => setCopy(null)} />}
     </Sheet>
   );
 }

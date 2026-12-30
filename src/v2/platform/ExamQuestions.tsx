@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { ArrowDown, ArrowUp, FileSpreadsheet, Pencil, Plus, ScanText, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Copy, FileSpreadsheet, Pencil, Plus, ScanText, Trash2 } from 'lucide-react';
 import { Link, useParams } from 'wouter';
 import { useApi, useData } from '../data/api';
 import { Sheet } from '../frame/Frame';
@@ -21,6 +21,7 @@ import { FromFile } from '../shared/FromFile';
 import { questionForm, sharedTexts, TEMPLATE, type OfficeQuestion } from './question-form-rules';
 import type { Picture } from './QuestionFields';
 import { QuestionWindow } from './QuestionWindow';
+import { DuplicateExam } from './DuplicateExam';
 import '../shared/office.css';
 
 /** How the server marks a line that it kept with a stand-in answer. */
@@ -42,12 +43,12 @@ function One({ q, n, last, exam, onChange }: { q: OfficeQuestion; n: number; las
 }
 
 export default function ExamQuestions() {
-  const { id } = useParams<{ id: string }>(), exam = useData<OfficeExam>(`${EXAMS}/${id}`), questions = useApi<{ data: OfficeQuestion[]; figurePool?: Picture[] }>(`${EXAMS}/${id}/questions`), whom = useForWhom(), [edit, setEdit] = useState<OfficeQuestion | 'new' | null>(null), [file, setFile] = useState(false), [which, setWhich] = useState<'all' | 'check'>('all'), [first, setFirst] = useState(STEP);
+  const { id } = useParams<{ id: string }>(), exam = useData<OfficeExam>(`${EXAMS}/${id}`), questions = useApi<{ data: OfficeQuestion[]; figurePool?: Picture[] }>(`${EXAMS}/${id}/questions`), whom = useForWhom(), [edit, setEdit] = useState<OfficeQuestion | 'new' | null>(null), [file, setFile] = useState(false), [which, setWhich] = useState<'all' | 'check'>('all'), [first, setFirst] = useState(STEP), [copy, setCopy] = useState(false);
   const clear = useSave<void>('DELETE', `${EXAMS}/${id}/questions`, [EXAMS]), e = exam.data, all = questions.data?.data;
   if (!e || !all) return <Sheet title={e?.title ?? 'Exam'} back={['/super-admin/exams', 'All exams']}><Card>{exam.isError || questions.isError ? (exam.error?.message === 'Exam not found' ? <Empty picture="paper" title="This exam is not here" text="It may have been deleted. Look for it in the list of exams." /> : <Failed what="The exam" onRetry={() => { void exam.refetch(); void questions.refetch(); }} />) : <Loading rows={6} label="Loading the exam" />}</Card></Sheet>;
   const subjects = e.subjects?.length ? e.subjects : [e.subject ?? 'maths'], marks = all.reduce((n, q) => n + q.marks, 0), numbered = all.map((q, i) => ({ q, n: i + 1 })), check = numbered.filter(({ q }) => q.needsReview), list = which === 'check' && check.length ? check : numbered, full = all.length >= e.totalQuestions, state = STATES[stateOf(e)];
   return (
-    <Sheet back={['/super-admin/exams', 'All exams']} title={e.title} note={[typeName(e.examType), ...subjects.map(subjectName)].join(', ')} actions={<><Link className={buttonClass('plain')} href={`/super-admin/exams/${id}/edit`}><Pencil aria-hidden="true" />Change the exam</Link><Button icon={Plus} disabled={full} onClick={() => setEdit('new')}>Add a question</Button></>}>
+    <Sheet back={['/super-admin/exams', 'All exams']} title={e.title} note={[typeName(e.examType), ...subjects.map(subjectName)].join(', ')} actions={<><Button look="plain" icon={Copy} onClick={() => setCopy(true)}>Duplicate this exam</Button><Link className={buttonClass('plain')} href={`/super-admin/exams/${id}/edit`}><Pencil aria-hidden="true" />Change the exam</Link><Button icon={Plus} disabled={full} onClick={() => setEdit('new')}>Add a question</Button></>}>
       <Card>
         <Head title="The plan"><Chip tone={state[1]}>{state[0]}</Chip></Head>
         <Facts items={[['For', whom(e)], ['Classes', classesOf(e).map(classWords).join(', ')], ['Opens', when(e.startDate)], ['Closes', when(e.endDate)], ['Time', plural(e.duration, 'minute')], ['Tries', String(e.maxAttempts ?? 1)]]} />
@@ -61,6 +62,7 @@ export default function ExamQuestions() {
       {list.length > first && <Button look="plain" onClick={() => setFirst(first + STEP)}>Show {Math.min(STEP, list.length - first)} more</Button>}
       {edit && <QuestionWindow exam={id} question={edit === 'new' ? undefined : edit} start={edit === 'new' ? questionForm(undefined, all[all.length - 1]?.subject ?? subjects[0]) : undefined} title={edit === 'new' ? `Question ${all.length + 1}` : `Question ${all.indexOf(edit) + 1}`} subjects={subjects} texts={sharedTexts(all)} pool={questions.data!.figurePool} marks={{ whole: e.totalMarks, used: marks }} close={() => setEdit(null)} />}
       {file && <FromFile<{ created: number; errors?: string[] }> title="Questions from a file" note="One line for each question." example={{ name: 'questions-example.csv', rows: TEMPLATE }} to={{ path: `${EXAMS}/${id}/questions/bulk-upload` }} check={{ label: 'Leave out questions that are there already', name: 'allowDuplicates', on: 'false', off: 'true' }} read={(a) => ({ said: `${plural(a.created, 'question')} added`, wrong: (a.errors ?? []).filter((x) => !SAVED.test(x)), look: (a.errors ?? []).filter((x) => SAVED.test(x)) })} refresh={EXAMS} close={() => setFile(false)} />}
+      {copy && <DuplicateExam exam={e} questions={all.length} close={() => setCopy(false)} />}
     </Sheet>
   );
 }

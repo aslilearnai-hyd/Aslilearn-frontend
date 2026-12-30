@@ -7,7 +7,7 @@ import { choicesAt, choose, chapterCalls, chapterProblems, chaptersOf, goesWith,
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { eventBody, eventMistakes, shown, type NewEvent } from './calendar-rules.ts';
-import { examBody, examForm, examMistakes, noRoom, offeredSubjects, subjectsAddress, type OfficeExam } from './exam-form-rules.ts';
+import { copiedExamId, copiedWindowOpen, copyTitle, duplicateBody, duplicateForm, duplicateMistakes, examBody, examForm, examMistakes, noRoom, offeredSubjects, questionsOn, subjectsAddress, type OfficeExam } from './exam-form-rules.ts';
 import { stateOf } from '../shared/exam.ts';
 import { formOfRow, questionBody, questionForm, questionMistakes, sharedTexts, type OfficeQuestion } from './question-form-rules.ts';
 import type { Pupil, Sheet } from '../shared/papers.ts';
@@ -96,6 +96,28 @@ test('an exam says what is wrong with it', () => {
   assert.deepEqual(Object.keys(examMistakes(examForm())), ['title', 'classes', 'subjects', 'questions', 'marks', 'fromDay', 'toDay']);
   assert.deepEqual(Object.keys(examMistakes(examForm(exam()), { questions: 31, marks: 10 })), ['questions']);
   assert.ok(examMistakes({ ...examForm(exam()), toDay: '2026-12-20', toTime: '08:00' }).toDay);
+});
+test('a copy of an exam keeps its window, and the new name ends with (Copy)', () => {
+  const f = duplicateForm(exam());
+  assert.equal(copyTitle('Mock'), 'Mock (Copy)');
+  assert.equal(f.title, 'Mock (Copy)');
+  assert.deepEqual([f.fromDay, f.fromTime, f.toDay, f.toTime], [examForm(exam()).fromDay, examForm(exam()).fromTime, examForm(exam()).toDay, examForm(exam()).toTime]);
+  assert.deepEqual(duplicateMistakes(f), {});
+  assert.deepEqual(Object.keys(duplicateMistakes({ ...f, title: ' ', fromDay: '', toDay: '' })), ['title', 'fromDay', 'toDay']);
+  assert.ok(duplicateMistakes({ ...f, toDay: f.fromDay, toTime: '08:00' }).toDay);
+  const b = duplicateBody(f);
+  assert.deepEqual([b.title, b.startDate, b.endDate], ['Mock (Copy)', exam().startDate, exam().endDate]);
+  assert.equal(copiedWindowOpen(f, new Date(2026, 11, 21)), true);
+  assert.equal(copiedWindowOpen(f, new Date(2026, 11, 23)), false);
+  assert.equal(questionsOn(exam({ actualQuestionCount: 4 })), 4);
+});
+test('the new exam id is read from whichever shape the server sends', () => {
+  assert.equal(copiedExamId({ data: { exam: { _id: 'n1' } } }), 'n1');
+  assert.equal(copiedExamId({ data: { _id: 'n2' } }), 'n2');
+  assert.equal(copiedExamId({ data: { id: 'n3' } }), 'n3');
+  assert.equal(copiedExamId({ exam: { _id: 'n4' } }), 'n4');
+  assert.equal(copiedExamId({ _id: 'n5' }), 'n5');
+  assert.equal(copiedExamId({ success: true }), '');
 });
 const asked = (part: Partial<OfficeQuestion>): OfficeQuestion => ({ _id: 'q', questionText: 'What?', questionType: 'mcq', marks: 4, options: ['A', 'B'].map((text) => ({ text })), correctAnswer: 'B', ...part });
 test('a question goes through the form without a change', () => {

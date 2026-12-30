@@ -43,3 +43,36 @@ export const examBody = (f: ExamForm) => ({
   title: f.title.trim(), description: f.description.trim(), examType: f.examType, classNumber: f.classes[0], assignedClasses: f.classes, subject: f.subjects[0], subjects: f.subjects, maxAttempts: +f.attempts, board: f.board, duration: +f.duration, totalQuestions: +f.questions, totalMarks: +f.marks, instructions: f.instructions.trim(),
   startDate: at(f.fromDay, f.fromTime).toISOString(), endDate: at(f.toDay, f.toTime).toISOString(), isSchoolSpecific: f.whom === 'schools', isAllBoards: f.whom === 'all', targetSchools: f.whom === 'schools' ? f.schools : [],
 });
+
+/** Title the office sees on the copy, unless they change it. */
+export const copyTitle = (title: string) => `${title.trim()} (Copy)`;
+export type DuplicateForm = { title: string; fromDay: string; fromTime: string; toDay: string; toTime: string };
+export const duplicateForm = (e: Pick<OfficeExam, 'title' | 'startDate' | 'endDate'>): DuplicateForm => ({
+  title: copyTitle(e.title), fromDay: dayKey(e.startDate), fromTime: time(e.startDate), toDay: dayKey(e.endDate), toTime: time(e.endDate),
+});
+export function duplicateMistakes(f: DuplicateForm): Partial<Record<keyof DuplicateForm, string>> {
+  const all: Partial<Record<keyof DuplicateForm, string>> = {
+    title: f.title.trim() ? '' : 'Write the name.',
+    fromDay: f.fromDay ? '' : 'Choose the day.',
+    toDay: !f.toDay ? 'Choose the day.' : f.fromDay && at(f.toDay, f.toTime) <= at(f.fromDay, f.fromTime) ? 'It ends before it opens.' : '',
+  };
+  return Object.fromEntries(Object.entries(all).filter(([, t]) => t));
+}
+export const duplicateBody = (f: DuplicateForm) => ({ title: f.title.trim(), startDate: at(f.fromDay, f.fromTime).toISOString(), endDate: at(f.toDay, f.toTime).toISOString() });
+/** The copied window is open now: students of those schools and classes can see the exam at once. */
+export const copiedWindowOpen = (f: DuplicateForm, now = new Date()) => {
+  if (!f.fromDay || !f.toDay || Object.keys(duplicateMistakes(f)).length) return false;
+  const start = at(f.fromDay, f.fromTime), end = at(f.toDay, f.toTime);
+  return now >= start && now <= end;
+};
+export const questionsOn = (e: Pick<OfficeExam, 'actualQuestionCount' | 'questions'>, loaded?: number) => loaded ?? e.actualQuestionCount ?? e.questions?.length ?? 0;
+
+type Rec = Record<string, unknown>;
+const rec = (v: unknown): Rec | undefined => (v && typeof v === 'object' ? v as Rec : undefined);
+const idOf = (v: unknown) => { const o = rec(v), id = o?._id ?? o?.id; return id != null && String(id).trim() ? String(id) : ''; };
+/** The new exam id, whichever shape the server used. */
+export function copiedExamId(answer: unknown): string {
+  const a = rec(answer); if (!a) return '';
+  const data = rec(a.data) ?? a;
+  return idOf(data.exam) || idOf(data) || idOf(a.exam) || idOf(a);
+}
