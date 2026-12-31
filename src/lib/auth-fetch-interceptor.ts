@@ -3,6 +3,8 @@ import { clearAuthData, refreshAccessToken, getAuthToken } from "@/lib/auth-util
 
 let redirectScheduled = false;
 let refreshInflight: Promise<string | null> | null = null;
+/** The cookie signs in. Only a browser that blocks it needs the key of this tab. */
+let keyNeeded = false;
 
 function loginPathForCurrentApp(): string {
   return "/signin";
@@ -24,6 +26,9 @@ function shouldIgnoreUrlForSessionExpiry(urlString: string): boolean {
     return false;
   }
 }
+
+/** Here a 401 is about the password or the renewal itself. */
+const SIGN_IN_OUT = /\/api\/auth\/(login|register|logout|refresh)\b/;
 
 function isOurApiUrl(urlString: string): boolean {
   if (!urlString) return false;
@@ -93,7 +98,8 @@ export async function tryRefreshOnce(): Promise<string | null> {
  * Normalize outbound API fetches:
  * - always credentials:include for our API (httpOnly cookies)
  * - strip Bearer null / garbage
- * - attach memory JWT when present
+ * - the cookie signs in, the memory JWT only where the cookie is blocked. A read then has no
+ *   special header: with one, the browser first asks the API for permission, a second trip.
  * - on real JWT 401: refresh once, then logout
  */
 export function installAuthFetchInterceptor(): void {
@@ -123,22 +129,26 @@ export function installAuthFetchInterceptor(): void {
     }
 
     const memoryToken = getAuthToken();
-    if (apiCall && memoryToken && !readBearerFromHeaders(headers)) {
-      headers.set("Authorization", `Bearer ${memoryToken}`);
+    if (apiCall) {
+      const own = readBearerFromHeaders(headers);
+      if (keyNeeded && memoryToken && !own) headers.set("Authorization", `Bearer ${memoryToken}`);
+      if (!keyNeeded && own === memoryToken) headers.delete("Authorization");
+      const method = (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+      if (method === "GET" || method === "HEAD") headers.delete("Content-Type"); // nothing is sent along
     }
 
-    const outboundInit: RequestInit = {
-      ...init,
-      headers,
-      credentials: apiCall ? "include" : init?.credentials,
-    };
-
     // Avoid duplicating body/method quirks when input is Request
-    let response: Response;
-    if (input instanceof Request) {
-      response = await nativeFetch(new Request(input, outboundInit));
-    } else {
-      response = await nativeFetch(input, outboundInit);
+    const send = () => {
+      const outboundInit: RequestInit = { ...init, headers, credentials: apiCall ? "include" : init?.credentials };
+      return input instanceof Request ? nativeFetch(new Request(input, outboundInit)) : nativeFetch(input, outboundInit);
+    };
+    let response = await send();
+
+    if (apiCall && response.status === 401 && memoryToken && !headers.has("Authorization") && !SIGN_IN_OUT.test(url)) {
+      headers.set("Authorization", `Bearer ${memoryToken}`);
+      response = await send();
+      if (response.status === 401) headers.delete("Authorization");
+      else keyNeeded = true;
     }
 
     if (shouldIgnoreUrlForSessionExpiry(url) || !apiCall) {
@@ -149,16 +159,8 @@ export function installAuthFetchInterceptor(): void {
     if (response.status === 401) {
       const next = await tryRefreshOnce();
       if (next) {
-        headers.set("Authorization", `Bearer ${next}`);
-        const retryInit: RequestInit = {
-          ...outboundInit,
-          headers,
-          credentials: "include",
-        };
-        if (input instanceof Request) {
-          return nativeFetch(new Request(input, retryInit));
-        }
-        return nativeFetch(input, retryInit);
+        if (headers.has("Authorization")) headers.set("Authorization", `Bearer ${next}`); // else the renewed cookie does it
+        return send();
       }
       // Only force logout when we believed we had a session (Bearer or session flag).
       const hadBearer = !!readBearerFromHeaders(headers) || !!getAuthToken();
