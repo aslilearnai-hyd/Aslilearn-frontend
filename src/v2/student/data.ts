@@ -14,7 +14,7 @@ const NO_CONTENTS: Content[] = [], NO_SUBJECTS: StudentSubject[] = [];
 const NONE: LibraryQuiz[] = []; // the same empty list each time, or everything made from it is made again
 export type Library = { user: { overallProgress?: number }; quizzes: LibraryQuiz[] };
 /** Its place in the memory of the app. */
-export const LIBRARY = ['v2', '/api/student/dashboard-bootstrap'] as const;
+export const LIBRARY = ['v2', '/api/student/dashboard-bootstrap?lite=1'] as const; // the student and the quizzes
 export type Remark = RemarkNews & { subject?: { name: string } | null };
 
 const useBootstrap = () => useApi<Library>(LIBRARY[1], { enabled: useUser().role === 'student' });

@@ -92,8 +92,15 @@ export function Billing({ billing, note = 'From Razorpay, found by the email of 
   );
 }
 
+/** The payments come from Razorpay, slowly: the page does not wait for them. */
+function Paid({ id }: { id: string }) {
+  const { data, isError, refetch } = useData<Detail>(`${SCHOOLS}/${id}/school-detail`);
+  if (data) return data.billing ? <Billing billing={data.billing} /> : null;
+  return <Card><Head title="Payments on Razorpay" />{isError ? <Failed what="The list of payments" onRetry={() => void refetch()} /> : <Loading label="Loading the payments" />}</Card>;
+}
+
 export default function SchoolPage() {
-  const { id } = useParams<{ id: string }>(), { data, error, refetch } = useData<Detail>(`${SCHOOLS}/${id}/school-detail`), boards = useBoards(), s = useSchools().data?.find((x) => x.id === id) ?? data?.profile, // the list knows more about a school than its own page
+  const { id } = useParams<{ id: string }>(), { data, error, refetch } = useData<Detail>(`${SCHOOLS}/${id}/school-detail?lite=1`), boards = useBoards(), s = useSchools().data?.find((x) => x.id === id) ?? data?.profile, // the list knows more about a school than its own page
      at = s?.schoolDetails ?? {};
   if (!data || !s) return <Sheet back={['/super-admin/schools', 'All schools']}><Card>{!error ? <Loading rows={6} label="Loading the school" /> : error instanceof ApiError && error.status === 404 ? <Empty picture="people" title="This school is not here" text="It may have been taken away. Look for it in the list of schools."><Link href="/super-admin/schools" className={buttonClass('plain')}>All schools</Link></Empty> : <Failed what="The school" onRetry={() => void refetch()} />}</Card></Sheet>;
   return (
@@ -106,7 +113,7 @@ export default function SchoolPage() {
       <Card><Head title="Administrator" /><Facts items={[['Name', s.name], ['Email', s.email], ['First contact', s.contactPerson], ['Phone', s.phone], ['Second contact', s.secondaryContactPerson], ['Phone of the second contact', s.secondaryContactPhone], ['Here since', dayWords(s.joinDate)]]} /></Card>
       <Card><Head title="What each role can open" /><Facts items={accessWords(schoolRoleAccessFromAdmin(s))} /></Card>
       {s.studentBillingEnabled && <Payers school={s} />}
-      {data.billing && <Billing billing={data.billing} />}
+      <Paid id={id} />
     </Sheet>
   );
 }

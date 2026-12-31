@@ -7,6 +7,25 @@
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(api|uploads)/(.*)",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "0" }]
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(api|uploads)/(.*)",
+      "continue": true,
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "x-aslilearn-route" },
+          "args": "$VERCEL_ROUTE_SECRET",
+          "env": ["VERCEL_ROUTE_SECRET"]
+        }
+      ]
     }
   ],
   "rewrites": [

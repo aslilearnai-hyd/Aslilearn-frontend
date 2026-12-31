@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryOptions } from '@tanstack/react-query';
 import { apiFetch } from '@/lib/api-config';
+import { keep, kept } from './kept';
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number, /** What went wrong, as the server names it: 'PAYMENT_REQUIRED'. */ readonly code?: string) { super(message); }
@@ -17,7 +18,10 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
 
 type Options<T, R> = Omit<UseQueryOptions<T, Error, R>, 'queryKey' | 'queryFn'>;
 export const useApi = <T, R = T>(path: string, options?: Options<T, R>) =>
-  useQuery<T, Error, R>({ queryKey: ['v2', path], queryFn: ({ signal }) => api<T>(path, { signal }), ...options });
+  useQuery<T, Error, R>({
+    queryKey: ['v2', path], queryFn: async ({ signal }) => { const data = await api<T>(path, { signal }); keep(path, data); return data; },
+    initialData: () => kept<T>(path), initialDataUpdatedAt: 0, // shown at once after a reload; age 0 has the server asked behind it
+    ...options });
 
 /** Most answers are { success, data }. */
 export const useData = <T>(path: string, options?: Options<{ data: T }, T>) =>
