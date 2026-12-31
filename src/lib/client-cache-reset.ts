@@ -48,6 +48,11 @@ export function clearInMemoryClientCaches() {
   invalidateDashboardBootstrapCache();
   clearCurriculumResponseCache();
   try {
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith('v2-list:')) sessionStorage.removeItem(key); // v2/data/kept.ts
+  } catch {
+    /* ignore */
+  }
+  try {
     queryClient.clear();
   } catch {
     /* ignore */

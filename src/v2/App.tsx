@@ -52,6 +52,16 @@ function Portal() {
   // paid, but the plan is not on yet: the plans page asks for it again. Once per visit, so nobody is kept out of their lessons.
   const waiting = user && paysAlone(user) && keptPayment(user._id)?.answer?.razorpay_payment_id;
   useEffect(() => { if (waiting) go(PAY.path, { replace: true }); }, [waiting]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The code of a page starts to load when somebody points at a link to it or touches it, not only at the click
+  useEffect(() => {
+    const near = (e: Event) => {
+      const to = (e.target as Element).closest?.('a[href^="/"]')?.getAttribute('href')?.split(/[?#]/)[0];
+      if (to) void pages.find((p) => fits(p.path, to))?.load().catch(() => null);
+    };
+    const signs = ['pointerover', 'pointerdown', 'focusin'];
+    signs.forEach((s) => document.addEventListener(s, near, { passive: true }));
+    return () => signs.forEach((s) => document.removeEventListener(s, near));
+  }, [pages]);
   useEffect(() => { window.scrollTo(0, 0); }, [path]); // braces: Chrome answers with a promise
   useEffect(() => {
     // Back after signing out can show a stored copy of the page

@@ -22,7 +22,7 @@ export const HUB = 'ASLI_EXCLUSIVE_SCHOOLS';
 export const nameOf = (s: Pick<School, 'schoolName' | 'name'>) => s.schoolName || s.name || 'School';
 export const isActive = (s: Pick<School, 'status'>) => String(s.status ?? '').toLowerCase() === 'active';
 
-export const useSchools = () => useData<School[]>(SCHOOLS);
+export const useSchools = () => useData<School[]>(`${SCHOOLS}?counts=1`);
 /** All boards, also those that are switched off. */
 export function useBoards() {
   const list = useData<BoardRow[]>('/api/super-admin/boards?all=1'), rows = list.data;

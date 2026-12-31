@@ -13,7 +13,7 @@ export const HOMEWORK = '/api/teacher/homework', HAND_INS = '/api/teacher/homewo
 /** The own classes and the students in them. A teacher without a school has none, so nothing is asked. */
 export function useClasses() {
   const on = { enabled: !useUser().isIndividualAccount };
-  const list = useData<ClassRow[]>('/api/teacher/classes', on), rows = useData<Pupil[]>('/api/teacher/students', on);
+  const list = useData<ClassRow[]>('/api/teacher/classes', on), rows = useData<Pupil[]>('/api/teacher/students?lite=1', on);
   return {
     classes: useMemo(() => list.data && inOrder(list.data), [list.data]),
     pupils: useMemo(() => rows.data && present(rows.data), [rows.data]),
@@ -35,7 +35,7 @@ export const useSubjects = () => useData<Subject[]>('/api/teacher/subjects');
 
 type Full = Subject & { classNumber?: string };
 /** The subjects of the teacher and of the classes, each with its board and class. */
-export const useTaught = () => useApi<{ data: { teacherSubjects: Full[] } }, Full[]>('/api/teacher/dashboard', { select: (r) => r.data.teacherSubjects });
+export const useTaught = () => useApi<{ data: { teacherSubjects: Full[] } }, Full[]>('/api/teacher/dashboard?lite=1', { select: (r) => r.data.teacherSubjects });
 
 /** The server takes homework only for the own subjects. Their board and class come with the longer list. */
 export function useOwnSubjects() {
@@ -49,7 +49,7 @@ export function useOwnSubjects() {
 /** Homework of the own subjects, with what the own students handed in. */
 export function useHomework() {
   const me = useUser(), { pupils, noPupils, retry } = useClasses(), about = useMe(), subjects = about.data?.subjects, taught = useTaught();
-  const list = useData<{ homeworks: Given[] }>(HAND_INS, { enabled: !me.isIndividualAccount }), rows = list.data?.homeworks;
+  const list = useData<{ homeworks: Given[] }>(`${HAND_INS}?lite=1`, { enabled: !me.isIndividualAccount }), rows = list.data?.homeworks;
   return {
     work: useMemo(() => rows && pupils && subjects && taught.data
       && given(rows, pupils, me._id, subjects.map((s) => s.name), taught.data), [rows, pupils, me._id, subjects, taught.data]),
