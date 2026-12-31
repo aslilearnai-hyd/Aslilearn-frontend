@@ -35,7 +35,8 @@ export const useSubjects = () => useData<Subject[]>('/api/teacher/subjects');
 
 type Full = Subject & { classNumber?: string };
 /** The subjects of the teacher and of the classes, each with its board and class. */
-export const useTaught = () => useApi<{ data: { teacherSubjects: Full[] } }, Full[]>('/api/teacher/dashboard?lite=1', { select: (r) => r.data.teacherSubjects });
+export const useTaught = () => useApi<{ data: { teacherSubjects: Full[] } }, Full[]>('/api/teacher/dashboard?lite=1',
+  { select: (r) => r.data.teacherSubjects });
 
 /** The server takes homework only for the own subjects. Their board and class come with the longer list. */
 export function useOwnSubjects() {
