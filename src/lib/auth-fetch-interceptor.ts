@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "@/lib/api-config";
+import { API_BASE_URL, UPLOAD_BASE_URL } from "@/lib/api-config";
 import { clearAuthData, refreshAccessToken, getAuthToken } from "@/lib/auth-utils";
 
 let redirectScheduled = false;
@@ -95,6 +95,16 @@ export async function tryRefreshOnce(): Promise<string | null> {
 }
 
 /**
+ * The key for a file that goes straight to the server, or null: then it goes the way of all other calls.
+ * It travels with the key alone, never with cookies: a cookie of somebody who used this computer before
+ * can still lie at that address. After a reload there is no key, so it is renewed BEFORE the file is sent.
+ */
+export async function keyForDirectUpload(): Promise<string | null> {
+  if (UPLOAD_BASE_URL === API_BASE_URL) return null;
+  return getAuthToken() ?? tryRefreshOnce();
+}
+
+/**
  * Normalize outbound API fetches:
  * - always credentials:include for our API (httpOnly cookies)
  * - strip Bearer null / garbage
@@ -137,9 +147,15 @@ export function installAuthFetchInterceptor(): void {
       if (method === "GET" || method === "HEAD") headers.delete("Content-Type"); // nothing is sent along
     }
 
+    const uploadKey = init?.body instanceof FormData && url.startsWith(API_BASE_URL) ? await keyForDirectUpload() : null;
+    if (uploadKey) {
+      headers.set("Authorization", `Bearer ${uploadKey}`);
+      input = UPLOAD_BASE_URL + url.slice(API_BASE_URL.length);
+    }
+
     // Avoid duplicating body/method quirks when input is Request
     const send = () => {
-      const outboundInit: RequestInit = { ...init, headers, credentials: apiCall ? "include" : init?.credentials };
+      const outboundInit: RequestInit = { ...init, headers, credentials: uploadKey ? "omit" : apiCall ? "include" : init?.credentials };
       return input instanceof Request ? nativeFetch(new Request(input, outboundInit)) : nativeFetch(input, outboundInit);
     };
     let response = await send();

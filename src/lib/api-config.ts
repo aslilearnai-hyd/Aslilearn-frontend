@@ -10,6 +10,11 @@ const PROD_URL = import.meta.env.VITE_API_URL_PROD || "https://api.aslilearn.ai"
 export const API_BASE_URL =
   import.meta.env.MODE === "production" ? PROD_URL : DEV_URL;
 
+/** Where files go. The website may ask through its own address (Vercel passes it on, which is the shorter way), but how big a file Vercel lets through is not written anywhere: files then go straight to the server. */
+export const UPLOAD_BASE_URL =
+  import.meta.env.VITE_UPLOAD_URL_PROD ||
+  (API_BASE_URL === "https://www.aslilearn.ai" ? "https://api.aslilearn.ai" : API_BASE_URL);
+
 /** PDFs on our hosts can load in an iframe without the student proxy. */
 export function isOurBackendPdfUrl(url: string): boolean {
   try {
